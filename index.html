@@ -1,116 +1,524 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="ar" dir="rtl">
 <head>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <title>جامعة اربد الأهلية</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار كفاءة إدخال البيانات</title>
     <style>
+        :root {
+            --primary: #1F4E78;
+            --bg-color: #f4f7f6;
+            --text-faint: #b0bec5;
+            --text-correct: #2e7d32;
+            --text-wrong: #d32f2f;
+            --bg-wrong: #ffcdd2;
+        }
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.75);
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            margin: 0;
+            z-index: 1000;
         }
-        .login-container {
-            background: #fff;
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            max-width: 400px;
-        }
-        h1 {
+        .name-modal {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
             text-align: center;
-            color: #4CAF50;
+            width: 90%;
+            max-width: 420px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
         }
-        h2 {
-            text-align: center;
-            color: #555;
-            font-size: 16px;
-            margin-top: -10px;
+        .name-modal h2 {
+            color: var(--primary);
+            margin-top: 0;
         }
-        .input-group {
-            margin-bottom: 20px;
-        }
-        .input-group input {
+        .name-modal input {
             width: 100%;
             padding: 12px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            margin-top: 8px;
+            font-size: 1.1rem;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            margin: 15px 0;
+            box-sizing: border-box;
+            text-align: center;
+            outline: none;
+        }
+        .dashboard {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            width: 95%;
+            max-width: 1000px;
+        }
+        .header {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .instructions {
+            background: #e3f2fd;
+            padding: 15px;
+            border-right: 5px solid #1e88e5;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #0d47a1;
+        }
+        .kpi-container {
+            display: flex;
+            justify-content: space-between;
+            background: var(--primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+        .text-display, textarea {
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre;
+            tab-size: 16;
+            -moz-tab-size: 16;
+            font-size: 1.3rem;
+            line-height: 2;
+            direction: rtl;
+            width: 100%;
             box-sizing: border-box;
         }
-        .input-group label {
-            font-size: 14px;
+        .text-display {
+            text-align: right;
+            padding: 20px;
+            background: #fff;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            user-select: none;
+            height: 220px;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+        .text-display span {
+            color: var(--text-faint);
+            transition: background-color 0.1s, color 0.1s;
+        }
+        .text-display span.correct {
+            color: var(--text-correct);
+            font-weight: bold;
+        }
+        .text-display span.incorrect {
+            color: var(--text-wrong);
+            background-color: var(--bg-wrong);
+            border-radius: 3px;
+        }
+        .text-display span.current {
+            border-bottom: 3px solid var(--primary);
             color: #333;
         }
-        .button-container {
-            text-align: center;
+        textarea {
+            height: 180px;
+            padding: 15px;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            resize: vertical;
+            outline: none;
+            background-color: #fafafa;
         }
-        .button-container button {
-            width: 100%;
-            padding: 14px;
-            background-color: #4CAF50;
-            color: white;
-            font-size: 16px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: background-color 0.3s;
+        textarea:focus {
+            background-color: #fff;
+            border-color: #0d47a1;
         }
-        .button-container button:hover {
-            background-color: #45a049;
-        }
-        .error-message {
-            color: red;
-            font-size: 14px;
-            margin-top: 10px;
-            text-align: center;
+        .results-modal {
             display: none;
+            background: #f1f8e9;
+            border: 2px solid #4caf50;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: right;
+        }
+        .results-modal h2 {
+            color: #2e7d32;
+            text-align: center;
+            margin-top: 0;
+        }
+        .stats-summary {
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #c8e6c9;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        .stats-summary span {
+            color: var(--primary);
+        }
+        .levels-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .levels-table th, .levels-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .levels-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        .levels-table tr.highlight {
+            background-color: #dcedc8;
+            font-weight: bold;
+            color: #1b5e20;
+        }
+        .center-btn {
+            text-align: center;
+        }
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #153859;
         }
     </style>
 </head>
 <body>
-    <div class="login-container">
-        <h1>الدخول</h1>
-        <h2>أهلاً وسهلاً في جامعة اربد الأهلية</h2>
-        <form id="lognForm" name="lognForm">
-            <div class="input-group">
-                <label for="username">اسم المستخدم</label>
-                <input id="username" name="username" type="text" placeholder="أدخل اسم المستخدم" />
-            </div>
-            <div class="input-group">
-                <label for="password">كلمة المرور</label>
-                <input id="password" name="password" type="password" placeholder="أدخل كلمة المرور" />
-            </div>
-            <div class="button-container">
-                <button id="submitBtn" type="button">دخول</button>
-            </div>
-            <div id="error-message" class="error-message">اسم المستخدم أو كلمة المرور غير صحيحة.</div>
-        </form>
+
+    <!-- نافذة إدخال الاسم قبل بدء الاختبار -->
+    <div class="overlay" id="name-overlay">
+        <div class="name-modal">
+            <h2>اختبار كفاءة إدخال البيانات</h2>
+            <p>الرجاء إدخال الاسم الثلاثي أو الثنائي للبدء:</p>
+            <input type="text" id="user-fullname" placeholder="مثال: أحمد الخطيب">
+            <button onclick="validateAndStart()">ابـدأ الاختبار</button>
+        </div>
     </div>
 
-    <script>
-        document.getElementById("submitBtn").addEventListener("click", function () {
-            const username = document.getElementById("username").value;
-            const password = document.getElementById("password").value;
-            const errorMessage = document.getElementById("error-message");
+<div class="dashboard">
+    <div class="header">
+        <h1>نظام قياس كفاءة إدخال البيانات (Data Entry)</h1>
+        <p id="welcome-user" style="font-weight: bold; color: #555;"></p>
+    </div>
 
-            // التحقق من اسم المستخدم وكلمة المرور
-            if (username === "2000" && password === "200321") {
-                // إذا كانت صحيحة، قم بالتوجيه إلى موقع YouTube
-                window.location.href = "https://www.youporn.com/watch/190090341/";
+    <div class="instructions">
+        💡 <strong>تنبيه:</strong> الشاشة العلوية ستتبع سطر كتابتك تلقائياً. استخدم زر <code>Tab ↹</code> للأعمدة و<code>Enter ↵</code> للسطر الجديد.
+    </div>
+
+    <div class="kpi-container">
+        <div>الوقت: <span id="timer">0:00</span></div>
+        <div>الأخطاء الحالية: <span id="mistakes">0</span></div>
+        <div>السرعة المبدئية: <span id="wpm">0</span> WPM</div>
+    </div>
+
+    <div class="text-display" id="quote-display"></div>
+    <textarea id="quote-input" disabled placeholder="سيبدأ الاختبار فوراً..."></textarea>
+
+    <!-- شاشة النتائج النهائية الظاهرة للمتقدم -->
+    <div class="results-modal" id="results">
+        <h2>تم التسليم بنجاح! 🏆</h2>
+        
+        <div class="stats-summary">
+            <div>السرعة الصافية: <span id="final-wpm"></span> WPM</div>
+            <div>الأخطاء: <span id="final-mistakes"></span></div>
+            <div>الدقة: <span id="final-accuracy"></span>%</div>
+            <div>الوقت: <span id="final-time"></span></div>
+        </div>
+
+        <p style="text-align: center; font-weight: bold; color: #333; margin-bottom: 10px;">تقرير تقييم مستواك بناءً على المعايير العالمية:</p>
+        
+        <table class="levels-table">
+            <thead>
+                <tr>
+                    <th>المستوى الوظيفي</th>
+                    <th>السرعة الصافية (Net WPM)</th>
+                    <th>الدقة المطلوبة</th>
+                    <th>حالة مستواك</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr id="row-beginner">
+                    <td>مبتدئ (Beginner)</td>
+                    <td>أقل من 40 WPM</td>
+                    <td>أقل من 95%</td>
+                    <td class="status-cell">-</td>
+                </tr>
+                <tr id="row-average">
+                    <td>متوسط (Average)</td>
+                    <td>40 - 55 WPM</td>
+                    <td>95% - 97%</td>
+                    <td class="status-cell">-</td>
+                </tr>
+                <tr id="row-good">
+                    <td>جيد جداً (Very Good)</td>
+                    <td>56 - 75 WPM</td>
+                    <td>98% - 99%</td>
+                    <td class="status-cell">-</td>
+                </tr>
+                <tr id="row-elite">
+                    <td>خارق / محترف (Elite)</td>
+                    <td>أكثر من 75 WPM</td>
+                    <td>99.5% - 100%</td>
+                    <td class="status-cell">-</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="center-btn" style="margin-top: 20px;">
+            <button onclick="location.reload()">إغلاق الصفحة</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let participantName = "";
+
+    function validateAndStart() {
+        const nameInput = document.getElementById('user-fullname').value.trim();
+        const words = nameInput.split(/\s+/);
+        
+        if (words.length < 2) {
+            alert("الرجاء إدخال الاسم مكوناً من مقطعين على الأقل.");
+            return;
+        }
+
+        participantName = nameInput;
+        document.getElementById('welcome-user').innerText = `الممتحن الحالي: ${participantName}`;
+        document.getElementById('name-overlay').style.display = 'none';
+        initTest();
+    }
+
+    const generateData = () => {
+        const firstNames = ["أحمد", "محمد", "علي", "عمر", "خالد", "طارق", "سامر", "يوسف", "زياد", "كرم", "فراس", "رامي", "حسام"];
+        const lastNames = ["الخطيب", "المصري", "الشرع", "العبادي", "الزعبي", "الحسن", "النعيمي", "المجالي", "السعيد", "النجار", "الروسان"];
+        let dataStr = "";
+        let id = 1001;
+        
+        for (let i = 0; i < 100; i++) {
+            let fname = firstNames[Math.floor(Math.random() * firstNames.length)];
+            let lname = lastNames[Math.floor(Math.random() * lastNames.length)];
+            let age = Math.floor(Math.random() * (60 - 20 + 1)) + 20;
+            
+            dataStr += `${id}\t${fname} ${lname}\t${age}`;
+            if (i < 99) dataStr += "\n";
+            id++;
+        }
+        return dataStr;
+    };
+
+    const quoteDisplayElement = document.getElementById('quote-display');
+    const quoteInputElement = document.getElementById('quote-input');
+    const timerElement = document.getElementById('timer');
+    const mistakesElement = document.getElementById('mistakes');
+    const wpmElement = document.getElementById('wpm');
+    const resultsElement = document.getElementById('results');
+    
+    let targetText = '';
+    let startTime;
+    let timerInterval;
+    let currentMistakes = 0;
+    let isTestActive = false;
+
+    quoteInputElement.addEventListener('keydown', function(e) {
+        if (e.key === 'Tab') {
+            e.preventDefault();
+            const start = this.selectionStart;
+            const end = this.selectionEnd;
+            this.value = this.value.substring(0, start) + "\t" + this.value.substring(end);
+            this.selectionStart = this.selectionEnd = start + 1;
+            this.dispatchEvent(new Event('input'));
+        }
+    });
+
+    function initTest() {
+        targetText = generateData();
+        quoteDisplayElement.innerHTML = '';
+        quoteInputElement.value = '';
+        quoteInputElement.disabled = false;
+        quoteInputElement.focus();
+        
+        currentMistakes = 0;
+        isTestActive = false;
+        clearInterval(timerInterval);
+        
+        timerElement.innerText = '0:00';
+        mistakesElement.innerText = '0';
+        wpmElement.innerText = '0';
+        resultsElement.style.display = 'none';
+
+        targetText.split('').forEach(character => {
+            const characterSpan = document.createElement('span');
+            characterSpan.innerText = character;
+            quoteDisplayElement.appendChild(characterSpan);
+        });
+        
+        quoteDisplayElement.childNodes[0].classList.add('current');
+    }
+
+    function formatTime(secondsTotal) {
+        const m = Math.floor(secondsTotal / 60);
+        const s = Math.floor(secondsTotal % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function startTimer() {
+        startTime = new Date();
+        timerInterval = setInterval(() => {
+            const timeElapsed = (new Date() - startTime) / 1000;
+            timerElement.innerText = formatTime(timeElapsed);
+            
+            const minutes = timeElapsed / 60;
+            const grossKeystrokes = quoteInputElement.value.length;
+            const wordsTyped = grossKeystrokes / 5;
+            
+            if (minutes > 0 && wordsTyped > 0) {
+                let currentWPM = Math.round((wordsTyped - currentMistakes) / minutes);
+                wpmElement.innerText = currentWPM > 0 ? currentWPM : 0;
+            }
+        }, 1000);
+    }
+
+    quoteInputElement.addEventListener('input', () => {
+        if (!isTestActive) {
+            isTestActive = true;
+            startTimer();
+        }
+
+        const arrayQuote = quoteDisplayElement.querySelectorAll('span');
+        const arrayValue = quoteInputElement.value.split('');
+        
+        let mistakesCount = 0;
+        let correctChars = 0;
+
+        arrayQuote.forEach((characterSpan, index) => {
+            const character = arrayValue[index];
+            characterSpan.classList.remove('current');
+
+            if (character == null) {
+                characterSpan.classList.remove('correct');
+                characterSpan.classList.remove('incorrect');
+            } else if (character === characterSpan.innerText) {
+                characterSpan.classList.add('correct');
+                characterSpan.classList.remove('incorrect');
+                correctChars++;
             } else {
-                // عرض رسالة خطأ
-                errorMessage.style.display = "block";
+                characterSpan.classList.remove('correct');
+                characterSpan.classList.add('incorrect');
+                mistakesCount++;
             }
         });
-    </script>
+
+        if (arrayValue.length < arrayQuote.length) {
+            const activeSpan = arrayQuote[arrayValue.length];
+            activeSpan.classList.add('current');
+            
+            const topPos = activeSpan.offsetTop - quoteDisplayElement.offsetTop;
+            quoteDisplayElement.scrollTo({
+                top: topPos - 60,
+                behavior: 'smooth'
+            });
+        }
+
+        currentMistakes = mistakesCount;
+        mistakesElement.innerText = currentMistakes;
+
+        if (arrayValue.length === arrayQuote.length) {
+            finishTest(mistakesCount, correctChars, arrayValue.length);
+        }
+    });
+
+    function finishTest(finalMistakes, correctChars, totalKeystrokes) {
+        clearInterval(timerInterval);
+        quoteInputElement.disabled = true;
+        
+        const exactTimeSec = (new Date() - startTime) / 1000;
+        const exactMinutes = exactTimeSec / 60;
+        
+        const grossWPM = (totalKeystrokes / 5) / exactMinutes;
+        let netWPM = Math.round(grossWPM - (finalMistakes / exactMinutes));
+        netWPM = netWPM > 0 ? netWPM : 0;
+        
+        const accuracy = totalKeystrokes > 0 ? ((correctChars / totalKeystrokes) * 100).toFixed(1) : 0;
+
+        const finalMin = Math.floor(exactTimeSec / 60);
+        const finalSec = Math.floor(exactTimeSec % 60);
+        const timeStr = `${finalMin} دقيقة و ${finalSec} ثانية`;
+
+        document.getElementById('final-wpm').innerText = netWPM;
+        document.getElementById('final-mistakes').innerText = finalMistakes;
+        document.getElementById('final-accuracy').innerText = accuracy;
+        document.getElementById('final-time').innerText = timeStr;
+        
+        updateLevelTable(netWPM);
+        resultsElement.style.display = 'block';
+
+        // إرسال النتيجة إلى إيميلك بصمت تام
+        sendResultToEmailSilently(participantName, netWPM, finalMistakes, accuracy, timeStr);
+    }
+
+    function updateLevelTable(wpm) {
+        ['beginner', 'average', 'good', 'elite'].forEach(id => {
+            const row = document.getElementById(`row-${id}`);
+            row.classList.remove('highlight');
+            row.querySelector('.status-cell').innerText = '-';
+        });
+
+        let targetId = 'beginner';
+        if (wpm >= 76) targetId = 'elite';
+        else if (wpm >= 56) targetId = 'good';
+        else if (wpm >= 40) targetId = 'average';
+
+        const matchedRow = document.getElementById(`row-${targetId}`);
+        matchedRow.classList.add('highlight');
+        matchedRow.querySelector('.status-cell').innerHTML = '<span style="color: #2e7d32; font-size: 1.3rem; font-weight: bold;">✔️ مستواك الحالي</span>';
+    }
+
+    function sendResultToEmailSilently(name, wpm, mistakes, accuracy, time) {
+        // الرابط الخاص بك الذي تم إرفاقه
+        const formspreeUrl = "https://formspree.io/f/mykrnveo"; 
+
+        fetch(formspreeUrl, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                "اسم المتقدم": name,
+                "السرعة الصافية": wpm + " WPM",
+                "نسبة الدقة": accuracy + "%",
+                "عدد الأخطاء": mistakes,
+                "الوقت المستغرق": time
+            })
+        }).catch(() => {
+            // كود صامت تماماً في حال حدوث أي شيء لن يعلم المتقدم
+        });
+    }
+
+    initTest();
+</script>
 </body>
 </html>
