@@ -1,524 +1,463 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>اختبار كفاءة إدخال البيانات</title>
-    <style>
-        :root {
-            --primary: #1F4E78;
-            --bg-color: #f4f7f6;
-            --text-faint: #b0bec5;
-            --text-correct: #2e7d32;
-            --text-wrong: #d32f2f;
-            --bg-wrong: #ffcdd2;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.75);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-        .name-modal {
-            background: white;
-            padding: 35px;
-            border-radius: 12px;
-            text-align: center;
-            width: 90%;
-            max-width: 420px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-        }
-        .name-modal h2 {
-            color: var(--primary);
-            margin-top: 0;
-        }
-        .name-modal input {
-            width: 100%;
-            padding: 12px;
-            font-size: 1.1rem;
-            border: 2px solid var(--primary);
-            border-radius: 6px;
-            margin: 15px 0;
-            box-sizing: border-box;
-            text-align: center;
-            outline: none;
-        }
-        .dashboard {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
-            width: 95%;
-            max-width: 1000px;
-        }
-        .header {
-            text-align: center;
-            color: var(--primary);
-            margin-bottom: 20px;
-        }
-        .instructions {
-            background: #e3f2fd;
-            padding: 15px;
-            border-right: 5px solid #1e88e5;
-            border-radius: 5px;
-            margin-bottom: 20px;
-            font-weight: bold;
-            color: #0d47a1;
-        }
-        .kpi-container {
-            display: flex;
-            justify-content: space-between;
-            background: var(--primary);
-            color: white;
-            padding: 15px 25px;
-            border-radius: 8px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin-bottom: 25px;
-        }
-        .text-display, textarea {
-            font-family: 'Courier New', Courier, monospace;
-            white-space: pre;
-            tab-size: 16;
-            -moz-tab-size: 16;
-            font-size: 1.3rem;
-            line-height: 2;
-            direction: rtl;
-            width: 100%;
-            box-sizing: border-box;
-        }
-        .text-display {
-            text-align: right;
-            padding: 20px;
-            background: #fff;
-            border: 2px dashed #ccc;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            user-select: none;
-            height: 220px;
-            overflow-y: auto;
-            scroll-behavior: smooth;
-        }
-        .text-display span {
-            color: var(--text-faint);
-            transition: background-color 0.1s, color 0.1s;
-        }
-        .text-display span.correct {
-            color: var(--text-correct);
-            font-weight: bold;
-        }
-        .text-display span.incorrect {
-            color: var(--text-wrong);
-            background-color: var(--bg-wrong);
-            border-radius: 3px;
-        }
-        .text-display span.current {
-            border-bottom: 3px solid var(--primary);
-            color: #333;
-        }
-        textarea {
-            height: 180px;
-            padding: 15px;
-            border: 2px solid var(--primary);
-            border-radius: 8px;
-            resize: vertical;
-            outline: none;
-            background-color: #fafafa;
-        }
-        textarea:focus {
-            background-color: #fff;
-            border-color: #0d47a1;
-        }
-        .results-modal {
-            display: none;
-            background: #f1f8e9;
-            border: 2px solid #4caf50;
-            padding: 30px;
-            border-radius: 8px;
-            margin-top: 20px;
-            text-align: right;
-        }
-        .results-modal h2 {
-            color: #2e7d32;
-            text-align: center;
-            margin-top: 0;
-        }
-        .stats-summary {
-            display: flex;
-            justify-content: space-around;
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border: 1px solid #c8e6c9;
-            font-size: 1.1rem;
-            font-weight: bold;
-        }
-        .stats-summary span {
-            color: var(--primary);
-        }
-        .levels-table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-            border-radius: 6px;
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
-        .levels-table th, .levels-table td {
-            padding: 12px 15px;
-            text-align: center;
-            border-bottom: 1px solid #e0e0e0;
-        }
-        .levels-table th {
-            background-color: var(--primary);
-            color: white;
-        }
-        .levels-table tr.highlight {
-            background-color: #dcedc8;
-            font-weight: bold;
-            color: #1b5e20;
-        }
-        .center-btn {
-            text-align: center;
-        }
-        button {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            font-size: 1.1rem;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-        button:hover {
-            background: #153859;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان اللغة الإنجليزية الشامل - 107 سؤال تدريبي</title>
+<style>
+  :root {
+    --navy: #1E293B;
+    --navy-light: #334155;
+    --gold: #F4D03F;
+    --gold-dark: #D4AC0D;
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --text: #0F172A;
+    --muted: #64748B;
+    --green: #16A34A;
+    --green-bg: #DCFCE7;
+    --red: #DC2626;
+    --red-bg: #FEE2E2;
+    --border: #E2E8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 60px; }
+
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 20px 16px;
+    border-bottom: 4px solid var(--gold);
+    text-align: center;
+  }
+  header h1 { font-size: 1.45rem; margin-bottom: 6px; color: var(--gold); }
+  header p { font-size: 0.92rem; color: #CBD5E1; }
+
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    padding: 10px 16px;
+  }
+  .stats-row {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #F1F5F9;
+    color: var(--navy);
+  }
+  .badge.correct { background: var(--green-bg); color: var(--green); }
+  .badge.wrong { background: var(--red-bg); color: var(--red); }
+
+  .progress-wrap {
+    max-width: 900px;
+    margin: 8px auto 0;
+    height: 7px;
+    background: #E2E8F0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    transition: width 0.3s ease;
+  }
+
+  .container { max-width: 900px; margin: 20px auto; padding: 0 14px; }
+
+  .controls {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .control-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select, button {
+    padding: 9px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  select { background: #fff; color: var(--navy); min-width: 220px; }
+  .btn-navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn-navy:hover { background: var(--navy-light); }
+  .btn-gold { background: var(--gold); color: var(--navy); border-color: var(--gold-dark); }
+  .btn-gold:hover { background: #F7DC6F; }
+  .btn-outline { background: #fff; color: var(--navy); }
+  .btn-outline:hover { background: #F1F5F9; }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    transition: border-color 0.2s;
+  }
+  .q-card.answered-correct { border-right: 5px solid var(--green); }
+  .q-card.answered-wrong { border-right: 5px solid var(--red); }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .topic-tag {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .q-text {
+    direction: ltr;
+    text-align: left;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  .options-list {
+    direction: ltr;
+    text-align: left;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 600px) {
+    .options-list.grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    background: #F8FAFC;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.98rem;
+    color: var(--text);
+    transition: all 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--navy); background: #F1F5F9; }
+  .opt-btn.selected { border-color: var(--navy); background: #E2E8F0; }
+  .opt-btn.correct { background: var(--green-bg); border-color: var(--green); color: #14532D; font-weight: 700; }
+  .opt-btn.wrong { background: var(--red-bg); border-color: var(--red); color: #7F1D1D; }
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid #CBD5E1;
+    font-size: 0.82rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .explanation {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #FFFBEB;
+    border-right: 4px solid var(--gold-dark);
+    border-radius: 6px;
+    font-size: 0.92rem;
+    color: #78350F;
+    display: none;
+  }
+  .explanation.show { display: block; }
+
+  .summary-box {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+    margin-top: 24px;
+    display: none;
+  }
+  .summary-box.show { display: block; }
+  .summary-box h2 { color: var(--gold); margin-bottom: 10px; }
+  .score-big { font-size: 2.2rem; font-weight: 800; margin: 10px 0; color: var(--gold); }
+</style>
 </head>
 <body>
 
-    <!-- نافذة إدخال الاسم قبل بدء الاختبار -->
-    <div class="overlay" id="name-overlay">
-        <div class="name-modal">
-            <h2>اختبار كفاءة إدخال البيانات</h2>
-            <p>الرجاء إدخال الاسم الثلاثي أو الثنائي للبدء:</p>
-            <input type="text" id="user-fullname" placeholder="مثال: أحمد الخطيب">
-            <button onclick="validateAndStart()">ابـدأ الاختبار</button>
-        </div>
+<header>
+  <h1>امتحان اللغة الإنجليزية التفاعلي الشامل</h1>
+  <p>يشمل جميع الأسئلة الـ 107 الواردة في بنك الأسئلة للمواضيع المرفقة مع الشرح الفوري</p>
+</header>
+
+<div class="sticky-bar">
+  <div class="stats-row">
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <span class="badge" id="stat-total">المعروض: 107</span>
+      <span class="badge" id="stat-answered">تمت الإجابة: 0</span>
+      <span class="badge correct" id="stat-correct">صحيح: 0</span>
+      <span class="badge wrong" id="stat-wrong">خطأ: 0</span>
     </div>
+    <div id="stat-percent" style="color: var(--navy);">النتيجة: 0%</div>
+  </div>
+  <div class="progress-wrap"><div class="progress-fill" id="progress-fill"></div></div>
+</div>
 
-<div class="dashboard">
-    <div class="header">
-        <h1>نظام قياس كفاءة إدخال البيانات (Data Entry)</h1>
-        <p id="welcome-user" style="font-weight: bold; color: #555;"></p>
+<div class="container">
+  <div class="controls">
+    <div class="control-group">
+      <select id="topicFilter" onchange="applyFilters()">
+        <option value="ALL">جميع المواضيع (107 سؤال)</option>
+      </select>
+      <select id="modeSelect" onchange="changeMode()">
+        <option value="instant">وضع التدريب (تصحيح وشرح فوري)</option>
+        <option value="exam">وضع الامتحان (النتيجة عند التسليم)</option>
+      </select>
     </div>
-
-    <div class="instructions">
-        💡 <strong>تنبيه:</strong> الشاشة العلوية ستتبع سطر كتابتك تلقائياً. استخدم زر <code>Tab ↹</code> للأعمدة و<code>Enter ↵</code> للسطر الجديد.
+    <div class="control-group">
+      <button class="btn-outline" onclick="shuffleQuestions()">خلط الأسئلة</button>
+      <button class="btn-outline" onclick="filterWrongOnly()">مراجعة الأخطاء فقط</button>
+      <button class="btn-gold" onclick="submitExam()">تسليم وعرض النتيجة</button>
+      <button class="btn-navy" onclick="resetAll()">إعادة من البداية</button>
     </div>
+  </div>
 
-    <div class="kpi-container">
-        <div>الوقت: <span id="timer">0:00</span></div>
-        <div>الأخطاء الحالية: <span id="mistakes">0</span></div>
-        <div>السرعة المبدئية: <span id="wpm">0</span> WPM</div>
+  <div id="quiz-container"></div>
+
+  <div class="summary-box" id="summary-box">
+    <h2>نتيجة الامتحان النهائية</h2>
+    <div class="score-big" id="final-score">0 / 107 (0%)</div>
+    <p id="final-msg"></p>
+    <div style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn-gold" onclick="filterWrongOnly()">تدرب على الأسئلة التي أخطأت بها</button>
+      <button class="btn-outline" onclick="resetAll()">إعادة الامتحان بالكامل</button>
     </div>
-
-    <div class="text-display" id="quote-display"></div>
-    <textarea id="quote-input" disabled placeholder="سيبدأ الاختبار فوراً..."></textarea>
-
-    <!-- شاشة النتائج النهائية الظاهرة للمتقدم -->
-    <div class="results-modal" id="results">
-        <h2>تم التسليم بنجاح! 🏆</h2>
-        
-        <div class="stats-summary">
-            <div>السرعة الصافية: <span id="final-wpm"></span> WPM</div>
-            <div>الأخطاء: <span id="final-mistakes"></span></div>
-            <div>الدقة: <span id="final-accuracy"></span>%</div>
-            <div>الوقت: <span id="final-time"></span></div>
-        </div>
-
-        <p style="text-align: center; font-weight: bold; color: #333; margin-bottom: 10px;">تقرير تقييم مستواك بناءً على المعايير العالمية:</p>
-        
-        <table class="levels-table">
-            <thead>
-                <tr>
-                    <th>المستوى الوظيفي</th>
-                    <th>السرعة الصافية (Net WPM)</th>
-                    <th>الدقة المطلوبة</th>
-                    <th>حالة مستواك</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr id="row-beginner">
-                    <td>مبتدئ (Beginner)</td>
-                    <td>أقل من 40 WPM</td>
-                    <td>أقل من 95%</td>
-                    <td class="status-cell">-</td>
-                </tr>
-                <tr id="row-average">
-                    <td>متوسط (Average)</td>
-                    <td>40 - 55 WPM</td>
-                    <td>95% - 97%</td>
-                    <td class="status-cell">-</td>
-                </tr>
-                <tr id="row-good">
-                    <td>جيد جداً (Very Good)</td>
-                    <td>56 - 75 WPM</td>
-                    <td>98% - 99%</td>
-                    <td class="status-cell">-</td>
-                </tr>
-                <tr id="row-elite">
-                    <td>خارق / محترف (Elite)</td>
-                    <td>أكثر من 75 WPM</td>
-                    <td>99.5% - 100%</td>
-                    <td class="status-cell">-</td>
-                </tr>
-            </tbody>
-        </table>
-
-        <div class="center-btn" style="margin-top: 20px;">
-            <button onclick="location.reload()">إغلاق الصفحة</button>
-        </div>
-    </div>
+  </div>
 </div>
 
 <script>
-    let participantName = "";
+const ALL_QUESTIONS = [{"id": 1, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The ______ are very busy today.", "options": ["women", "womans", "womanses", "woman"], "ans": 0, "exp": "جمع كلمة woman هو جمع شاذ: women (وليس بإضافة s)."}, {"id": 2, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The plural form of \"cat\" is ______.", "options": ["catss", "cates", "caties", "cats"], "ans": 3, "exp": "جمع منتظم: نضيف s فقط في نهاية الاسم المفرد (cats)."}, {"id": 3, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Choose the correct plural form of \"box\":", "options": ["boxs", "boxes", "boxies", "boxis"], "ans": 1, "exp": "الأسماء المنتهية بـ (x, s, sh, ch, z) نضيف لها es عند الجمع: boxes."}, {"id": 4, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The plural of \"baby\" is ______.", "options": ["babys", "babyes", "babies", "babyies"], "ans": 2, "exp": "ينتهي الاسم بحرف y مسبوقاً بحرف ساكن (b)، لذا يُقلب إلى ies: babies."}, {"id": 5, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "What is the plural form of \"knife\"?", "options": ["knifis", "knifes", "knifeles", "knives"], "ans": 3, "exp": "الأسماء المنتهية بـ fe أو f غالباً تُقلب إلى ves عند الجمع: knives."}, {"id": 6, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "What is the plural form of \"wish\"?", "options": ["wishs", "wishes", "wishies", "wishves"], "ans": 1, "exp": "ينتهي الاسم بـ sh لذا نضيف es عند الجمع: wishes."}, {"id": 7, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "What is the plural form of \"story\"?", "options": ["storys", "storyes", "stories", "storyves"], "ans": 2, "exp": "ينتهي الاسم بحرف y مسبوقاً بحرف ساكن (r)، لذا يُقلب إلى ies: stories."}, {"id": 8, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The plural of \"lady\" is:", "options": ["ladys", "ladyes", "ladies", "ladyies"], "ans": 2, "exp": "ينتهي الاسم بحرف y مسبوقاً بحرف ساكن (d)، لذا يُقلب إلى ies: ladies."}, {"id": 9, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The plural form of \"car\" is ______.", "options": ["carss", "cars", "caries", "cares"], "ans": 1, "exp": "جمع منتظم: نضيف s فقط في نهاية الاسم (cars)."}, {"id": 10, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "I saw two ______ at the zoo.", "options": ["sheep", "sheeps", "sheepes", "sheepis"], "ans": 0, "exp": "كلمة sheep من الأسماء التي تبقى كما هي في المفرد والجمع بدون إضافة s."}, {"id": 11, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "I saw two ______ at the zoo.", "options": ["deers", "deer", "deeres", "deeris"], "ans": 1, "exp": "كلمة deer (غزال) تبقى كما هي في المفرد والجمع بدون تغيير."}, {"id": 12, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Choose the correct plural form of 'goose':", "options": ["geese", "geeses", "geesis", "goose"], "ans": 0, "exp": "جمع شاذ بتغيير الحروف الداخلية: goose → geese."}, {"id": 13, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'ox':", "options": ["ox", "oxen", "oxes", "oxis"], "ans": 1, "exp": "جمع شاذ: جمع كلمة ox (ثور) هو oxen."}, {"id": 14, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'medium':", "options": ["mediums", "medium", "medea", "media"], "ans": 3, "exp": "جمع لاتيني شاذ: medium → media."}, {"id": 15, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'shrimp':", "options": ["shrimps", "shrimpes", "shrimp", "shrimpis"], "ans": 2, "exp": "كلمة shrimp (جمبري) تُستخدم بنفس الصيغة للمفرد والجمع."}, {"id": 16, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'wife':", "options": ["wifes", "wifis", "wife", "wives"], "ans": 3, "exp": "تنتهي الكلمة بـ fe فتُقلب إلى ves عند الجمع: wives."}, {"id": 17, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'datum':", "options": ["datum", "data", "datums", "datumes"], "ans": 1, "exp": "جمع لاتيني شاذ: مفردها datum وجمعها data."}, {"id": 18, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'sugar':", "options": ["sugar", "sugars", "sugares", "sugaris"], "ans": 0, "exp": "كلمة sugar اسم غير معدود (Uncountable) فلا يُجمع بإضافة s."}, {"id": 19, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'aircraft':", "options": ["aircraft", "aircrafts", "aircraftes", "aircrafties"], "ans": 0, "exp": "كلمة aircraft (طائرة) تبقى بصيغتها نفسها في المفرد والجمع."}, {"id": 20, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'bison':", "options": ["bisons", "bison", "bisones", "bisonis"], "ans": 1, "exp": "كلمة bison (ثور أمريكي) لا تتغير بين المفرد والجمع."}, {"id": 21, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'self':", "options": ["self", "selfs", "selfes", "selves"], "ans": 3, "exp": "تنتهي الكلمة بـ f فتُقلب إلى ves عند الجمع: selves."}, {"id": 22, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The ______ are playing outside.", "options": ["Childs", "Children", "Childes", "Childen"], "ans": 1, "exp": "جمع شاذ: child → children."}, {"id": 23, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "My ______ are cold.", "options": ["Foots", "Feet", "Footes", "Footen"], "ans": 1, "exp": "جمع شاذ: foot → feet (والدليل وجود الفعل are)."}, {"id": 24, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "There are many ______ in the zoo.", "options": ["mouses", "mice", "mices", "miceses"], "ans": 1, "exp": "جمع شاذ: mouse → mice."}, {"id": 25, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The ______ are working in the garden.", "options": ["Men", "Mans", "Menes", "Mennes"], "ans": 0, "exp": "جمع شاذ: man → men."}, {"id": 26, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "She bought new ______ for her collection.", "options": ["tooths", "teeths", "toothes", "teeth"], "ans": 3, "exp": "جمع شاذ: tooth → teeth."}, {"id": 27, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "A ______ of sailors worked together to steer the ship.", "options": ["team", "crew", "gang", "troupe"], "ans": 1, "exp": "اسم الجمع (Collective Noun) الخاص بالبحارة أو طاقم الطائرة/السفينة هو crew: a crew of sailors."}, {"id": 28, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "A ______ of elephants trumpeted loudly.", "options": ["crew", "pack", "troop", "herd"], "ans": 3, "exp": "اسم الجمع الخاص بالفيلة والماشية هو herd: a herd of elephants."}, {"id": 29, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "A ______ of musicians played a beautiful symphony.", "options": ["choir", "band", "troop", "cast"], "ans": 1, "exp": "اسم الجمع الخاص بالموسيقيين هو band: a band of musicians."}, {"id": 30, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The noun \"sugar\" is a countable noun.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): السكر (sugar) اسم غير معدود (Uncountable noun)."}, {"id": 31, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The plural noun \"Deer\" is a regular plural noun.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): جمع deer غير منتظم لأنه لا يأخذ s ويبقى كما هو."}, {"id": 32, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The plural noun \"Cars\" is a regular plural noun.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): كلمة cars جمع منتظم بإضافة s."}, {"id": 33, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The plural form of \"child\" is \"children\".", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): جمع child هو children."}, {"id": 34, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The plural of \"mouse\" is \"mouses\".", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): الجمع الصحيح لكلمة mouse هو mice."}, {"id": 35, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The plural of \"man\" is \"men\".", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): جمع man هو men."}, {"id": 36, "topic": "Other / The other / Another", "type": "mcq", "q": "I have two bags. One is red, and ______ is blue.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "عند الحديث عن شيئين محددين (two bags): الأول One، والثاني المتبقي المحدد يكون the other."}, {"id": 37, "topic": "Other / The other / Another", "type": "mcq", "q": "He has one cat, but he wants to get ______ cat.", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "بعد الفراغ اسم مفرد معدود غير محدد (cat) بمعنى 'قطة إضافية'، فنستخدم another."}, {"id": 38, "topic": "Other / The other / Another", "type": "mcq", "q": "Some people like coffee, while ______ prefer tea.", "options": ["others", "the other", "other", "another"], "ans": 0, "exp": "لا يوجد اسم بعد الفراغ والمقصود 'الآخرون' بشكل عام، فنستخدم الضمير others."}, {"id": 39, "topic": "Other / The other / Another", "type": "mcq", "q": "This book is boring. Can you recommend ______ one?", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "كلمة one تدل على مفرد غير محدد (كتاب آخر)، لذا نستخدم another."}, {"id": 40, "topic": "Other / The other / Another", "type": "mcq", "q": "We have five team members. Three are here, but ______ two are sick.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "المجموعة محددة (5 أعضاء)، حضر 3 وبقي الاثنان المحددان الباقيان، فنستخدم the other."}, {"id": 41, "topic": "Other / The other / Another", "type": "mcq", "q": "I don't like this shirt. Do you have it in ______ colors?", "options": ["others", "the other", "other", "another"], "ans": 2, "exp": "بعد الفراغ اسم جمع غير محدد (colors) بمعنى 'ألوان أخرى'، فنستخدم other."}, {"id": 42, "topic": "Other / The other / Another", "type": "mcq", "q": "The party was a lot of fun, but ______ day I was exhausted.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "تعبير اصطلاحي شائع: the other day (في اليوم الآخر / قبل بضعة أيام)."}, {"id": 43, "topic": "Other / The other / Another", "type": "mcq", "q": "Can I have ______ piece of cake?", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "كلمة piece مفرد معدود غير محدد بمعنى 'قطعة إضافية'، فنستخدم another."}, {"id": 44, "topic": "Other / The other / Another", "type": "mcq", "q": "Some students passed the exam, but ______ failed.", "options": ["others", "the other", "other", "another"], "ans": 0, "exp": "لا يوجد اسم بعد الفراغ والمقصود 'آخرون' بشكل عام، فنستخدم الضمير others."}, {"id": 45, "topic": "Other / The other / Another", "type": "mcq", "q": "I have two pens. One is black, and ______ is red.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "يوجد قلمان فقط (two pens)، فالقلم الثاني المتبقي المحدد هو the other."}, {"id": 46, "topic": "Other / The other / Another", "type": "mcq", "q": "Could you please give me ______ example?", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "كلمة example اسم مفرد معدود غير محدد بمعنى 'مثال إضافي'، فنستخدم another."}, {"id": 47, "topic": "Other / The other / Another", "type": "mcq", "q": "She has three cars. One is a sedan, ______ is an SUV, and the last one is a truck.", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "عند تعداد 3 أشياء مفردة: الأول One، والثاني (واحد إضافي غير أخير) another، والأخير the last / the other."}, {"id": 48, "topic": "Other / The other / Another", "type": "mcq", "q": "He finished his work. What did ______ people do?", "options": ["others", "the other", "other", "another"], "ans": 2, "exp": "بعد الفراغ اسم جمع عام (people)، لذا نستخدم other."}, {"id": 49, "topic": "Other / The other / Another", "type": "mcq", "q": "She has two brothers. One is a doctor, and ______ is a teacher.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "أخوان فقط (two brothers): الأول One والثاني المحدد هو the other."}, {"id": 50, "topic": "Other / The other / Another", "type": "mcq", "q": "I need a new pair of shoes. Can you show me ______ pairs?", "options": ["others", "the other", "other", "another"], "ans": 2, "exp": "بعد الفراغ اسم جمع غير محدد (pairs)، فنستخدم other."}, {"id": 51, "topic": "Other / The other / Another", "type": "mcq", "q": "We have to choose one of these two options. Let's consider the pros and cons of ______.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "المقارنة بين خيارين محددين (these two options)، فالثاني المحدد هو the other."}, {"id": 52, "topic": "Other / The other / Another", "type": "mcq", "q": "I need to make ______ phone call before I leave.", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "مفرد معدود غير محدد (phone call) بمعنى 'مكالمة إضافية'، فنستخدم another."}, {"id": 53, "topic": "Other / The other / Another", "type": "mcq", "q": "Some people came by car, and ______ by bus.", "options": ["others", "the other", "other", "another"], "ans": 0, "exp": "لا يوجد اسم بعد الفراغ والمقصود 'آخرون' بشكل عام، فنستخدم الضمير others."}, {"id": 54, "topic": "Other / The other / Another", "type": "mcq", "q": "This is one of my favorite songs. Do you have ______ of his music?", "options": ["others", "the other", "other", "another"], "ans": 2, "exp": "كلمة music اسم غير معدود (Uncountable)، ونستخدم other مع غير المعدود."}, {"id": 55, "topic": "Other / The other / Another", "type": "mcq", "q": "He has three sisters. Two live abroad, and ______ lives in the same city.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "من أصل 3 أخوات، اثنتان في الخارج وبقيت أخت واحدة محددة (the remaining one)، فنستخدم the other."}, {"id": 56, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "I'm so thirsty! Do you have ______ water left?", "options": ["little", "a little", "few", "a few"], "ans": 1, "exp": "الماء (water) غير معدود، والسؤال يطلب كمية قليلة تكفي للشرب (معنى إيجابي)، فنستخدم a little."}, {"id": 57, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "There are ______ students who passed the extremely difficult exam, so the teacher was quite disappointed.", "options": ["a little", "little", "few", "a few"], "ans": 2, "exp": "الطلاب (students) معدود، وكلمة disappointed (محبط) تدل على معنى سلبي (قلة غير كافية)، فنستخدم few."}, {"id": 58, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "Although it was raining, there were ______ people enjoying the outdoor concert.", "options": ["little", "a few", "few", "a little"], "ans": 1, "exp": "الناس (people) جمع معدود، ووجود أشخاص يستمتعون بالحفل رغم المطر يعطي معنى إيجابياً، فنستخدم a few."}, {"id": 59, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "Could you please add ______ sugar to my coffee? It's a bit bitter.", "options": ["few", "a few", "little", "a little"], "ans": 3, "exp": "السكر (sugar) غير معدود، والطلب لإضافة كمية قليلة مناسبة (إيجابي)، فنستخدم a little."}, {"id": 60, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "She saves ______ money each month, so she's slowly building up her savings.", "options": ["few", "a few", "little", "a little"], "ans": 2, "exp": "تنبيه الامتحان: كلمة money غير معدودة. نحوياً المعنى إيجابي (a little)، ولكن في مفتاح إجابة البنك المعتمد الإجابة هي little (الخيار C)."}, {"id": 61, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "I'm glad because there is ______ milk in the glass.", "options": ["a little", "little", "few", "a few"], "ans": 0, "exp": "الحليب (milk) غير معدود، وكلمة glad (سعيد) تدل على معنى إيجابي (كمية كافية)، فنستخدم a little."}, {"id": 62, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "It's Ok we have ______ time to finish the project.", "options": ["little", "a little", "few", "a few"], "ans": 1, "exp": "الوقت (time) غير معدود، وعبارة It's Ok تدل على أن الوقت قليل لكنه كافٍ (إيجابي)، فنستخدم a little."}, {"id": 63, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "She has ______ sugar in her tea, so she couldn't drink her juice.", "options": ["little", "a little", "few", "a few"], "ans": 0, "exp": "السكر (sugar) غير معدود، وعبارة couldn't drink تدل على معنى سلبي (غير كافٍ)، فنستخدم little."}, {"id": 64, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "There are ______ flowers in the garden.", "options": ["little", "a little", "few", "a few"], "ans": 3, "exp": "الأزهار (flowers) اسم جمع معدود، والمعنى عام إيجابي (توجد بعض الأزهار)، فنستخدم a few."}, {"id": 65, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "She has ______ friends in the city, so she feels pleasure.", "options": ["few", "a few", "little", "much"], "ans": 1, "exp": "الأصدقاء (friends) معدود، وكلمة pleasure (سعادة) تدل على معنى إيجابي، فنستخدم a few."}, {"id": 66, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "Fortunately, ______ died in the accident.", "options": ["few", "a few", "a little", "little"], "ans": 0, "exp": "كلمة Fortunately (لحسن الحظ) تعني أن عدد الوفيات كان قليلاً جداً (مرغوب في قلته)، والمعدود المحذوف (people) يأخذ few."}, {"id": 67, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "Unfortunately, ______ died in the accident.", "options": ["few", "a few", "a little", "little"], "ans": 1, "exp": "كلمة Unfortunately (لسوء الحظ) تعني أن عدداً لا بأس به قد توفي (إثبات وجود عدد)، فنستخدم a few."}, {"id": 68, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "I feel angry because there is ______ milk in the glass.", "options": ["a little", "little", "few", "a few"], "ans": 1, "exp": "الحليب غير معدود، وكلمة angry (غاضب) تدل على معنى سلبي (غير كافٍ)، فنستخدم little."}, {"id": 69, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "I am sorry we have ______ time to finish the project.", "options": ["little", "a little", "few", "a few"], "ans": 0, "exp": "الوقت غير معدود، وكلمة sorry (آسف) تدل على معنى سلبي (الوقت لا يكفي)، فنستخدم little."}, {"id": 70, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "She has ______ sugar in her tea, so she can drink her juice.", "options": ["little", "a little", "few", "a few"], "ans": 1, "exp": "السكر غير معدود، وعبارة can drink تدل على معنى إيجابي (كمية كافية)، فنستخدم a little."}, {"id": 71, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "I am glad because there are ______ flowers in the garden.", "options": ["little", "a little", "a few", "few"], "ans": 2, "exp": "الأزهار اسم معدود جمع، وكلمة glad تدل على معنى إيجابي، فنستخدم a few."}, {"id": 72, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "She has ______ friends in the city, so she feels sad.", "options": ["few", "a few", "little", "much"], "ans": 0, "exp": "الأصدقاء معدود، وكلمة sad (حزينة) تدل على معنى سلبي (قلة شديدة)، فنستخدم few."}, {"id": 73, "topic": "Little / A little / Few / A few", "type": "tf", "q": "'Little' is used with uncountable nouns to indicate a small amount.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): تُستخدم little مع الأسماء غير المعدودة للدلالة على كمية قليلة."}, {"id": 74, "topic": "Little / A little / Few / A few", "type": "tf", "q": "If you say \"I have little money,\" it means you have enough money for your needs or a small, but positive, amount.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): عبارة little money (بدون a) تعني نقوداً قليلة جداً وغير كافية (معنى سلبي)."}, {"id": 75, "topic": "Little / A little / Few / A few", "type": "tf", "q": "'Few friends' suggests you have some friends, which is a positive statement.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): عبارة few friends (بدون a) تعني قلة سلبية، بينما a few friends هي الإيجابية."}, {"id": 76, "topic": "Little / A little / Few / A few", "type": "tf", "q": "'A Little sugar' correctly indicates a small, insufficient amount of an uncountable noun.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): وجود (a) في a little يدل على كمية قليلة ولكنها كافية (sufficient)، وليست غير كافية."}, {"id": 77, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ eggs are in a dozen?", "options": ["far", "long", "many", "old"], "ans": 2, "exp": "البيض (eggs) اسم جمع معدود، لذا نسأل عن العدد باستخدام How many."}, {"id": 78, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ water do you drink in a day?", "options": ["much", "many", "old", "long"], "ans": 0, "exp": "الماء (water) اسم غير معدود، لذا نسأل عن الكمية باستخدام How much."}, {"id": 79, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ is your grandmother?", "options": ["far", "much", "many", "old"], "ans": 3, "exp": "للسؤال عن العمر نستخدم How old."}, {"id": 80, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ is the nearest gas station?", "options": ["many", "far", "much", "tall"], "ans": 1, "exp": "للسؤال عن المسافة (أقرب محطة وقود) نستخدم How far."}, {"id": 81, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ is the flight to London?", "options": ["many", "much", "long", "old"], "ans": 2, "exp": "للسؤال عن المدة الزمنية للرحلة نستخدم How long."}, {"id": 82, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ is your father?", "options": ["much", "many", "old", "often"], "ans": 2, "exp": "للسؤال عن عمر الأب نستخدم How old."}, {"id": 83, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "Which question would you use to find out the quantity of a countable noun, like apples?", "options": ["How much apples are there?", "How long are the apples?", "How many apples are there?", "How tall are the apples?"], "ans": 2, "exp": "مع الأسماء المعدودة مثل apples نستخدم How many."}, {"id": 84, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "To ask about the duration of an event, such as a journey, you would most appropriately use:", "options": ["How much was the journey?", "How long did the journey take?", "How many stops did the journey have?", "How tall were the mountains during the journey?"], "ans": 1, "exp": "للسؤال عن المدة الزمنية (duration) نستخدم How long."}, {"id": 85, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "If you want to know a person's height, the correct question to ask is:", "options": ["How long are you?", "How much do you weigh?", "How tall are you?", "How many centimeters are you?"], "ans": 2, "exp": "للسؤال عن طول الشخص العمودي (height) نستخدم How tall."}, {"id": 86, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "What is the term for your mother's sister?", "options": ["Niece", "Aunt", "Cousin", "Parents"], "ans": 1, "exp": "أخت الأم (الخالة) أو أخت الأب (العمة) تُسمى Aunt."}, {"id": 87, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "Your brother's daughter is your:", "options": ["Cousin", "Sister-in-law", "Niece", "Granddaughter"], "ans": 2, "exp": "ابنة الأخ أو ابنة الأخت تُسمى Niece."}, {"id": 88, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "What is the male equivalent of a Niece?", "options": ["Uncle", "Nephew", "Grandson", "Cousin"], "ans": 1, "exp": "المقابل المذكر لـ Niece (ابنة الأخ/الأخت) هو Nephew (ابن الأخ/الأخت)."}, {"id": 89, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "The father of your spouse is your:", "options": ["Brother-in-law", "Father", "Father-in-law", "Stepfather"], "ans": 2, "exp": "والد الزوج أو والد الزوجة (الحمو) يُسمى Father-in-law."}, {"id": 90, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "The grandmother is the mother of your father ______:", "options": ["Sibling and Spouse", "Niece and Nephew", "Parents", "Aunt and Uncle"], "ans": 2, "exp": "حسب مخطط العائلة في الملف المرفق، الوالدان هما Parents (Mother & Father)."}, {"id": 91, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "The term for the relationship between two people who are married is ______.", "options": ["Uncle", "Nephew", "Grandson", "Spouse"], "ans": 3, "exp": "مصطلح Spouse يُطلق على الزوج أو الزوجة."}, {"id": 92, "topic": "Will vs. Going to (المستقبل)", "type": "tf", "q": "If you see dark clouds in the sky, 'It is going to rain' is the correct form to use.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): عند وجود دليل مرئي حالي (الغيوم السوداء) نستخدم going to للتوقع."}, {"id": 93, "topic": "Will vs. Going to (المستقبل)", "type": "tf", "q": "'Will' is commonly used to make formal promises.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): تُستخدم will للتعبير عن الوعود (Promises)."}, {"id": 94, "topic": "Will vs. Going to (المستقبل)", "type": "tf", "q": "We use 'will' for activities that are part of a pre-arranged schedule or plan.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): للخطط والترتيبات المسبقة نستخدم going to وليس will."}, {"id": 95, "topic": "Will vs. Going to (المستقبل)", "type": "tf", "q": "In the sentence 'I think it will be a nice day tomorrow,' 'will' is used for a prediction based on opinion.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): التوقع المبني على رأي شخصي بدون دليل مادي (I think) يستخدم will."}, {"id": 96, "topic": "Will vs. Going to (المستقبل)", "type": "tf", "q": "When offering to do something for someone, 'I'm going to' is more natural than 'I'll'.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): عند عرض المساعدة على شخص ما (Offer) نستخدم I'll وليس I'm going to."}, {"id": 97, "topic": "Comparative & Superlative (المقارنة والتفضيل)", "type": "mcq", "q": "Which of the following is the superlative form of 'good'?", "options": ["gooder", "goodest", "better", "best"], "ans": 3, "exp": "صفة شاذة: good → المقارنة better → التفضيل best."}, {"id": 98, "topic": "Comparative & Superlative (المقارنة والتفضيل)", "type": "mcq", "q": "Complete the sentence: 'My car runs ______ than yours'.", "options": ["most fast", "faster", "more fast", "fastest"], "ans": 1, "exp": "صفة قصيرة (fast) في صيغة المقارنة لوجود than، فنضيف er: faster."}, {"id": 99, "topic": "Comparative & Superlative (المقارنة والتفضيل)", "type": "mcq", "q": "Complete the sentence: 'This is ______ song I've ever heard!'", "options": ["the catchiest", "more catchy", "catchier", "most catchy"], "ans": 0, "exp": "صفة من مقطعين تنتهي بـ y (catchy)، في صيغة التفضيل (I've ever heard) نقلب y إلى iest ونسبقها بـ the: the catchiest."}, {"id": 100, "topic": "Comparative & Superlative (المقارنة والتفضيل)", "type": "mcq", "q": "What is the correct superlative form of 'little' (referring to quantity)?", "options": ["less", "least", "more little", "most little"], "ans": 1, "exp": "صفة شاذة للكمية: little → المقارنة less → التفضيل least."}, {"id": 101, "topic": "Conjunctions (أدوات الربط)", "type": "mcq", "q": "Which conjunction best completes the sentence? 'I wanted to go for a run, ______ it started to rain heavily'.", "options": ["and", "so", "or", "but"], "ans": 3, "exp": "الجملتان متناقضتان (أردت الجري لكنها أمطرت بغزارة)، لذا نستخدم أداة التناقض but."}, {"id": 102, "topic": "Conjunctions (أدوات الربط)", "type": "mcq", "q": "Choose the correct correlative conjunction pair: '______ the cake ______ the cookies are ready yet'.", "options": ["Not only / or", "Either / nor", "Both / or", "Neither / nor"], "ans": 3, "exp": "كلمة yet في نهاية الجملة تدل على النفي، والرابط المزدوج للنفي هو Neither ... nor."}, {"id": 103, "topic": "Conjunctions (أدوات الربط)", "type": "mcq", "q": "Complete the sentence: 'You can have ______ tea ______ coffee, but not both'.", "options": ["Not only / or", "Either / or", "Both / or", "Neither / nor"], "ans": 1, "exp": "تنبيه هام: المعنى الصحيح نحوياً هو Either / or (إما الشاي أو القهوة ولكن ليس كلاهما). ملاحظة: في ملف البنك الأصلي يوجد خطأ مطبعي في الخيارات حيث كُتب الخيار B 'Either / nor' ووُضعت الإجابة D، لذا انتبه لصيغة السؤال في الامتحان!"}, {"id": 104, "topic": "Do vs. Make", "type": "mcq", "q": "Can you ______ me a copy of the document?", "options": ["do", "make", "get", "provide"], "ans": 1, "exp": "لإنتاج أو عمل نسخة (a copy) نستخدم الفعل make: make a copy."}, {"id": 105, "topic": "Do vs. Make", "type": "mcq", "q": "I'll ______ my best to help you.", "options": ["do", "make", "try", "give"], "ans": 0, "exp": "تعبير ثابت مع do: do one's best (يبذل قصارى جهده)."}, {"id": 106, "topic": "Do vs. Make", "type": "mcq", "q": "What do you ______ for a living?", "options": ["make", "do", "work", "perform"], "ans": 1, "exp": "للسؤال عن طبيعة العمل والمهنة نستخدم do: What do you do for a living?"}, {"id": 107, "topic": "Phrasal Verbs (الأفعال المركبة)", "type": "mcq", "q": "Don't forget to ______ the lights when you leave.", "options": ["turn on", "turn up", "turn down", "turn off"], "ans": 3, "exp": "عند المغادرة نطفئ الأضواء: turn off (عكس turn on التي تعني يشغّل)."}];
 
-    function validateAndStart() {
-        const nameInput = document.getElementById('user-fullname').value.trim();
-        const words = nameInput.split(/\s+/);
-        
-        if (words.length < 2) {
-            alert("الرجاء إدخال الاسم مكوناً من مقطعين على الأقل.");
-            return;
-        }
+let currentList = [...ALL_QUESTIONS];
+let userAnswers = {}; // id -> selected option index
+let examSubmitted = false;
+let mode = 'instant'; // 'instant' or 'exam'
 
-        participantName = nameInput;
-        document.getElementById('welcome-user').innerText = `الممتحن الحالي: ${participantName}`;
-        document.getElementById('name-overlay').style.display = 'none';
-        initTest();
+const letters = ['A', 'B', 'C', 'D'];
+
+function initTopics() {
+  const select = document.getElementById('topicFilter');
+  const counts = {};
+  ALL_QUESTIONS.forEach(q => {
+    counts[q.topic] = (counts[q.topic] || 0) + 1;
+  });
+  Object.keys(counts).forEach(topic => {
+    const opt = document.createElement('option');
+    opt.value = topic;
+    opt.textContent = `${topic} (${counts[topic]})`;
+    select.appendChild(opt);
+  });
+}
+
+function changeMode() {
+  mode = document.getElementById('modeSelect').value;
+  examSubmitted = false;
+  document.getElementById('summary-box').classList.remove('show');
+  renderQuiz();
+}
+
+function applyFilters() {
+  const topic = document.getElementById('topicFilter').value;
+  if (topic === 'ALL') {
+    currentList = [...ALL_QUESTIONS];
+  } else {
+    currentList = ALL_QUESTIONS.filter(q => q.topic === topic);
+  }
+  document.getElementById('summary-box').classList.remove('show');
+  renderQuiz();
+}
+
+function shuffleQuestions() {
+  for (let i = currentList.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [currentList[i], currentList[j]] = [currentList[j], currentList[i]];
+  }
+  renderQuiz();
+}
+
+function filterWrongOnly() {
+  const wrongList = ALL_QUESTIONS.filter(q => userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.ans);
+  if (wrongList.length === 0) {
+    alert('لا توجد أخطاء مسجلة حالياً! ممتاز.');
+    return;
+  }
+  wrongList.forEach(q => delete userAnswers[q.id]);
+  currentList = wrongList;
+  examSubmitted = false;
+  document.getElementById('summary-box').classList.remove('show');
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetAll() {
+  userAnswers = {};
+  examSubmitted = false;
+  document.getElementById('topicFilter').value = 'ALL';
+  currentList = [...ALL_QUESTIONS];
+  document.getElementById('summary-box').classList.remove('show');
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectOption(qId, optIdx) {
+  if (mode === 'instant' && userAnswers[qId] !== undefined) return;
+  if (mode === 'exam' && examSubmitted) return;
+
+  userAnswers[qId] = optIdx;
+  renderQuiz();
+}
+
+function submitExam() {
+  examSubmitted = true;
+  renderQuiz();
+
+  const total = currentList.length;
+  let correct = 0;
+  currentList.forEach(q => {
+    if (userAnswers[q.id] === q.ans) correct++;
+  });
+  const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+  const box = document.getElementById('summary-box');
+  document.getElementById('final-score').textContent = `${correct} / ${total} (${pct}%)`;
+  let msg = '';
+  if (pct >= 90) msg = 'أداء ممتاز جداً! أنت جاهز تماماً للامتحان غداً.';
+  else if (pct >= 75) msg = 'أداء جيد جداً! راجع الأخطاء القليلة المتبقية لتضمن العلامة الكاملة.';
+  else if (pct >= 50) msg = 'جيد، لكن يُنصح بمراجعة القواعد التي أخطأت فيها وإعادة المحاولة.';
+  else msg = 'تحتاج إلى مراجعة القواعد والتركيز على الكلمات المفتاحية لكل قاعدة.';
+  document.getElementById('final-msg').textContent = msg;
+  box.classList.add('show');
+  box.scrollIntoView({ behavior: 'smooth' });
+}
+
+function updateStats() {
+  const total = currentList.length;
+  let answered = 0;
+  let correct = 0;
+  let wrong = 0;
+
+  currentList.forEach(q => {
+    if (userAnswers[q.id] !== undefined) {
+      answered++;
+      if (mode === 'instant' || examSubmitted) {
+        if (userAnswers[q.id] === q.ans) correct++;
+        else wrong++;
+      }
+    }
+  });
+
+  document.getElementById('stat-total').textContent = `المعروض: ${total}`;
+  document.getElementById('stat-answered').textContent = `تمت الإجابة: ${answered}`;
+  document.getElementById('stat-correct').textContent = `صحيح: ${correct}`;
+  document.getElementById('stat-wrong').textContent = `خطأ: ${wrong}`;
+
+  const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+  document.getElementById('stat-percent').textContent = `النتيجة: ${pct}%`;
+
+  const progressPct = total > 0 ? Math.round((answered / total) * 100) : 0;
+  document.getElementById('progress-fill').style.width = `${progressPct}%`;
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+
+  currentList.forEach((q, index) => {
+    const selected = userAnswers[q.id];
+    const isAnswered = selected !== undefined;
+    const reveal = (mode === 'instant' && isAnswered) || (mode === 'exam' && examSubmitted);
+
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    if (reveal && isAnswered) {
+      card.classList.add(selected === q.ans ? 'answered-correct' : 'answered-wrong');
     }
 
-    const generateData = () => {
-        const firstNames = ["أحمد", "محمد", "علي", "عمر", "خالد", "طارق", "سامر", "يوسف", "زياد", "كرم", "فراس", "رامي", "حسام"];
-        const lastNames = ["الخطيب", "المصري", "الشرع", "العبادي", "الزعبي", "الحسن", "النعيمي", "المجالي", "السعيد", "النجار", "الروسان"];
-        let dataStr = "";
-        let id = 1001;
-        
-        for (let i = 0; i < 100; i++) {
-            let fname = firstNames[Math.floor(Math.random() * firstNames.length)];
-            let lname = lastNames[Math.floor(Math.random() * lastNames.length)];
-            let age = Math.floor(Math.random() * (60 - 20 + 1)) + 20;
-            
-            dataStr += `${id}\t${fname} ${lname}\t${age}`;
-            if (i < 99) dataStr += "\n";
-            id++;
-        }
-        return dataStr;
-    };
+    const meta = document.createElement('div');
+    meta.className = 'q-meta';
+    meta.innerHTML = `<span>سؤال ${index + 1} من ${currentList.length}</span><span class="topic-tag">${q.topic}</span>`;
+    card.appendChild(meta);
 
-    const quoteDisplayElement = document.getElementById('quote-display');
-    const quoteInputElement = document.getElementById('quote-input');
-    const timerElement = document.getElementById('timer');
-    const mistakesElement = document.getElementById('mistakes');
-    const wpmElement = document.getElementById('wpm');
-    const resultsElement = document.getElementById('results');
-    
-    let targetText = '';
-    let startTime;
-    let timerInterval;
-    let currentMistakes = 0;
-    let isTestActive = false;
+    const qText = document.createElement('div');
+    qText.className = 'q-text';
+    qText.textContent = `${index + 1}. ${q.q}`;
+    card.appendChild(qText);
 
-    quoteInputElement.addEventListener('keydown', function(e) {
-        if (e.key === 'Tab') {
-            e.preventDefault();
-            const start = this.selectionStart;
-            const end = this.selectionEnd;
-            this.value = this.value.substring(0, start) + "\t" + this.value.substring(end);
-            this.selectionStart = this.selectionEnd = start + 1;
-            this.dispatchEvent(new Event('input'));
-        }
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'options-list' + (q.options.every(o => o.length <= 22) ? ' grid-2' : '');
+
+    q.options.forEach((optText, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+
+      if (reveal) {
+        btn.disabled = true;
+        if (i === q.ans) btn.classList.add('correct');
+        else if (i === selected && selected !== q.ans) btn.classList.add('wrong');
+      } else if (selected === i) {
+        btn.classList.add('selected');
+      }
+
+      btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${optText}</span>`;
+      btn.onclick = () => selectOption(q.id, i);
+      optsDiv.appendChild(btn);
     });
 
-    function initTest() {
-        targetText = generateData();
-        quoteDisplayElement.innerHTML = '';
-        quoteInputElement.value = '';
-        quoteInputElement.disabled = false;
-        quoteInputElement.focus();
-        
-        currentMistakes = 0;
-        isTestActive = false;
-        clearInterval(timerInterval);
-        
-        timerElement.innerText = '0:00';
-        mistakesElement.innerText = '0';
-        wpmElement.innerText = '0';
-        resultsElement.style.display = 'none';
+    card.appendChild(optsDiv);
 
-        targetText.split('').forEach(character => {
-            const characterSpan = document.createElement('span');
-            characterSpan.innerText = character;
-            quoteDisplayElement.appendChild(characterSpan);
-        });
-        
-        quoteDisplayElement.childNodes[0].classList.add('current');
-    }
+    const expDiv = document.createElement('div');
+    expDiv.className = 'explanation' + (reveal ? ' show' : '');
+    expDiv.innerHTML = `<strong>الشرح:</strong> ${q.exp}`;
+    card.appendChild(expDiv);
 
-    function formatTime(secondsTotal) {
-        const m = Math.floor(secondsTotal / 60);
-        const s = Math.floor(secondsTotal % 60);
-        return `${m}:${s < 10 ? '0' : ''}${s}`;
-    }
+    container.appendChild(card);
+  });
 
-    function startTimer() {
-        startTime = new Date();
-        timerInterval = setInterval(() => {
-            const timeElapsed = (new Date() - startTime) / 1000;
-            timerElement.innerText = formatTime(timeElapsed);
-            
-            const minutes = timeElapsed / 60;
-            const grossKeystrokes = quoteInputElement.value.length;
-            const wordsTyped = grossKeystrokes / 5;
-            
-            if (minutes > 0 && wordsTyped > 0) {
-                let currentWPM = Math.round((wordsTyped - currentMistakes) / minutes);
-                wpmElement.innerText = currentWPM > 0 ? currentWPM : 0;
-            }
-        }, 1000);
-    }
+  updateStats();
+}
 
-    quoteInputElement.addEventListener('input', () => {
-        if (!isTestActive) {
-            isTestActive = true;
-            startTimer();
-        }
-
-        const arrayQuote = quoteDisplayElement.querySelectorAll('span');
-        const arrayValue = quoteInputElement.value.split('');
-        
-        let mistakesCount = 0;
-        let correctChars = 0;
-
-        arrayQuote.forEach((characterSpan, index) => {
-            const character = arrayValue[index];
-            characterSpan.classList.remove('current');
-
-            if (character == null) {
-                characterSpan.classList.remove('correct');
-                characterSpan.classList.remove('incorrect');
-            } else if (character === characterSpan.innerText) {
-                characterSpan.classList.add('correct');
-                characterSpan.classList.remove('incorrect');
-                correctChars++;
-            } else {
-                characterSpan.classList.remove('correct');
-                characterSpan.classList.add('incorrect');
-                mistakesCount++;
-            }
-        });
-
-        if (arrayValue.length < arrayQuote.length) {
-            const activeSpan = arrayQuote[arrayValue.length];
-            activeSpan.classList.add('current');
-            
-            const topPos = activeSpan.offsetTop - quoteDisplayElement.offsetTop;
-            quoteDisplayElement.scrollTo({
-                top: topPos - 60,
-                behavior: 'smooth'
-            });
-        }
-
-        currentMistakes = mistakesCount;
-        mistakesElement.innerText = currentMistakes;
-
-        if (arrayValue.length === arrayQuote.length) {
-            finishTest(mistakesCount, correctChars, arrayValue.length);
-        }
-    });
-
-    function finishTest(finalMistakes, correctChars, totalKeystrokes) {
-        clearInterval(timerInterval);
-        quoteInputElement.disabled = true;
-        
-        const exactTimeSec = (new Date() - startTime) / 1000;
-        const exactMinutes = exactTimeSec / 60;
-        
-        const grossWPM = (totalKeystrokes / 5) / exactMinutes;
-        let netWPM = Math.round(grossWPM - (finalMistakes / exactMinutes));
-        netWPM = netWPM > 0 ? netWPM : 0;
-        
-        const accuracy = totalKeystrokes > 0 ? ((correctChars / totalKeystrokes) * 100).toFixed(1) : 0;
-
-        const finalMin = Math.floor(exactTimeSec / 60);
-        const finalSec = Math.floor(exactTimeSec % 60);
-        const timeStr = `${finalMin} دقيقة و ${finalSec} ثانية`;
-
-        document.getElementById('final-wpm').innerText = netWPM;
-        document.getElementById('final-mistakes').innerText = finalMistakes;
-        document.getElementById('final-accuracy').innerText = accuracy;
-        document.getElementById('final-time').innerText = timeStr;
-        
-        updateLevelTable(netWPM);
-        resultsElement.style.display = 'block';
-
-        // إرسال النتيجة إلى إيميلك بصمت تام
-        sendResultToEmailSilently(participantName, netWPM, finalMistakes, accuracy, timeStr);
-    }
-
-    function updateLevelTable(wpm) {
-        ['beginner', 'average', 'good', 'elite'].forEach(id => {
-            const row = document.getElementById(`row-${id}`);
-            row.classList.remove('highlight');
-            row.querySelector('.status-cell').innerText = '-';
-        });
-
-        let targetId = 'beginner';
-        if (wpm >= 76) targetId = 'elite';
-        else if (wpm >= 56) targetId = 'good';
-        else if (wpm >= 40) targetId = 'average';
-
-        const matchedRow = document.getElementById(`row-${targetId}`);
-        matchedRow.classList.add('highlight');
-        matchedRow.querySelector('.status-cell').innerHTML = '<span style="color: #2e7d32; font-size: 1.3rem; font-weight: bold;">✔️ مستواك الحالي</span>';
-    }
-
-    function sendResultToEmailSilently(name, wpm, mistakes, accuracy, time) {
-        // الرابط الخاص بك الذي تم إرفاقه
-        const formspreeUrl = "https://formspree.io/f/mykrnveo"; 
-
-        fetch(formspreeUrl, {
-            method: 'POST',
-            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                "اسم المتقدم": name,
-                "السرعة الصافية": wpm + " WPM",
-                "نسبة الدقة": accuracy + "%",
-                "عدد الأخطاء": mistakes,
-                "الوقت المستغرق": time
-            })
-        }).catch(() => {
-            // كود صامت تماماً في حال حدوث أي شيء لن يعلم المتقدم
-        });
-    }
-
-    initTest();
+initTopics();
+renderQuiz();
 </script>
 </body>
 </html>
