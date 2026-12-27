@@ -1,279 +1,1483 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>امتحان اللغة الإنجليزية الشامل - 160 سؤال تدريبي</title>
+<title>امتحان اللغة الإنجليزية الشامل - 250 سؤال تدريبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --navy: #1E293B;
-    --navy-light: #334155;
+    --navy-deep: #0F172A;
+    --navy-soft: #334155;
     --gold: #F4D03F;
-    --gold-dark: #D4AC0D;
-    --bg: #F8FAFC;
-    --card: #FFFFFF;
-    --text: #0F172A;
-    --muted: #64748B;
-    --green: #16A34A;
-    --green-bg: #DCFCE7;
-    --red: #DC2626;
-    --red-bg: #FEE2E2;
-    --border: #E2E8F0;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
-  body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 60px; }
+    --gold-rich: #EAB308;
+    --gold-dark: #B45309;
+    --gold-soft: #FEF9C3;
 
-  header {
-    background: var(--navy);
+    --bg: #F1F5F9;
+    --bg-accent: rgba(244, 208, 63, 0.08);
+    --card: #FFFFFF;
+    --surface: #F8FAFC;
+    --surface-hover: #F1F5F9;
+    --glass: rgba(255, 255, 255, 0.88);
+
+    --text: #0F172A;
+    --text-secondary: #334155;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+
+    --green: #15803D;
+    --green-border: #22C55E;
+    --green-bg: #DCFCE7;
+    --green-text: #14532D;
+
+    --red: #B91C1C;
+    --red-border: #EF4444;
+    --red-bg: #FEE2E2;
+    --red-text: #7F1D1D;
+
+    --blue-bg: #EFF6FF;
+    --blue-text: #1D4ED8;
+    --blue-border: #BFDBFE;
+
+    --amber-bg: #FFFBEB;
+    --amber-border: #D97706;
+    --amber-text: #78350F;
+    --warn-pill-bg: #FEF3C7;
+    --warn-pill-text: #92400E;
+
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+    --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03);
+    --shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.14);
+
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --ring-track: rgba(255, 255, 255, 0.14);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0B1120;
+    --bg-accent: rgba(244, 208, 63, 0.05);
+    --card: #151F32;
+    --surface: #1A253A;
+    --surface-hover: #22304A;
+    --glass: rgba(15, 23, 42, 0.88);
+
+    --text: #F1F5F9;
+    --text-secondary: #E2E8F0;
+    --muted: #94A3B8;
+    --border: #263449;
+    --border-strong: #364761;
+
+    --green: #4ADE80;
+    --green-border: #22C55E;
+    --green-bg: rgba(34, 197, 94, 0.16);
+    --green-text: #BBF7D0;
+
+    --red: #F87171;
+    --red-border: #EF4444;
+    --red-bg: rgba(239, 68, 68, 0.16);
+    --red-text: #FECACA;
+
+    --blue-bg: rgba(59, 130, 246, 0.16);
+    --blue-text: #93C5FD;
+    --blue-border: rgba(59, 130, 246, 0.3);
+
+    --amber-bg: rgba(245, 158, 11, 0.12);
+    --amber-border: #F59E0B;
+    --amber-text: #FDE68A;
+    --warn-pill-bg: rgba(245, 158, 11, 0.22);
+    --warn-pill-text: #FCD34D;
+
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.22);
+    --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.32);
+    --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.45);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    background-image: radial-gradient(circle at 15% 0%, var(--bg-accent) 0%, transparent 45%),
+                      radial-gradient(circle at 85% 20%, rgba(30, 41, 59, 0.04) 0%, transparent 40%);
+    color: var(--text);
+    font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+    line-height: 1.65;
+    padding-bottom: 72px;
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== Hero Header ===== */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0B1220 0%, #1E293B 55%, #25344B 100%);
     color: #fff;
-    padding: 20px 16px;
-    border-bottom: 4px solid var(--gold);
+    padding: 34px 18px 30px;
+    border-bottom: 3px solid var(--gold);
     text-align: center;
   }
-  header h1 { font-size: 1.45rem; margin-bottom: 6px; color: var(--gold); }
-  header p { font-size: 0.92rem; color: #CBD5E1; }
 
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 18% 20%, rgba(244, 208, 63, 0.16) 0%, transparent 38%),
+      radial-gradient(circle at 82% 85%, rgba(56, 189, 248, 0.09) 0%, transparent 42%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+    z-index: 1;
+  }
+
+  .theme-toggle {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #F8FAFC;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+  }
+
+  .theme-toggle:hover {
+    background: rgba(244, 208, 63, 0.2);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .theme-toggle svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: rgba(244, 208, 63, 0.14);
+    border: 1px solid rgba(244, 208, 63, 0.35);
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.2px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.38rem, 3.2vw, 2rem);
+    font-weight: 800;
+    line-height: 1.35;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+  }
+
+  .hero p {
+    max-width: 680px;
+    margin: 0 auto;
+    font-size: 0.94rem;
+    color: #CBD5E1;
+    line-height: 1.6;
+  }
+
+  .hero-metrics {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .hero-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.84rem;
+    color: #E2E8F0;
+    font-weight: 600;
+    backdrop-filter: blur(6px);
+  }
+
+  .hero-chip strong {
+    color: var(--gold);
+    font-weight: 800;
+  }
+
+  /* ===== Sticky Stats Bar ===== */
   .sticky-bar {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: #fff;
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    padding: 10px 16px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    padding: 10px 16px 11px;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
   }
-  .stats-row {
-    max-width: 900px;
+
+  .sticky-inner {
+    max-width: 960px;
     margin: 0 auto;
+  }
+
+  .stats-row {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    font-size: 0.9rem;
-    font-weight: 600;
+    gap: 8px 12px;
   }
+
+  .stats-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+
   .badge {
-    padding: 4px 10px;
-    border-radius: 20px;
-    background: #F1F5F9;
-    color: var(--navy);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
   }
-  .badge.correct { background: var(--green-bg); color: var(--green); }
-  .badge.wrong { background: var(--red-bg); color: var(--red); }
+
+  .badge svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+
+  .badge.correct {
+    background: var(--green-bg);
+    border-color: rgba(34, 197, 94, 0.35);
+    color: var(--green);
+  }
+
+  .badge.wrong {
+    background: var(--red-bg);
+    border-color: rgba(239, 68, 68, 0.35);
+    color: var(--red);
+  }
+
+  .percent-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 13px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 0.86rem;
+    font-weight: 800;
+    white-space: nowrap;
+    box-shadow: var(--shadow-sm);
+  }
+
+  [data-theme="dark"] .percent-pill {
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
 
   .progress-wrap {
-    max-width: 900px;
-    margin: 8px auto 0;
-    height: 7px;
-    background: #E2E8F0;
-    border-radius: 99px;
+    margin-top: 9px;
+    height: 8px;
+    background: var(--surface-hover);
+    border: 1px solid var(--border);
+    border-radius: 999px;
     overflow: hidden;
+    display: flex;
   }
-  .progress-fill {
+
+  .progress-seg {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
-    transition: width 0.3s ease;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .container { max-width: 900px; margin: 20px auto; padding: 0 14px; }
+  .progress-seg.seg-correct { background: linear-gradient(90deg, #16A34A, #22C55E); }
+  .progress-seg.seg-wrong { background: linear-gradient(90deg, #DC2626, #EF4444); }
+  .progress-seg.seg-pending { background: linear-gradient(90deg, #D4AC0D, #F4D03F); }
 
+  /* ===== Main Container ===== */
+  .container {
+    max-width: 960px;
+    margin: 22px auto 0;
+    padding: 0 16px;
+  }
+
+  /* ===== Control Panel ===== */
   .controls {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 20px;
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .controls-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 720px) {
+    .controls-grid {
+      grid-template-columns: 1.25fr 1fr 1.15fr;
+    }
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    padding-right: 2px;
+  }
+
+  .select-wrap,
+  .search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .select-wrap::after {
+    content: "";
+    position: absolute;
+    left: 13px;
+    width: 8px;
+    height: 8px;
+    border-left: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(-45deg) translateY(-2px);
+    pointer-events: none;
+  }
+
+  select,
+  .search-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.89rem;
+    font-weight: 600;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  select {
+    padding-left: 34px;
+    cursor: pointer;
+  }
+
+  .search-wrap svg.search-icon {
+    position: absolute;
+    right: 12px;
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .search-input {
+    padding-right: 36px;
+    padding-left: 34px;
+    font-weight: 500;
+  }
+
+  .search-clear {
+    position: absolute;
+    left: 8px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    line-height: 1;
+    transition: background-color 0.15s;
+  }
+
+  .search-clear.show { display: inline-flex; }
+  .search-clear:hover { background: var(--border-strong); }
+
+  select:focus,
+  .search-input:focus {
+    outline: none;
+    border-color: var(--gold-rich);
+    background: var(--card);
+    box-shadow: 0 0 0 3px rgba(244, 208, 63, 0.25);
+  }
+
+  .actions-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 9px;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid transparent;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid rgba(244, 208, 63, 0.55);
+    outline-offset: 2px;
+  }
+
+  .btn-outline {
+    background: var(--card);
+    color: var(--text-secondary);
+    border-color: var(--border-strong);
+  }
+
+  .btn-outline:hover {
+    background: var(--surface-hover);
+    border-color: var(--navy-soft);
+    color: var(--text);
+  }
+
+  .btn-navy {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-color: var(--navy);
+  }
+
+  .btn-navy:hover {
+    background: var(--navy-soft);
+    border-color: var(--navy-soft);
+  }
+
+  [data-theme="dark"] .btn-navy {
+    background: #2B3B55;
+    border-color: #3A4D6D;
+  }
+
+  [data-theme="dark"] .btn-navy:hover {
+    background: #364A6A;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #F7DC6F 0%, #F4D03F 60%, #E5B91C 100%);
+    color: #0F172A;
+    border-color: #D4AC0D;
+    box-shadow: 0 3px 10px rgba(212, 172, 13, 0.28);
+  }
+
+  .btn-gold:hover {
+    filter: brightness(1.04);
+    box-shadow: 0 5px 14px rgba(212, 172, 13, 0.36);
+  }
+
+  .btn-wrong-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--red-bg);
+    color: var(--red);
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+
+  .btn-spacer {
+    flex: 1 1 auto;
+    display: none;
+  }
+
+  @media (min-width: 720px) {
+    .btn-spacer { display: block; }
+  }
+
+  /* ===== Active Filter Banner ===== */
+  .filter-banner {
+    display: none;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 15px;
+    margin-bottom: 16px;
+    background: var(--blue-bg);
+    border: 1px solid var(--blue-border);
+    border-radius: var(--radius-md);
+    color: var(--blue-text);
+    font-size: 0.87rem;
+    font-weight: 700;
   }
-  .control-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  select, button {
-    padding: 9px 13px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    font-size: 0.9rem;
-    cursor: pointer;
-    font-weight: 600;
-  }
-  select { background: #fff; color: var(--navy); min-width: 240px; }
-  .btn-navy { background: var(--navy); color: #fff; border-color: var(--navy); }
-  .btn-navy:hover { background: var(--navy-light); }
-  .btn-gold { background: var(--gold); color: var(--navy); border-color: var(--gold-dark); }
-  .btn-gold:hover { background: #F7DC6F; }
-  .btn-outline { background: #fff; color: var(--navy); }
-  .btn-outline:hover { background: #F1F5F9; }
 
+  .filter-banner.show { display: flex; }
+
+  .filter-banner button {
+    border: none;
+    background: rgba(29, 78, 216, 0.12);
+    color: var(--blue-text);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+
+  .filter-banner button:hover {
+    background: rgba(29, 78, 216, 0.22);
+  }
+
+  /* ===== Question Card ===== */
   .q-card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px;
+    border-right: 4px solid transparent;
+    border-radius: var(--radius-lg);
+    padding: 20px 20px 18px;
     margin-bottom: 16px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-    transition: border-color 0.2s;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
-  .q-card.answered-correct { border-right: 5px solid var(--green); }
-  .q-card.answered-wrong { border-right: 5px solid var(--red); }
+
+  .q-card:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  .q-card.is-selected {
+    border-right-color: var(--navy);
+  }
+
+  [data-theme="dark"] .q-card.is-selected {
+    border-right-color: var(--gold);
+  }
+
+  .q-card.answered-correct {
+    border-right-color: var(--green-border);
+    border-color: rgba(34, 197, 94, 0.35);
+    border-right-width: 5px;
+  }
+
+  .q-card.answered-wrong {
+    border-right-color: var(--red-border);
+    border-color: rgba(239, 68, 68, 0.35);
+    border-right-width: 5px;
+  }
 
   .q-meta {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
-    font-size: 0.82rem;
-    color: var(--muted);
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
   }
-  .topic-tag {
-    background: #EFF6FF;
-    color: #1D4ED8;
-    padding: 3px 10px;
-    border-radius: 6px;
+
+  .q-meta-start {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .q-num-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+
+  [data-theme="dark"] .q-num-pill {
+    background: rgba(244, 208, 63, 0.16);
+    color: var(--gold);
+    border: 1px solid rgba(244, 208, 63, 0.35);
+  }
+
+  .q-of {
+    font-size: 0.8rem;
+    color: var(--muted);
     font-weight: 600;
   }
+
+  .type-pill {
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .type-pill.tf {
+    background: rgba(244, 208, 63, 0.16);
+    border-color: rgba(212, 172, 13, 0.35);
+    color: var(--gold-dark);
+  }
+
+  [data-theme="dark"] .type-pill.tf {
+    color: var(--gold);
+  }
+
+  .topic-tag {
+    background: var(--blue-bg);
+    color: var(--blue-text);
+    border: 1px solid var(--blue-border);
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 0.77rem;
+    font-weight: 700;
+    unicode-bidi: isolate;
+    max-width: 100%;
+  }
+
   .q-text {
     direction: ltr;
     text-align: left;
-    font-size: 1.08rem;
+    font-family: 'Inter', 'Cairo', 'Segoe UI', Arial, sans-serif;
+    font-size: 1.09rem;
     font-weight: 600;
+    line-height: 1.7;
     color: var(--text);
-    margin-bottom: 14px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
   }
 
+  .q-text-num {
+    color: var(--muted);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .q-text-body {
+    flex: 1;
+    word-break: break-word;
+  }
+
+  .blank-slot {
+    display: inline-block;
+    width: 66px;
+    height: 1.05em;
+    vertical-align: -2px;
+    margin: 0 3px;
+    border-bottom: 2.5px dashed var(--gold-dark);
+    background: rgba(244, 208, 63, 0.14);
+    border-radius: 4px 4px 0 0;
+  }
+
+  [data-theme="dark"] .blank-slot {
+    border-bottom-color: var(--gold);
+    background: rgba(244, 208, 63, 0.12);
+  }
+
+  .q-card.answered-correct .blank-slot {
+    border-bottom-color: var(--green-border);
+    background: var(--green-bg);
+  }
+
+  .q-card.answered-wrong .blank-slot {
+    border-bottom-color: var(--red-border);
+    background: var(--red-bg);
+  }
+
+  /* ===== Options ===== */
   .options-list {
     direction: ltr;
     text-align: left;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 10px;
   }
+
   @media (min-width: 600px) {
-    .options-list.grid-2 { grid-template-columns: 1fr 1fr; }
+    .options-list.grid-2 {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
   .opt-btn {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     width: 100%;
+    min-height: 48px;
     text-align: left;
-    background: #F8FAFC;
+    font-family: 'Inter', 'Cairo', 'Segoe UI', Arial, sans-serif;
+    background: var(--surface);
     border: 1.5px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: 10px 14px;
     font-size: 0.98rem;
+    font-weight: 500;
     color: var(--text);
-    transition: all 0.15s;
+    cursor: pointer;
+    transition: all 0.16s ease;
   }
-  .opt-btn:hover:not(:disabled) { border-color: var(--navy); background: #F1F5F9; }
-  .opt-btn.selected { border-color: var(--navy); background: #E2E8F0; }
-  .opt-btn.correct { background: var(--green-bg); border-color: var(--green); color: #14532D; font-weight: 700; }
-  .opt-btn.wrong { background: var(--red-bg); border-color: var(--red); color: #7F1D1D; }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--navy-soft);
+    background: var(--surface-hover);
+    transform: translateY(-1px);
+  }
+
+  [data-theme="dark"] .opt-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+  }
+
+  .opt-btn:active:not(:disabled) {
+    transform: scale(0.992);
+  }
+
+  .opt-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-btn:focus-visible {
+    outline: 3px solid rgba(244, 208, 63, 0.55);
+    outline-offset: 2px;
+  }
+
   .opt-letter {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
-    background: #fff;
-    border: 1px solid #CBD5E1;
-    font-size: 0.82rem;
+    background: var(--card);
+    border: 1.5px solid var(--border-strong);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
     font-weight: 700;
+    flex-shrink: 0;
+    transition: all 0.16s ease;
+  }
+
+  .opt-label {
+    flex: 1;
+    line-height: 1.45;
+  }
+
+  .opt-status {
+    display: none;
+    width: 20px;
+    height: 20px;
     flex-shrink: 0;
   }
 
-  .explanation {
-    margin-top: 12px;
-    padding: 10px 14px;
-    background: #FFFBEB;
-    border-right: 4px solid var(--gold-dark);
-    border-radius: 6px;
-    font-size: 0.92rem;
-    color: #78350F;
-    display: none;
+  .opt-btn.selected {
+    border-color: var(--navy);
+    background: rgba(30, 41, 59, 0.08);
+    font-weight: 600;
   }
-  .explanation.show { display: block; }
 
-  .summary-box {
+  .opt-btn.selected .opt-letter {
     background: var(--navy);
+    border-color: var(--navy);
+    color: var(--gold);
+  }
+
+  [data-theme="dark"] .opt-btn.selected {
+    border-color: var(--gold);
+    background: rgba(244, 208, 63, 0.12);
+  }
+
+  [data-theme="dark"] .opt-btn.selected .opt-letter {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy-deep);
+  }
+
+  .opt-btn.correct {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+    color: var(--green-text);
+    font-weight: 700;
+  }
+
+  .opt-btn.correct .opt-letter {
+    background: var(--green-border);
+    border-color: var(--green-border);
     color: #fff;
-    border-radius: 14px;
-    padding: 24px;
+  }
+
+  .opt-btn.correct .opt-status {
+    display: inline-flex;
+    color: var(--green);
+  }
+
+  .opt-btn.wrong {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+    color: var(--red-text);
+    font-weight: 600;
+  }
+
+  .opt-btn.wrong .opt-letter {
+    background: var(--red-border);
+    border-color: var(--red-border);
+    color: #fff;
+  }
+
+  .opt-btn.wrong .opt-status {
+    display: inline-flex;
+    color: var(--red);
+  }
+
+  .opt-btn.dimmed {
+    opacity: 0.62;
+  }
+
+  /* ===== Explanation Callout ===== */
+  .explanation {
+    margin-top: 14px;
+    padding: 12px 15px;
+    background: var(--amber-bg);
+    border: 1px solid rgba(217, 119, 6, 0.25);
+    border-right: 4px solid var(--amber-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.91rem;
+    line-height: 1.7;
+    color: var(--amber-text);
+    display: none;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .explanation.show {
+    display: flex;
+    animation: fadeSlide 0.25s ease;
+  }
+
+  .exp-icon {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--amber-border);
+  }
+
+  .exp-body {
+    flex: 1;
+  }
+
+  .exp-body strong.exp-title {
+    font-weight: 800;
+    margin-left: 4px;
+  }
+
+  .note-badge {
+    display: inline-block;
+    padding: 1px 7px;
+    margin: 0 2px;
+    border-radius: 5px;
+    background: var(--warn-pill-bg);
+    color: var(--warn-pill-text);
+    font-weight: 800;
+    font-size: 0.84em;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== Empty State ===== */
+  .empty-state {
+    background: var(--card);
+    border: 1.5px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 46px 20px;
     text-align: center;
-    margin-top: 24px;
+    color: var(--muted);
+  }
+
+  .empty-state svg {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 12px;
+    opacity: 0.55;
+  }
+
+  .empty-state h3 {
+    color: var(--text);
+    font-size: 1.08rem;
+    margin-bottom: 6px;
+  }
+
+  .empty-state p {
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+  }
+
+  /* ===== Summary Box ===== */
+  .summary-box {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #0F172A 0%, #1E293B 65%, #27354D 100%);
+    color: #fff;
+    border-radius: 22px;
+    border: 1px solid rgba(244, 208, 63, 0.28);
+    padding: 34px 24px;
+    text-align: center;
+    margin-top: 26px;
+    box-shadow: var(--shadow-lg);
     display: none;
   }
-  .summary-box.show { display: block; }
-  .summary-box h2 { color: var(--gold); margin-bottom: 10px; }
-  .score-big { font-size: 2.2rem; font-weight: 800; margin: 10px 0; color: var(--gold); }
+
+  .summary-box::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(244, 208, 63, 0.22) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .summary-box.show {
+    display: block;
+    animation: fadeSlide 0.35s ease;
+  }
+
+  .summary-box h2 {
+    position: relative;
+    color: var(--gold);
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+  }
+
+  .score-ring {
+    position: relative;
+    width: 152px;
+    height: 152px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(var(--gold) 0deg, var(--ring-track) 0deg);
+    transition: background 0.5s ease;
+  }
+
+  .score-ring::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    background: #141E30;
+  }
+
+  .score-ring-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.2;
+  }
+
+  .score-ring-pct {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--gold);
+  }
+
+  .score-ring-frac {
+    font-size: 0.86rem;
+    color: #CBD5E1;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .summary-msg {
+    position: relative;
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: #E2E8F0;
+    max-width: 520px;
+    margin: 0 auto 22px;
+  }
+
+  .summary-grid {
+    position: relative;
+    max-width: 520px;
+    margin: 0 auto 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .sum-tile {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-md);
+    padding: 12px 8px;
+  }
+
+  .sum-tile strong {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .sum-tile span {
+    font-size: 0.78rem;
+    color: #CBD5E1;
+    font-weight: 600;
+  }
+
+  .sum-tile.c strong { color: #4ADE80; }
+  .sum-tile.w strong { color: #F87171; }
+  .sum-tile.u strong { color: var(--gold); }
+
+  .summary-actions {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .summary-actions .btn-outline {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #F8FAFC;
+  }
+
+  .summary-actions .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    max-width: 960px;
+    margin: 28px auto 0;
+    padding: 0 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* ===== Back to Top ===== */
+  .top-btn {
+    position: fixed;
+    bottom: 22px;
+    left: 20px;
+    z-index: 90;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(244, 208, 63, 0.55);
+    background: var(--navy);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.22s ease;
+  }
+
+  .top-btn.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .top-btn:hover {
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
+
+  .top-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* ===== Toast Notification ===== */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    z-index: 200;
+    background: var(--navy-deep);
+    color: #F8FAFC;
+    border: 1px solid rgba(244, 208, 63, 0.45);
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ===== Responsive Tweaks ===== */
+  @media (max-width: 600px) {
+    .hero { padding: 48px 14px 24px; }
+    .theme-toggle { top: 12px; left: 12px; padding: 5px 10px; font-size: 0.76rem; }
+    .q-card { padding: 16px 14px; border-radius: var(--radius-md); }
+    .q-text { font-size: 1.02rem; }
+    .actions-row .btn { flex: 1 1 calc(50% - 5px); padding: 8px 10px; font-size: 0.82rem; }
+    .summary-grid { gap: 7px; }
+  }
+
+  /* ===== Print Friendly ===== */
+  @media print {
+    body { background: #fff !important; color: #000 !important; padding-bottom: 0; }
+    .sticky-bar, .controls, .theme-toggle, .top-btn, .toast, .filter-banner { display: none !important; }
+    .hero { background: #1E293B !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .q-card { box-shadow: none !important; border: 1px solid #CBD5E1 !important; margin-bottom: 12px; }
+    .opt-btn { background: #fff !important; }
+  }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>امتحان اللغة الإنجليزية التفاعلي الشامل (160 سؤالاً)</h1>
-  <p>يشمل جميع أسئلة المادة كاملةً بما فيها أدوات التعريف (A / An / The) وحروف الجر (In / On / At) مع الشرح الفوري</p>
+<header class="hero">
+  <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="تبديل المظهر">
+    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+    <span id="themeLabel">داكن</span>
+  </button>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow">بنك الأسئلة التفاعلي الموحّد</div>
+    <h1>امتحان اللغة الإنجليزية التفاعلي الشامل <span>(250 سؤالاً)</span></h1>
+    <p>يشمل جميع أسئلة المادة كاملةً بما فيها أدوات التعريف (A / An / The) وحروف الجر (In / On / At) مع الشرح الفوري</p>
+    <div class="hero-metrics" id="heroMetrics"></div>
+  </div>
 </header>
 
 <div class="sticky-bar">
-  <div class="stats-row">
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <span class="badge" id="stat-total">المعروض: 160</span>
-      <span class="badge" id="stat-answered">تمت الإجابة: 0</span>
-      <span class="badge correct" id="stat-correct">صحيح: 0</span>
-      <span class="badge wrong" id="stat-wrong">خطأ: 0</span>
+  <div class="sticky-inner">
+    <div class="stats-row">
+      <div class="stats-badges">
+        <span class="badge" id="stat-total">المعروض: 250</span>
+        <span class="badge" id="stat-answered">تمت الإجابة: 0</span>
+        <span class="badge correct" id="stat-correct">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span id="stat-correct-text">صحيح: 0</span>
+        </span>
+        <span class="badge wrong" id="stat-wrong">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <span id="stat-wrong-text">خطأ: 0</span>
+        </span>
+      </div>
+      <div class="percent-pill" id="stat-percent">النتيجة: 0%</div>
     </div>
-    <div id="stat-percent" style="color: var(--navy);">النتيجة: 0%</div>
+    <div class="progress-wrap" aria-label="شريط التقدم">
+      <div class="progress-seg seg-correct" id="prog-correct"></div>
+      <div class="progress-seg seg-wrong" id="prog-wrong"></div>
+      <div class="progress-seg seg-pending" id="prog-pending"></div>
+    </div>
   </div>
-  <div class="progress-wrap"><div class="progress-fill" id="progress-fill"></div></div>
 </div>
 
-<div class="container">
-  <div class="controls">
-    <div class="control-group">
-      <select id="topicFilter" onchange="applyFilters()">
-        <option value="ALL">جميع المواضيع (160 سؤال)</option>
-      </select>
-      <select id="modeSelect" onchange="changeMode()">
-        <option value="instant">وضع التدريب (تصحيح وشرح فوري)</option>
-        <option value="exam">وضع الامتحان (النتيجة عند التسليم)</option>
-      </select>
+<main class="container">
+  <section class="controls" aria-label="أدوات التحكم بالامتحان">
+    <div class="controls-grid">
+      <div class="field">
+        <label class="field-label" for="topicFilter">تصفية حسب المحور</label>
+        <div class="select-wrap">
+          <select id="topicFilter" onchange="applyFilters()">
+            <option value="ALL">جميع المواضيع (250 سؤال)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="modeSelect">وضع الحل</label>
+        <div class="select-wrap">
+          <select id="modeSelect" onchange="changeMode()">
+            <option value="instant">وضع التدريب (تصحيح وشرح فوري)</option>
+            <option value="exam">وضع الامتحان (النتيجة عند التسليم)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="searchInput">بحث سريع</label>
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" class="search-input" id="searchInput" placeholder="ابحث داخل الأسئلة أو الشرح..." oninput="onSearchInput()" autocomplete="off">
+          <button type="button" class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="مسح البحث">&times;</button>
+        </div>
+      </div>
     </div>
-    <div class="control-group">
-      <button class="btn-outline" onclick="shuffleQuestions()">خلط الأسئلة</button>
-      <button class="btn-outline" onclick="filterWrongOnly()">مراجعة الأخطاء فقط</button>
-      <button class="btn-gold" onclick="submitExam()">تسليم وعرض النتيجة</button>
-      <button class="btn-navy" onclick="resetAll()">إعادة من البداية</button>
+
+    <div class="actions-row">
+      <button type="button" class="btn btn-outline" onclick="shuffleQuestions()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+        <span>خلط الأسئلة</span>
+      </button>
+
+      <button type="button" class="btn btn-outline" onclick="filterWrongOnly()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <span>مراجعة الأخطاء</span>
+        <span class="btn-wrong-count" id="wrongCountBadge" style="display:none;">0</span>
+      </button>
+
+      <div class="btn-spacer"></div>
+
+      <button type="button" class="btn btn-gold" onclick="submitExam()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        <span>تسليم وعرض النتيجة</span>
+      </button>
+
+      <button type="button" class="btn btn-navy" onclick="resetAll()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        <span>إعادة من البداية</span>
+      </button>
     </div>
+  </section>
+
+  <div class="filter-banner" id="filterBanner">
+    <span id="filterBannerText"></span>
+    <button type="button" onclick="clearAllFilters()">عرض جميع الأسئلة</button>
   </div>
 
   <div id="quiz-container"></div>
 
-  <div class="summary-box" id="summary-box">
+  <section class="summary-box" id="summary-box" aria-live="polite">
     <h2>نتيجة الامتحان النهائية</h2>
-    <div class="score-big" id="final-score">0 / 160 (0%)</div>
-    <p id="final-msg"></p>
-    <div style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-      <button class="btn-gold" onclick="filterWrongOnly()">تدرب على الأسئلة التي أخطأت بها</button>
-      <button class="btn-outline" onclick="resetAll()">إعادة الامتحان بالكامل</button>
+    <div class="score-ring" id="scoreRing">
+      <div class="score-ring-inner">
+        <span class="score-ring-pct" id="final-pct">0%</span>
+        <span class="score-ring-frac" id="final-score">0 / 250</span>
+      </div>
     </div>
-  </div>
-</div>
+    <p class="summary-msg" id="final-msg"></p>
+    <div class="summary-grid">
+      <div class="sum-tile c"><strong id="sum-correct">0</strong><span>إجابات صحيحة</span></div>
+      <div class="sum-tile w"><strong id="sum-wrong">0</strong><span>إجابات خاطئة</span></div>
+      <div class="sum-tile u"><strong id="sum-unanswered">0</strong><span>لم يُجب عليها</span></div>
+    </div>
+    <div class="summary-actions">
+      <button type="button" class="btn btn-gold" onclick="filterWrongOnly()">تدرب على الأسئلة التي أخطأت بها</button>
+      <button type="button" class="btn btn-outline" onclick="resetAll()">إعادة الامتحان بالكامل</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  بنك الأسئلة التدريبي الشامل في اللغة الإنجليزية &bull; 250 سؤالاً منسقاً مع الشرح التفصيلي
+</footer>
+
+<button type="button" class="top-btn" id="topBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="العودة للأعلى">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const ALL_QUESTIONS = [{"id": 1, "topic": "Articles (A / An / The)", "type": "mcq", "q": "I saw ______ dog in the park.", "options": ["a", "an", "the", "some"], "ans": 0, "exp": "اسم مفرد معدود نكرة (يُذكر لأول مرة) ويبدأ بحرف ساكن (d)، فنستخدم a."}, {"id": 2, "topic": "Articles (A / An / The)", "type": "mcq", "q": "She bought ______ apple from the market.", "options": ["a", "an", "the", "some"], "ans": 1, "exp": "اسم مفرد معدود نكرة يبدأ بصوت علة (a)، فنستخدم an."}, {"id": 3, "topic": "Articles (A / An / The)", "type": "mcq", "q": "Can you pass me ______ book on the table?", "options": ["a", "an", "the", "some"], "ans": 2, "exp": "الكتاب محدد ومعروف للطرفين (الكتاب الموجود على الطاولة: on the table)، فنستخدم أداة التعريف the."}, {"id": 4, "topic": "Articles (A / An / The)", "type": "mcq", "q": "They are looking for ______ teacher.", "options": ["a", "an", "the", "some"], "ans": 0, "exp": "اسم مفرد معدود غير محدد (أي معلم) ويبدأ بحرف ساكن (t)، فنستخدم a."}, {"id": 5, "topic": "Articles (A / An / The)", "type": "mcq", "q": "I don't have ______ idea about the plan.", "options": ["a", "an", "the", "some"], "ans": 1, "exp": "كلمة idea مفرد معدود نكرة وتبدأ بصوت علة (i)، فنستخدم an."}, {"id": 6, "topic": "Articles (A / An / The)", "type": "mcq", "q": "She wants ______ orange but there are no more.", "options": ["a", "an", "many", "the"], "ans": 1, "exp": "كلمة orange مفرد معدود نكرة وتبدأ بصوت علة (o)، فنستخدم an."}, {"id": 7, "topic": "Articles (A / An / The)", "type": "mcq", "q": "My children go to ______ every day.", "options": ["the school", "school", "a school", "an school"], "ans": 1, "exp": "الذهاب إلى المدرسة للغرض الأساسي منها (الدراسة كطلاب) لا يأخذ أداة تعريف: go to school."}, {"id": 8, "topic": "Articles (A / An / The)", "type": "mcq", "q": "My friend is sick and is in ______.", "options": ["the hospital", "an hospital", "hospital", "a hospital"], "ans": 2, "exp": "الوجود في المستشفى للغرض الأساسي (مريض يتلقى العلاج) لا يأخذ أداة تعريف: in hospital."}, {"id": 9, "topic": "Articles (A / An / The)", "type": "mcq", "q": "I went to ______ to attend a parent-teacher meeting.", "options": ["school", "an school", "a school", "the school"], "ans": 3, "exp": "الذهاب إلى المدرسة لغرض غير الدراسة (حضور اجتماع أولياء الأمور) يتطلب أداة التعريف: the school."}, {"id": 10, "topic": "Articles (A / An / The)", "type": "mcq", "q": "I visited my friend in ______ because he was sick.", "options": ["the hospital", "hospital", "a hospital", "an hospital"], "ans": 0, "exp": "الذهاب إلى المستشفى لزيارة مريض (وليس للعلاج كمريض) يتطلب أداة التعريف: the hospital."}, {"id": 11, "topic": "Articles (A / An / The)", "type": "mcq", "q": "There was a ceremony in ______ for the graduates. I attended it because I'm a parent of one of the graduates.", "options": ["university", "the university", "an university", "a university"], "ans": 1, "exp": "حضور حفل في الجامعة كولي أمر (لغرض غير الدراسة الأكاديمية) يتطلب أداة التعريف: the university."}, {"id": 12, "topic": "Articles (A / An / The)", "type": "mcq", "q": "Which article is correct in the sentence: \"I have ______ apple in my bag\"?", "options": ["a", "an", "the", "no article"], "ans": 1, "exp": "كلمة apple مفرد معدود نكرة يبدأ بصوت علة، فنستخدم an."}, {"id": 13, "topic": "Articles (A / An / The)", "type": "mcq", "q": "Complete the sentence: \"She bought ______ umbrella to protect herself from the rain\".", "options": ["a", "an", "the", "no article"], "ans": 1, "exp": "كلمة umbrella مفرد معدود يبدأ بصوت علة (u تُنطق هنا كحرف متحرك /ʌ/)، فنستخدم an."}, {"id": 14, "topic": "Articles (A / An / The)", "type": "mcq", "q": "I put my clothes into ______ washing machine, and I went out into ______ garden.", "options": ["an, the", "the, a", "the, the", "a, a"], "ans": 2, "exp": "الغسالة والحديقة في المنزل محددة ومعروفة للمتحدث والسامع، فنستخدم the في الفراغين."}, {"id": 15, "topic": "Articles (A / An / The)", "type": "tf", "q": "\"A and An\" are definite articles.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): أدوات التنكير (Indefinite articles) هي a و an، بينما أداة التعريف (Definite) هي the."}, {"id": 16, "topic": "Articles (A / An / The)", "type": "tf", "q": "\"A and An\" are indefinite articles.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): a و an هما أداتا التنكير في اللغة الإنجليزية."}, {"id": 17, "topic": "Articles (A / An / The)", "type": "tf", "q": "The article (The) is definite article.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): الأداة the هي أداة التعريف."}, {"id": 18, "topic": "Articles (A / An / The)", "type": "tf", "q": "The indefinite articles \"a, an\" are used before plural nouns.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): تُستخدم a و an قبل الأسماء المفردة المعدودة فقط، ولا تُستخدم مع الجمع أبداً."}, {"id": 19, "topic": "Articles (A / An / The)", "type": "tf", "q": "The indefinite articles \"a, an\" are used before singular nouns.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): تُستخدم a و an قبل الأسماء المفردة المعدودة النكرة."}, {"id": 20, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "We usually go to the beach ______ summer.", "options": ["in", "on", "at", "no preposition"], "ans": 0, "exp": "فصول السنة (summer, winter, spring, autumn) تأخذ حرف الجر in."}, {"id": 21, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "Which preposition is correct in: He was born ______ 1990.", "options": ["on", "in", "at", "no preposition"], "ans": 1, "exp": "السنوات (1990, 2024, 2026) تأخذ حرف الجر in."}, {"id": 22, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "Which preposition is correct in: \"She will call you ______ the morning\".", "options": ["in", "on", "at", "no preposition"], "ans": 0, "exp": "أجزاء اليوم العامة (in the morning / in the afternoon / in the evening) تأخذ in."}, {"id": 23, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "Complete the sentence: \"They are getting married ______ Saturday\".", "options": ["in", "on", "at", "no preposition"], "ans": 1, "exp": "أيام الأسبوع (Saturday, Sunday, Monday...) تأخذ حرف الجر on."}, {"id": 24, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "Which preposition is correct in: \"The meeting is ______ 10:00 AM\".", "options": ["in", "on", "at", "no preposition"], "ans": 2, "exp": "الساعات والأوقات المحددة بالضبط (10:00 AM) تأخذ حرف الجر at."}, {"id": 25, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "Which option is correct for: \"We are planning a trip ______ the spring\".", "options": ["in", "on", "at", "no preposition"], "ans": 0, "exp": "فصول السنة (the spring) تأخذ حرف الجر in."}, {"id": 26, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "Which preposition is correct in: \"The train arrives ______ 5:15 PM\".", "options": ["in", "on", "at", "no preposition"], "ans": 2, "exp": "الساعات المحددة (5:15 PM) تأخذ حرف الجر at."}, {"id": 27, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "Which option is correct for: \"He is available ______ the afternoon\".", "options": ["in", "on", "at", "no preposition"], "ans": 0, "exp": "فترة بعد الظهر (the afternoon) تأخذ حرف الجر in."}, {"id": 28, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "The concert starts ______ 8:00 PM.", "options": ["in", "on", "at", "no preposition"], "ans": 2, "exp": "الساعات المحددة (8:00 PM) تأخذ حرف الجر at."}, {"id": 29, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "We are going to the museum ______ Sunday.", "options": ["in", "on", "at", "no preposition"], "ans": 1, "exp": "أيام الأسبوع (Sunday) تأخذ حرف الجر on."}, {"id": 30, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "She is coming ______ the evening.", "options": ["in", "on", "at", "no preposition"], "ans": 0, "exp": "فترة المساء (the evening) تأخذ حرف الجر in."}, {"id": 31, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "London is ______ England.", "options": ["to", "on", "at", "in"], "ans": 3, "exp": "للمكان الكبير مثل الدول والمدن (England / London) نستخدم حرف الجر in."}, {"id": 32, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "The preposition (IN) is generally used for ______.", "options": ["years, months, centuries, seasons", "years, days, months, time", "seasons, days, specific moment", "days, time, months"], "ans": 0, "exp": "قاعدة IN: تُستخدم للفترات الطويلة وهي السنوات، الأشهر، القرون، والفصول (years, months, centuries, seasons)."}, {"id": 33, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "The preposition (On) is generally used for ______.", "options": ["days, seasons, months", "days, (months + day), (day + part of the day)", "years, months, centuries, seasons", "years, months, centuries, days"], "ans": 1, "exp": "قاعدة ON: تُستخدم للأيام، والتاريخ الكامل (شهر + يوم)، واليوم مع جزئه مثل on Monday morning."}, {"id": 34, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "The preposition (At) is generally used for ______.", "options": ["time, specific moment", "months, years, days", "days, (months + day), (day + part of the day)", "years, months, centuries"], "ans": 0, "exp": "قاعدة AT: تُستخدم للساعات واللحظات الزمنية المحددة (time, specific moment)."}, {"id": 35, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "We usually go on vacation ______ summer.", "options": ["at", "on", "in", "for"], "ans": 2, "exp": "فصول السنة (summer) تأخذ حرف الجر in."}, {"id": 36, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "The meeting is scheduled for ______ 10:00 AM.", "options": ["in", "at", "on", "by"], "ans": 1, "exp": "الساعات المحددة (10:00 AM) تأخذ حرف الجر at (ملاحظة: ورد خطأ مطبعي في مفتاح إجابة البنك الأصلي باختيار C، والصحيح نحوياً هو at)."}, {"id": 37, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "The movie starts exactly ______ 8 o'clock.", "options": ["in", "on", "at", "by"], "ans": 2, "exp": "الساعات الدقيقة (8 o'clock) تأخذ حرف الجر at."}, {"id": 38, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "My birthday is ______ December.", "options": ["in", "at", "on", "during"], "ans": 0, "exp": "الأشهر بمفردها بدون رقم يوم (December) تأخذ حرف الجر in."}, {"id": 39, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "My birthday is ______ Tuesday.", "options": ["in", "at", "on", "during"], "ans": 2, "exp": "أيام الأسبوع (Tuesday) تأخذ حرف الجر on."}, {"id": 40, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "I often read books ______ the evening.", "options": ["on", "in", "at", "during"], "ans": 1, "exp": "أجزاء اليوم العامة (the evening) تأخذ in."}, {"id": 41, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "We have an appointment ______ July 22nd.", "options": ["at", "in", "on", "during"], "ans": 2, "exp": "التاريخ المحدد باليوم والشهر (July 22nd) يأخذ حرف الجر on."}, {"id": 42, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "The shop opens early ______ the morning.", "options": ["on", "at", "for", "in"], "ans": 3, "exp": "فترة الصباح (the morning) تأخذ حرف الجر in."}, {"id": 43, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "Please arrive ______ 7:30 PM sharp for the dinner.", "options": ["at", "on", "in", "by"], "ans": 0, "exp": "الساعة المحددة (7:30 PM) تأخذ حرف الجر at."}, {"id": 44, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "The event will take place ______ the year 2026.", "options": ["on", "at", "in", "during"], "ans": 2, "exp": "السنوات (the year 2026) تأخذ حرف الجر in."}, {"id": 45, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "She is standing ______ me.", "options": ["next to", "beside", "in front of", "All of the above (depending on exact position)"], "ans": 3, "exp": "جميع حروف الجر المكانية المذكورة (بجانب، أمام) صحيحة نحوياً حسب الموقع الفعلي للشخص."}, {"id": 46, "topic": "Prepositions (In / On / At)", "type": "tf", "q": "We say \"in 2024\" to refer to a specific year.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): نستخدم in قبل السنوات مثل in 2024."}, {"id": 47, "topic": "Prepositions (In / On / At)", "type": "tf", "q": "\"In the evening\" is the correct prepositional phrase for a part of the day.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): أجزاء اليوم مثل the evening تأخذ in."}, {"id": 48, "topic": "Prepositions (In / On / At)", "type": "tf", "q": "We use \"in\" for specific dates, like \"in July 4th\".", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): التواريخ المحددة باليوم تأخذ on وليس in (الصحيح: on July 4th)."}, {"id": 49, "topic": "Prepositions (In / On / At)", "type": "tf", "q": "\"At\" is generally used for precise times, such as \"at 3 o'clock\".", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): نستخدم at للأوقات الدقيقة مثل at 3 o'clock."}, {"id": 50, "topic": "Prepositions (In / On / At)", "type": "tf", "q": "We say \"on the morning\" when referring to a general part of the day.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): الصحيح هو in the morning (نستخدم on فقط إذا ذُكر اليوم مثل on Monday morning)."}, {"id": 51, "topic": "Prepositions (In / On / At)", "type": "tf", "q": "\"In\" is used for months and years, for example, \"in December\" or \"in 2024\".", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): نستخدم in للأشهر والسنوات."}, {"id": 52, "topic": "Prepositions (In / On / At)", "type": "tf", "q": "We use \"on\" for days of the week, like \"on Monday\".", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): أيام الأسبوع تأخذ on."}, {"id": 53, "topic": "Prepositions (In / On / At)", "type": "tf", "q": "\"In\" is used for longer periods like seasons, e.g., \"In summer\".", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): الفصول والفترات الطويلة تأخذ in."}, {"id": 54, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The ______ are very busy today.", "options": ["women", "womans", "womanses", "woman"], "ans": 0, "exp": "جمع كلمة woman هو جمع شاذ: women (وليس بإضافة s)."}, {"id": 55, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The plural form of \"cat\" is ______.", "options": ["catss", "cates", "caties", "cats"], "ans": 3, "exp": "جمع منتظم: نضيف s فقط في نهاية الاسم المفرد (cats)."}, {"id": 56, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Choose the correct plural form of \"box\":", "options": ["boxs", "boxes", "boxies", "boxis"], "ans": 1, "exp": "الأسماء المنتهية بـ (x, s, sh, ch, z) نضيف لها es عند الجمع: boxes."}, {"id": 57, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The plural of \"baby\" is ______.", "options": ["babys", "babyes", "babies", "babyies"], "ans": 2, "exp": "ينتهي الاسم بحرف y مسبوقاً بحرف ساكن (b)، لذا يُقلب إلى ies: babies."}, {"id": 58, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "What is the plural form of \"knife\"?", "options": ["knifis", "knifes", "knifeles", "knives"], "ans": 3, "exp": "الأسماء المنتهية بـ fe أو f غالباً تُقلب إلى ves عند الجمع: knives."}, {"id": 59, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "What is the plural form of \"wish\"?", "options": ["wishs", "wishes", "wishies", "wishves"], "ans": 1, "exp": "ينتهي الاسم بـ sh لذا نضيف es عند الجمع: wishes."}, {"id": 60, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "What is the plural form of \"story\"?", "options": ["storys", "storyes", "stories", "storyves"], "ans": 2, "exp": "ينتهي الاسم بحرف y مسبوقاً بحرف ساكن (r)، لذا يُقلب إلى ies: stories."}, {"id": 61, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The plural of \"lady\" is:", "options": ["ladys", "ladyes", "ladies", "ladyies"], "ans": 2, "exp": "ينتهي الاسم بحرف y مسبوقاً بحرف ساكن (d)، لذا يُقلب إلى ies: ladies."}, {"id": 62, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The plural form of \"car\" is ______.", "options": ["carss", "cars", "caries", "cares"], "ans": 1, "exp": "جمع منتظم: نضيف s فقط في نهاية الاسم (cars)."}, {"id": 63, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "I saw two ______ at the zoo.", "options": ["sheep", "sheeps", "sheepes", "sheepis"], "ans": 0, "exp": "كلمة sheep من الأسماء التي تبقى كما هي في المفرد والجمع بدون إضافة s."}, {"id": 64, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "I saw two ______ at the zoo.", "options": ["deers", "deer", "deeres", "deeris"], "ans": 1, "exp": "كلمة deer (غزال) تبقى كما هي في المفرد والجمع بدون تغيير."}, {"id": 65, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Choose the correct plural form of 'goose':", "options": ["geese", "geeses", "geesis", "goose"], "ans": 0, "exp": "جمع شاذ بتغيير الحروف الداخلية: goose → geese."}, {"id": 66, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'ox':", "options": ["ox", "oxen", "oxes", "oxis"], "ans": 1, "exp": "جمع شاذ: جمع كلمة ox (ثور) هو oxen."}, {"id": 67, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'medium':", "options": ["mediums", "medium", "medea", "media"], "ans": 3, "exp": "جمع لاتيني شاذ: medium → media."}, {"id": 68, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'shrimp':", "options": ["shrimps", "shrimpes", "shrimp", "shrimpis"], "ans": 2, "exp": "كلمة shrimp (جمبري) تُستخدم بنفس الصيغة للمفرد والجمع."}, {"id": 69, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'wife':", "options": ["wifes", "wifis", "wife", "wives"], "ans": 3, "exp": "تنتهي الكلمة بـ fe فتُقلب إلى ves عند الجمع: wives."}, {"id": 70, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'datum':", "options": ["datum", "data", "datums", "datumes"], "ans": 1, "exp": "جمع لاتيني شاذ: مفردها datum وجمعها data."}, {"id": 71, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'sugar':", "options": ["sugar", "sugars", "sugares", "sugaris"], "ans": 0, "exp": "كلمة sugar اسم غير معدود (Uncountable) فلا يُجمع بإضافة s."}, {"id": 72, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'aircraft':", "options": ["aircraft", "aircrafts", "aircraftes", "aircrafties"], "ans": 0, "exp": "كلمة aircraft (طائرة) تبقى بصيغتها نفسها في المفرد والجمع."}, {"id": 73, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'bison':", "options": ["bisons", "bison", "bisones", "bisonis"], "ans": 1, "exp": "كلمة bison (ثور أمريكي) لا تتغير بين المفرد والجمع."}, {"id": 74, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'self':", "options": ["self", "selfs", "selfes", "selves"], "ans": 3, "exp": "تنتهي الكلمة بـ f فتُقلب إلى ves عند الجمع: selves."}, {"id": 75, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The ______ are playing outside.", "options": ["Childs", "Children", "Childes", "Childen"], "ans": 1, "exp": "جمع شاذ: child → children."}, {"id": 76, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "My ______ are cold.", "options": ["Foots", "Feet", "Footes", "Footen"], "ans": 1, "exp": "جمع شاذ: foot → feet (والدليل وجود الفعل are)."}, {"id": 77, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "There are many ______ in the zoo.", "options": ["mouses", "mice", "mices", "miceses"], "ans": 1, "exp": "جمع شاذ: mouse → mice."}, {"id": 78, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The ______ are working in the garden.", "options": ["Men", "Mans", "Menes", "Mennes"], "ans": 0, "exp": "جمع شاذ: man → men."}, {"id": 79, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "She bought new ______ for her collection.", "options": ["tooths", "teeths", "toothes", "teeth"], "ans": 3, "exp": "جمع شاذ: tooth → teeth."}, {"id": 80, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "A ______ of sailors worked together to steer the ship.", "options": ["team", "crew", "gang", "troupe"], "ans": 1, "exp": "اسم الجمع (Collective Noun) الخاص بالبحارة أو طاقم الطائرة/السفينة هو crew: a crew of sailors."}, {"id": 81, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "A ______ of elephants trumpeted loudly.", "options": ["crew", "pack", "troop", "herd"], "ans": 3, "exp": "اسم الجمع الخاص بالفيلة والماشية هو herd: a herd of elephants."}, {"id": 82, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "A ______ of musicians played a beautiful symphony.", "options": ["choir", "band", "troop", "cast"], "ans": 1, "exp": "اسم الجمع الخاص بالموسيقيين هو band: a band of musicians."}, {"id": 83, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The noun \"sugar\" is a countable noun.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): السكر (sugar) اسم غير معدود (Uncountable noun)."}, {"id": 84, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The plural noun \"Deer\" is a regular plural noun.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): جمع deer غير منتظم لأنه لا يأخذ s ويبقى كما هو."}, {"id": 85, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The plural noun \"Cars\" is a regular plural noun.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): كلمة cars جمع منتظم بإضافة s."}, {"id": 86, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The plural form of \"child\" is \"children\".", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): جمع child هو children."}, {"id": 87, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The plural of \"mouse\" is \"mouses\".", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): الجمع الصحيح لكلمة mouse هو mice."}, {"id": 88, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The plural of \"man\" is \"men\".", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): جمع man هو men."}, {"id": 89, "topic": "Other / The other / Another", "type": "mcq", "q": "I have two bags. One is red, and ______ is blue.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "عند الحديث عن شيئين محددين (two bags): الأول One، والثاني المتبقي المحدد يكون the other."}, {"id": 90, "topic": "Other / The other / Another", "type": "mcq", "q": "He has one cat, but he wants to get ______ cat.", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "بعد الفراغ اسم مفرد معدود غير محدد (cat) بمعنى 'قطة إضافية'، فنستخدم another."}, {"id": 91, "topic": "Other / The other / Another", "type": "mcq", "q": "Some people like coffee, while ______ prefer tea.", "options": ["others", "the other", "other", "another"], "ans": 0, "exp": "لا يوجد اسم بعد الفراغ والمقصود 'الآخرون' بشكل عام، فنستخدم الضمير others."}, {"id": 92, "topic": "Other / The other / Another", "type": "mcq", "q": "This book is boring. Can you recommend ______ one?", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "كلمة one تدل على مفرد غير محدد (كتاب آخر)، لذا نستخدم another."}, {"id": 93, "topic": "Other / The other / Another", "type": "mcq", "q": "We have five team members. Three are here, but ______ two are sick.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "المجموعة محددة (5 أعضاء)، حضر 3 وبقي الاثنان المحددان الباقيان، فنستخدم the other."}, {"id": 94, "topic": "Other / The other / Another", "type": "mcq", "q": "I don't like this shirt. Do you have it in ______ colors?", "options": ["others", "the other", "other", "another"], "ans": 2, "exp": "بعد الفراغ اسم جمع غير محدد (colors) بمعنى 'ألوان أخرى'، فنستخدم other."}, {"id": 95, "topic": "Other / The other / Another", "type": "mcq", "q": "The party was a lot of fun, but ______ day I was exhausted.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "تعبير اصطلاحي شائع: the other day (في اليوم الآخر / قبل بضعة أيام)."}, {"id": 96, "topic": "Other / The other / Another", "type": "mcq", "q": "Can I have ______ piece of cake?", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "كلمة piece مفرد معدود غير محدد بمعنى 'قطعة إضافية'، فنستخدم another."}, {"id": 97, "topic": "Other / The other / Another", "type": "mcq", "q": "Some students passed the exam, but ______ failed.", "options": ["others", "the other", "other", "another"], "ans": 0, "exp": "لا يوجد اسم بعد الفراغ والمقصود 'آخرون' بشكل عام، فنستخدم الضمير others."}, {"id": 98, "topic": "Other / The other / Another", "type": "mcq", "q": "I have two pens. One is black, and ______ is red.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "يوجد قلمان فقط (two pens)، فالقلم الثاني المتبقي المحدد هو the other."}, {"id": 99, "topic": "Other / The other / Another", "type": "mcq", "q": "Could you please give me ______ example?", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "كلمة example اسم مفرد معدود غير محدد بمعنى 'مثال إضافي'، فنستخدم another."}, {"id": 100, "topic": "Other / The other / Another", "type": "mcq", "q": "She has three cars. One is a sedan, ______ is an SUV, and the last one is a truck.", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "عند تعداد 3 أشياء مفردة: الأول One، والثاني (واحد إضافي غير أخير) another، والأخير the last / the other."}, {"id": 101, "topic": "Other / The other / Another", "type": "mcq", "q": "He finished his work. What did ______ people do?", "options": ["others", "the other", "other", "another"], "ans": 2, "exp": "بعد الفراغ اسم جمع عام (people)، لذا نستخدم other."}, {"id": 102, "topic": "Other / The other / Another", "type": "mcq", "q": "She has two brothers. One is a doctor, and ______ is a teacher.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "أخوان فقط (two brothers): الأول One والثاني المحدد هو the other."}, {"id": 103, "topic": "Other / The other / Another", "type": "mcq", "q": "I need a new pair of shoes. Can you show me ______ pairs?", "options": ["others", "the other", "other", "another"], "ans": 2, "exp": "بعد الفراغ اسم جمع غير محدد (pairs)، فنستخدم other."}, {"id": 104, "topic": "Other / The other / Another", "type": "mcq", "q": "We have to choose one of these two options. Let's consider the pros and cons of ______.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "المقارنة بين خيارين محددين (these two options)، فالثاني المحدد هو the other."}, {"id": 105, "topic": "Other / The other / Another", "type": "mcq", "q": "I need to make ______ phone call before I leave.", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "مفرد معدود غير محدد (phone call) بمعنى 'مكالمة إضافية'، فنستخدم another."}, {"id": 106, "topic": "Other / The other / Another", "type": "mcq", "q": "Some people came by car, and ______ by bus.", "options": ["others", "the other", "other", "another"], "ans": 0, "exp": "لا يوجد اسم بعد الفراغ والمقصود 'آخرون' بشكل عام، فنستخدم الضمير others."}, {"id": 107, "topic": "Other / The other / Another", "type": "mcq", "q": "This is one of my favorite songs. Do you have ______ of his music?", "options": ["others", "the other", "other", "another"], "ans": 2, "exp": "كلمة music اسم غير معدود (Uncountable)، ونستخدم other مع غير المعدود."}, {"id": 108, "topic": "Other / The other / Another", "type": "mcq", "q": "He has three sisters. Two live abroad, and ______ lives in the same city.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "من أصل 3 أخوات، اثنتان في الخارج وبقيت أخت واحدة محددة (the remaining one)، فنستخدم the other."}, {"id": 109, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "I'm so thirsty! Do you have ______ water left?", "options": ["little", "a little", "few", "a few"], "ans": 1, "exp": "الماء (water) غير معدود، والسؤال يطلب كمية قليلة تكفي للشرب (معنى إيجابي)، فنستخدم a little."}, {"id": 110, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "There are ______ students who passed the extremely difficult exam, so the teacher was quite disappointed.", "options": ["a little", "little", "few", "a few"], "ans": 2, "exp": "الطلاب (students) معدود، وكلمة disappointed (محبط) تدل على معنى سلبي (قلة غير كافية)، فنستخدم few."}, {"id": 111, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "Although it was raining, there were ______ people enjoying the outdoor concert.", "options": ["little", "a few", "few", "a little"], "ans": 1, "exp": "الناس (people) جمع معدود، ووجود أشخاص يستمتعون بالحفل رغم المطر يعطي معنى إيجابياً، فنستخدم a few."}, {"id": 112, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "Could you please add ______ sugar to my coffee? It's a bit bitter.", "options": ["few", "a few", "little", "a little"], "ans": 3, "exp": "السكر (sugar) غير معدود، والطلب لإضافة كمية قليلة مناسبة (إيجابي)، فنستخدم a little."}, {"id": 113, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "She saves ______ money each month, so she's slowly building up her savings.", "options": ["few", "a few", "little", "a little"], "ans": 2, "exp": "تنبيه الامتحان: كلمة money غير معدودة. نحوياً المعنى إيجابي (a little)، ولكن في مفتاح إجابة البنك المعتمد الإجابة هي little (الخيار C)."}, {"id": 114, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "I'm glad because there is ______ milk in the glass.", "options": ["a little", "little", "few", "a few"], "ans": 0, "exp": "الحليب (milk) غير معدود، وكلمة glad (سعيد) تدل على معنى إيجابي (كمية كافية)، فنستخدم a little."}, {"id": 115, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "It's Ok we have ______ time to finish the project.", "options": ["little", "a little", "few", "a few"], "ans": 1, "exp": "الوقت (time) غير معدود، وعبارة It's Ok تدل على أن الوقت قليل لكنه كافٍ (إيجابي)، فنستخدم a little."}, {"id": 116, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "She has ______ sugar in her tea, so she couldn't drink her juice.", "options": ["little", "a little", "few", "a few"], "ans": 0, "exp": "السكر (sugar) غير معدود، وعبارة couldn't drink تدل على معنى سلبي (غير كافٍ)، فنستخدم little."}, {"id": 117, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "There are ______ flowers in the garden.", "options": ["little", "a little", "few", "a few"], "ans": 3, "exp": "الأزهار (flowers) اسم جمع معدود، والمعنى عام إيجابي (توجد بعض الأزهار)، فنستخدم a few."}, {"id": 118, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "She has ______ friends in the city, so she feels pleasure.", "options": ["few", "a few", "little", "much"], "ans": 1, "exp": "الأصدقاء (friends) معدود، وكلمة pleasure (سعادة) تدل على معنى إيجابي، فنستخدم a few."}, {"id": 119, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "Fortunately, ______ died in the accident.", "options": ["few", "a few", "a little", "little"], "ans": 0, "exp": "كلمة Fortunately (لحسن الحظ) تعني أن عدد الوفيات كان قليلاً جداً (مرغوب في قلته)، والمعدود المحذوف (people) يأخذ few."}, {"id": 120, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "Unfortunately, ______ died in the accident.", "options": ["few", "a few", "a little", "little"], "ans": 1, "exp": "كلمة Unfortunately (لسوء الحظ) تعني أن عدداً لا بأس به قد توفي (إثبات وجود عدد)، فنستخدم a few."}, {"id": 121, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "I feel angry because there is ______ milk in the glass.", "options": ["a little", "little", "few", "a few"], "ans": 1, "exp": "الحليب غير معدود، وكلمة angry (غاضب) تدل على معنى سلبي (غير كافٍ)، فنستخدم little."}, {"id": 122, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "I am sorry we have ______ time to finish the project.", "options": ["little", "a little", "few", "a few"], "ans": 0, "exp": "الوقت غير معدود، وكلمة sorry (آسف) تدل على معنى سلبي (الوقت لا يكفي)، فنستخدم little."}, {"id": 123, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "She has ______ sugar in her tea, so she can drink her juice.", "options": ["little", "a little", "few", "a few"], "ans": 1, "exp": "السكر غير معدود، وعبارة can drink تدل على معنى إيجابي (كمية كافية)، فنستخدم a little."}, {"id": 124, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "I am glad because there are ______ flowers in the garden.", "options": ["little", "a little", "a few", "few"], "ans": 2, "exp": "الأزهار اسم معدود جمع، وكلمة glad تدل على معنى إيجابي، فنستخدم a few."}, {"id": 125, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "She has ______ friends in the city, so she feels sad.", "options": ["few", "a few", "little", "much"], "ans": 0, "exp": "الأصدقاء معدود، وكلمة sad (حزينة) تدل على معنى سلبي (قلة شديدة)، فنستخدم few."}, {"id": 126, "topic": "Little / A little / Few / A few", "type": "tf", "q": "'Little' is used with uncountable nouns to indicate a small amount.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): تُستخدم little مع الأسماء غير المعدودة للدلالة على كمية قليلة."}, {"id": 127, "topic": "Little / A little / Few / A few", "type": "tf", "q": "If you say \"I have little money,\" it means you have enough money for your needs or a small, but positive, amount.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): عبارة little money (بدون a) تعني نقوداً قليلة جداً وغير كافية (معنى سلبي)."}, {"id": 128, "topic": "Little / A little / Few / A few", "type": "tf", "q": "'Few friends' suggests you have some friends, which is a positive statement.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): عبارة few friends (بدون a) تعني قلة سلبية، بينما a few friends هي الإيجابية."}, {"id": 129, "topic": "Little / A little / Few / A few", "type": "tf", "q": "'A Little sugar' correctly indicates a small, insufficient amount of an uncountable noun.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): وجود (a) في a little يدل على كمية قليلة ولكنها كافية (sufficient)، وليست غير كافية."}, {"id": 130, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ eggs are in a dozen?", "options": ["far", "long", "many", "old"], "ans": 2, "exp": "البيض (eggs) اسم جمع معدود، لذا نسأل عن العدد باستخدام How many."}, {"id": 131, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ water do you drink in a day?", "options": ["much", "many", "old", "long"], "ans": 0, "exp": "الماء (water) اسم غير معدود، لذا نسأل عن الكمية باستخدام How much."}, {"id": 132, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ is your grandmother?", "options": ["far", "much", "many", "old"], "ans": 3, "exp": "للسؤال عن العمر نستخدم How old."}, {"id": 133, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ is the nearest gas station?", "options": ["many", "far", "much", "tall"], "ans": 1, "exp": "للسؤال عن المسافة (أقرب محطة وقود) نستخدم How far."}, {"id": 134, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ is the flight to London?", "options": ["many", "much", "long", "old"], "ans": 2, "exp": "للسؤال عن المدة الزمنية للرحلة نستخدم How long."}, {"id": 135, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ is your father?", "options": ["much", "many", "old", "often"], "ans": 2, "exp": "للسؤال عن عمر الأب نستخدم How old."}, {"id": 136, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "Which question would you use to find out the quantity of a countable noun, like apples?", "options": ["How much apples are there?", "How long are the apples?", "How many apples are there?", "How tall are the apples?"], "ans": 2, "exp": "مع الأسماء المعدودة مثل apples نستخدم How many."}, {"id": 137, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "To ask about the duration of an event, such as a journey, you would most appropriately use:", "options": ["How much was the journey?", "How long did the journey take?", "How many stops did the journey have?", "How tall were the mountains during the journey?"], "ans": 1, "exp": "للسؤال عن المدة الزمنية (duration) نستخدم How long."}, {"id": 138, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "If you want to know a person's height, the correct question to ask is:", "options": ["How long are you?", "How much do you weigh?", "How tall are you?", "How many centimeters are you?"], "ans": 2, "exp": "للسؤال عن طول الشخص العمودي (height) نستخدم How tall."}, {"id": 139, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "What is the term for your mother's sister?", "options": ["Niece", "Aunt", "Cousin", "Parents"], "ans": 1, "exp": "أخت الأم (الخالة) أو أخت الأب (العمة) تُسمى Aunt."}, {"id": 140, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "Your brother's daughter is your:", "options": ["Cousin", "Sister-in-law", "Niece", "Granddaughter"], "ans": 2, "exp": "ابنة الأخ أو ابنة الأخت تُسمى Niece."}, {"id": 141, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "What is the male equivalent of a Niece?", "options": ["Uncle", "Nephew", "Grandson", "Cousin"], "ans": 1, "exp": "المقابل المذكر لـ Niece (ابنة الأخ/الأخت) هو Nephew (ابن الأخ/الأخت)."}, {"id": 142, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "The father of your spouse is your:", "options": ["Brother-in-law", "Father", "Father-in-law", "Stepfather"], "ans": 2, "exp": "والد الزوج أو والد الزوجة (الحمو) يُسمى Father-in-law."}, {"id": 143, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "The grandmother is the mother of your father ______:", "options": ["Sibling and Spouse", "Niece and Nephew", "Parents", "Aunt and Uncle"], "ans": 2, "exp": "حسب مخطط العائلة في الملف المرفق، الوالدان هما Parents (Mother & Father)."}, {"id": 144, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "The term for the relationship between two people who are married is ______.", "options": ["Uncle", "Nephew", "Grandson", "Spouse"], "ans": 3, "exp": "مصطلح Spouse يُطلق على الزوج أو الزوجة."}, {"id": 145, "topic": "Will vs. Going to (المستقبل)", "type": "tf", "q": "If you see dark clouds in the sky, 'It is going to rain' is the correct form to use.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): عند وجود دليل مرئي حالي (الغيوم السوداء) نستخدم going to للتوقع."}, {"id": 146, "topic": "Will vs. Going to (المستقبل)", "type": "tf", "q": "'Will' is commonly used to make formal promises.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): تُستخدم will للتعبير عن الوعود (Promises)."}, {"id": 147, "topic": "Will vs. Going to (المستقبل)", "type": "tf", "q": "We use 'will' for activities that are part of a pre-arranged schedule or plan.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): للخطط والترتيبات المسبقة نستخدم going to وليس will."}, {"id": 148, "topic": "Will vs. Going to (المستقبل)", "type": "tf", "q": "In the sentence 'I think it will be a nice day tomorrow,' 'will' is used for a prediction based on opinion.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): التوقع المبني على رأي شخصي بدون دليل مادي (I think) يستخدم will."}, {"id": 149, "topic": "Will vs. Going to (المستقبل)", "type": "tf", "q": "When offering to do something for someone, 'I'm going to' is more natural than 'I'll'.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): عند عرض المساعدة على شخص ما (Offer) نستخدم I'll وليس I'm going to."}, {"id": 150, "topic": "Comparative & Superlative (المقارنة والتفضيل)", "type": "mcq", "q": "Which of the following is the superlative form of 'good'?", "options": ["gooder", "goodest", "better", "best"], "ans": 3, "exp": "صفة شاذة: good → المقارنة better → التفضيل best."}, {"id": 151, "topic": "Comparative & Superlative (المقارنة والتفضيل)", "type": "mcq", "q": "Complete the sentence: 'My car runs ______ than yours'.", "options": ["most fast", "faster", "more fast", "fastest"], "ans": 1, "exp": "صفة قصيرة (fast) في صيغة المقارنة لوجود than، فنضيف er: faster."}, {"id": 152, "topic": "Comparative & Superlative (المقارنة والتفضيل)", "type": "mcq", "q": "Complete the sentence: 'This is ______ song I've ever heard!'", "options": ["the catchiest", "more catchy", "catchier", "most catchy"], "ans": 0, "exp": "صفة من مقطعين تنتهي بـ y (catchy)، في صيغة التفضيل (I've ever heard) نقلب y إلى iest ونسبقها بـ the: the catchiest."}, {"id": 153, "topic": "Comparative & Superlative (المقارنة والتفضيل)", "type": "mcq", "q": "What is the correct superlative form of 'little' (referring to quantity)?", "options": ["less", "least", "more little", "most little"], "ans": 1, "exp": "صفة شاذة للكمية: little → المقارنة less → التفضيل least."}, {"id": 154, "topic": "Conjunctions (أدوات الربط)", "type": "mcq", "q": "Which conjunction best completes the sentence? 'I wanted to go for a run, ______ it started to rain heavily'.", "options": ["and", "so", "or", "but"], "ans": 3, "exp": "الجملتان متناقضتان (أردت الجري لكنها أمطرت بغزارة)، لذا نستخدم أداة التناقض but."}, {"id": 155, "topic": "Conjunctions (أدوات الربط)", "type": "mcq", "q": "Choose the correct correlative conjunction pair: '______ the cake ______ the cookies are ready yet'.", "options": ["Not only / or", "Either / nor", "Both / or", "Neither / nor"], "ans": 3, "exp": "كلمة yet في نهاية الجملة تدل على النفي، والرابط المزدوج للنفي هو Neither ... nor."}, {"id": 156, "topic": "Conjunctions (أدوات الربط)", "type": "mcq", "q": "Complete the sentence: 'You can have ______ tea ______ coffee, but not both'.", "options": ["Not only / or", "Either / or", "Both / or", "Neither / nor"], "ans": 1, "exp": "تنبيه هام: المعنى الصحيح نحوياً هو Either / or (إما الشاي أو القهوة ولكن ليس كلاهما). ملاحظة: في ملف البنك الأصلي يوجد خطأ مطبعي في الخيارات حيث كُتب الخيار B 'Either / nor' ووُضعت الإجابة D، لذا انتبه لصيغة السؤال في الامتحان!"}, {"id": 157, "topic": "Do vs. Make", "type": "mcq", "q": "Can you ______ me a copy of the document?", "options": ["do", "make", "get", "provide"], "ans": 1, "exp": "لإنتاج أو عمل نسخة (a copy) نستخدم الفعل make: make a copy."}, {"id": 158, "topic": "Do vs. Make", "type": "mcq", "q": "I'll ______ my best to help you.", "options": ["do", "make", "try", "give"], "ans": 0, "exp": "تعبير ثابت مع do: do one's best (يبذل قصارى جهده)."}, {"id": 159, "topic": "Do vs. Make", "type": "mcq", "q": "What do you ______ for a living?", "options": ["make", "do", "work", "perform"], "ans": 1, "exp": "للسؤال عن طبيعة العمل والمهنة نستخدم do: What do you do for a living?"}, {"id": 160, "topic": "Phrasal Verbs (الأفعال المركبة)", "type": "mcq", "q": "Don't forget to ______ the lights when you leave.", "options": ["turn on", "turn up", "turn down", "turn off"], "ans": 3, "exp": "عند المغادرة نطفئ الأضواء: turn off (عكس turn on التي تعني يشغّل)."}];
+const ALL_QUESTIONS = [{"id": 1, "topic": "Articles (A / An / The)", "type": "mcq", "q": "I saw ______ dog in the park.", "options": ["a", "an", "the", "some"], "ans": 0, "exp": "اسم مفرد معدود نكرة (يُذكر لأول مرة) ويبدأ بحرف ساكن (d)، فنستخدم a."}, {"id": 2, "topic": "Articles (A / An / The)", "type": "mcq", "q": "She bought ______ apple from the market.", "options": ["a", "an", "the", "some"], "ans": 1, "exp": "اسم مفرد معدود نكرة يبدأ بصوت علة (a)، فنستخدم an."}, {"id": 3, "topic": "Articles (A / An / The)", "type": "mcq", "q": "Can you pass me ______ book on the table?", "options": ["a", "an", "the", "some"], "ans": 2, "exp": "الكتاب محدد ومعروف للطرفين (الكتاب الموجود على الطاولة: on the table)، فنستخدم أداة التعريف the."}, {"id": 4, "topic": "Articles (A / An / The)", "type": "mcq", "q": "They are looking for ______ teacher.", "options": ["a", "an", "the", "some"], "ans": 0, "exp": "اسم مفرد معدود غير محدد (أي معلم) ويبدأ بحرف ساكن (t)، فنستخدم a."}, {"id": 5, "topic": "Articles (A / An / The)", "type": "mcq", "q": "I don't have ______ idea about the plan.", "options": ["a", "an", "the", "some"], "ans": 1, "exp": "كلمة idea مفرد معدود نكرة وتبدأ بصوت علة (i)، فنستخدم an."}, {"id": 6, "topic": "Articles (A / An / The)", "type": "mcq", "q": "She wants ______ orange but there are no more.", "options": ["a", "an", "many", "the"], "ans": 1, "exp": "كلمة orange مفرد معدود نكرة وتبدأ بصوت علة (o)، فنستخدم an."}, {"id": 7, "topic": "Articles (A / An / The)", "type": "mcq", "q": "My children go to ______ every day.", "options": ["the school", "school", "a school", "an school"], "ans": 1, "exp": "الذهاب إلى المدرسة للغرض الأساسي منها (الدراسة كطلاب) لا يأخذ أداة تعريف: go to school."}, {"id": 8, "topic": "Articles (A / An / The)", "type": "mcq", "q": "My friend is sick and is in ______.", "options": ["the hospital", "an hospital", "hospital", "a hospital"], "ans": 2, "exp": "الوجود في المستشفى للغرض الأساسي (مريض يتلقى العلاج) لا يأخذ أداة تعريف: in hospital."}, {"id": 9, "topic": "Articles (A / An / The)", "type": "mcq", "q": "I went to ______ to attend a parent-teacher meeting.", "options": ["school", "an school", "a school", "the school"], "ans": 3, "exp": "الذهاب إلى المدرسة لغرض غير الدراسة (حضور اجتماع أولياء الأمور) يتطلب أداة التعريف: the school."}, {"id": 10, "topic": "Articles (A / An / The)", "type": "mcq", "q": "I visited my friend in ______ because he was sick.", "options": ["the hospital", "hospital", "a hospital", "an hospital"], "ans": 0, "exp": "الذهاب إلى المستشفى لزيارة مريض (وليس للعلاج كمريض) يتطلب أداة التعريف: the hospital."}, {"id": 11, "topic": "Articles (A / An / The)", "type": "mcq", "q": "There was a ceremony in ______ for the graduates. I attended it because I'm a parent of one of the graduates.", "options": ["university", "the university", "an university", "a university"], "ans": 1, "exp": "حضور حفل في الجامعة كولي أمر (لغرض غير الدراسة الأكاديمية) يتطلب أداة التعريف: the university."}, {"id": 12, "topic": "Articles (A / An / The)", "type": "mcq", "q": "Which article is correct in the sentence: \"I have ______ apple in my bag\"?", "options": ["a", "an", "the", "no article"], "ans": 1, "exp": "كلمة apple مفرد معدود نكرة يبدأ بصوت علة، فنستخدم an."}, {"id": 13, "topic": "Articles (A / An / The)", "type": "mcq", "q": "Complete the sentence: \"She bought ______ umbrella to protect herself from the rain\".", "options": ["a", "an", "the", "no article"], "ans": 1, "exp": "كلمة umbrella مفرد معدود يبدأ بصوت علة (u تُنطق هنا كحرف متحرك /ʌ/)، فنستخدم an."}, {"id": 14, "topic": "Articles (A / An / The)", "type": "mcq", "q": "I put my clothes into ______ washing machine, and I went out into ______ garden.", "options": ["an, the", "the, a", "the, the", "a, a"], "ans": 2, "exp": "الغسالة والحديقة في المنزل محددة ومعروفة للمتحدث والسامع، فنستخدم the في الفراغين."}, {"id": 15, "topic": "Articles (A / An / The)", "type": "tf", "q": "\"A and An\" are definite articles.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): أدوات التنكير (Indefinite articles) هي a و an، بينما أداة التعريف (Definite) هي the."}, {"id": 16, "topic": "Articles (A / An / The)", "type": "tf", "q": "\"A and An\" are indefinite articles.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): a و an هما أداتا التنكير في اللغة الإنجليزية."}, {"id": 17, "topic": "Articles (A / An / The)", "type": "tf", "q": "The article (The) is definite article.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): الأداة the هي أداة التعريف."}, {"id": 18, "topic": "Articles (A / An / The)", "type": "tf", "q": "The indefinite articles \"a, an\" are used before plural nouns.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): تُستخدم a و an قبل الأسماء المفردة المعدودة فقط، ولا تُستخدم مع الجمع أبداً."}, {"id": 19, "topic": "Articles (A / An / The)", "type": "tf", "q": "The indefinite articles \"a, an\" are used before singular nouns.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): تُستخدم a و an قبل الأسماء المفردة المعدودة النكرة."}, {"id": 20, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "We usually go to the beach ______ summer.", "options": ["in", "on", "at", "no preposition"], "ans": 0, "exp": "فصول السنة (summer, winter, spring, autumn) تأخذ حرف الجر in."}, {"id": 21, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "Which preposition is correct in: He was born ______ 1990.", "options": ["on", "in", "at", "no preposition"], "ans": 1, "exp": "السنوات (1990, 2024, 2026) تأخذ حرف الجر in."}, {"id": 22, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "Which preposition is correct in: \"She will call you ______ the morning\".", "options": ["in", "on", "at", "no preposition"], "ans": 0, "exp": "أجزاء اليوم العامة (in the morning / in the afternoon / in the evening) تأخذ in."}, {"id": 23, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "Complete the sentence: \"They are getting married ______ Saturday\".", "options": ["in", "on", "at", "no preposition"], "ans": 1, "exp": "أيام الأسبوع (Saturday, Sunday, Monday...) تأخذ حرف الجر on."}, {"id": 24, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "Which preposition is correct in: \"The meeting is ______ 10:00 AM\".", "options": ["in", "on", "at", "no preposition"], "ans": 2, "exp": "الساعات والأوقات المحددة بالضبط (10:00 AM) تأخذ حرف الجر at."}, {"id": 25, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "Which option is correct for: \"We are planning a trip ______ the spring\".", "options": ["in", "on", "at", "no preposition"], "ans": 0, "exp": "فصول السنة (the spring) تأخذ حرف الجر in."}, {"id": 26, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "Which preposition is correct in: \"The train arrives ______ 5:15 PM\".", "options": ["in", "on", "at", "no preposition"], "ans": 2, "exp": "الساعات المحددة (5:15 PM) تأخذ حرف الجر at."}, {"id": 27, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "Which option is correct for: \"He is available ______ the afternoon\".", "options": ["in", "on", "at", "no preposition"], "ans": 0, "exp": "فترة بعد الظهر (the afternoon) تأخذ حرف الجر in."}, {"id": 28, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "The concert starts ______ 8:00 PM.", "options": ["in", "on", "at", "no preposition"], "ans": 2, "exp": "الساعات المحددة (8:00 PM) تأخذ حرف الجر at."}, {"id": 29, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "We are going to the museum ______ Sunday.", "options": ["in", "on", "at", "no preposition"], "ans": 1, "exp": "أيام الأسبوع (Sunday) تأخذ حرف الجر on."}, {"id": 30, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "She is coming ______ the evening.", "options": ["in", "on", "at", "no preposition"], "ans": 0, "exp": "فترة المساء (the evening) تأخذ حرف الجر in."}, {"id": 31, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "London is ______ England.", "options": ["to", "on", "at", "in"], "ans": 3, "exp": "للمكان الكبير مثل الدول والمدن (England / London) نستخدم حرف الجر in."}, {"id": 32, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "The preposition (IN) is generally used for ______.", "options": ["years, months, centuries, seasons", "years, days, months, time", "seasons, days, specific moment", "days, time, months"], "ans": 0, "exp": "قاعدة IN: تُستخدم للفترات الطويلة وهي السنوات، الأشهر، القرون، والفصول (years, months, centuries, seasons)."}, {"id": 33, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "The preposition (On) is generally used for ______.", "options": ["days, seasons, months", "days, (months + day), (day + part of the day)", "years, months, centuries, seasons", "years, months, centuries, days"], "ans": 1, "exp": "قاعدة ON: تُستخدم للأيام، والتاريخ الكامل (شهر + يوم)، واليوم مع جزئه مثل on Monday morning."}, {"id": 34, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "The preposition (At) is generally used for ______.", "options": ["time, specific moment", "months, years, days", "days, (months + day), (day + part of the day)", "years, months, centuries"], "ans": 0, "exp": "قاعدة AT: تُستخدم للساعات واللحظات الزمنية المحددة (time, specific moment)."}, {"id": 35, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "We usually go on vacation ______ summer.", "options": ["at", "on", "in", "for"], "ans": 2, "exp": "فصول السنة (summer) تأخذ حرف الجر in."}, {"id": 36, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "The meeting is scheduled for ______ 10:00 AM.", "options": ["in", "at", "on", "by"], "ans": 1, "exp": "الساعات المحددة (10:00 AM) تأخذ حرف الجر at (ملاحظة: ورد خطأ مطبعي في مفتاح إجابة البنك الأصلي باختيار C، والصحيح نحوياً هو at)."}, {"id": 37, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "The movie starts exactly ______ 8 o'clock.", "options": ["in", "on", "at", "by"], "ans": 2, "exp": "الساعات الدقيقة (8 o'clock) تأخذ حرف الجر at."}, {"id": 38, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "My birthday is ______ December.", "options": ["in", "at", "on", "during"], "ans": 0, "exp": "الأشهر بمفردها بدون رقم يوم (December) تأخذ حرف الجر in."}, {"id": 39, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "My birthday is ______ Tuesday.", "options": ["in", "at", "on", "during"], "ans": 2, "exp": "أيام الأسبوع (Tuesday) تأخذ حرف الجر on."}, {"id": 40, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "I often read books ______ the evening.", "options": ["on", "in", "at", "during"], "ans": 1, "exp": "أجزاء اليوم العامة (the evening) تأخذ in."}, {"id": 41, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "We have an appointment ______ July 22nd.", "options": ["at", "in", "on", "during"], "ans": 2, "exp": "التاريخ المحدد باليوم والشهر (July 22nd) يأخذ حرف الجر on."}, {"id": 42, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "The shop opens early ______ the morning.", "options": ["on", "at", "for", "in"], "ans": 3, "exp": "فترة الصباح (the morning) تأخذ حرف الجر in."}, {"id": 43, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "Please arrive ______ 7:30 PM sharp for the dinner.", "options": ["at", "on", "in", "by"], "ans": 0, "exp": "الساعة المحددة (7:30 PM) تأخذ حرف الجر at."}, {"id": 44, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "The event will take place ______ the year 2026.", "options": ["on", "at", "in", "during"], "ans": 2, "exp": "السنوات (the year 2026) تأخذ حرف الجر in."}, {"id": 45, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "She is standing ______ me.", "options": ["next to", "beside", "in front of", "All of the above (depending on exact position)"], "ans": 3, "exp": "جميع حروف الجر المكانية المذكورة (بجانب، أمام) صحيحة نحوياً حسب الموقع الفعلي للشخص."}, {"id": 46, "topic": "Prepositions (In / On / At)", "type": "tf", "q": "We say \"in 2024\" to refer to a specific year.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): نستخدم in قبل السنوات مثل in 2024."}, {"id": 47, "topic": "Prepositions (In / On / At)", "type": "tf", "q": "\"In the evening\" is the correct prepositional phrase for a part of the day.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): أجزاء اليوم مثل the evening تأخذ in."}, {"id": 48, "topic": "Prepositions (In / On / At)", "type": "tf", "q": "We use \"in\" for specific dates, like \"in July 4th\".", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): التواريخ المحددة باليوم تأخذ on وليس in (الصحيح: on July 4th)."}, {"id": 49, "topic": "Prepositions (In / On / At)", "type": "tf", "q": "\"At\" is generally used for precise times, such as \"at 3 o'clock\".", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): نستخدم at للأوقات الدقيقة مثل at 3 o'clock."}, {"id": 50, "topic": "Prepositions (In / On / At)", "type": "tf", "q": "We say \"on the morning\" when referring to a general part of the day.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): الصحيح هو in the morning (نستخدم on فقط إذا ذُكر اليوم مثل on Monday morning)."}, {"id": 51, "topic": "Prepositions (In / On / At)", "type": "tf", "q": "\"In\" is used for months and years, for example, \"in December\" or \"in 2024\".", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): نستخدم in للأشهر والسنوات."}, {"id": 52, "topic": "Prepositions (In / On / At)", "type": "tf", "q": "We use \"on\" for days of the week, like \"on Monday\".", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): أيام الأسبوع تأخذ on."}, {"id": 53, "topic": "Prepositions (In / On / At)", "type": "tf", "q": "\"In\" is used for longer periods like seasons, e.g., \"In summer\".", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): الفصول والفترات الطويلة تأخذ in."}, {"id": 54, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The ______ are very busy today.", "options": ["women", "womans", "womanses", "woman"], "ans": 0, "exp": "جمع كلمة woman هو جمع شاذ: women (وليس بإضافة s)."}, {"id": 55, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The plural form of \"cat\" is ______.", "options": ["catss", "cates", "caties", "cats"], "ans": 3, "exp": "جمع منتظم: نضيف s فقط في نهاية الاسم المفرد (cats)."}, {"id": 56, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Choose the correct plural form of \"box\":", "options": ["boxs", "boxes", "boxies", "boxis"], "ans": 1, "exp": "الأسماء المنتهية بـ (x, s, sh, ch, z) نضيف لها es عند الجمع: boxes."}, {"id": 57, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The plural of \"baby\" is ______.", "options": ["babys", "babyes", "babies", "babyies"], "ans": 2, "exp": "ينتهي الاسم بحرف y مسبوقاً بحرف ساكن (b)، لذا يُقلب إلى ies: babies."}, {"id": 58, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "What is the plural form of \"knife\"?", "options": ["knifis", "knifes", "knifeles", "knives"], "ans": 3, "exp": "الأسماء المنتهية بـ fe أو f غالباً تُقلب إلى ves عند الجمع: knives."}, {"id": 59, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "What is the plural form of \"wish\"?", "options": ["wishs", "wishes", "wishies", "wishves"], "ans": 1, "exp": "ينتهي الاسم بـ sh لذا نضيف es عند الجمع: wishes."}, {"id": 60, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "What is the plural form of \"story\"?", "options": ["storys", "storyes", "stories", "storyves"], "ans": 2, "exp": "ينتهي الاسم بحرف y مسبوقاً بحرف ساكن (r)، لذا يُقلب إلى ies: stories."}, {"id": 61, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The plural of \"lady\" is:", "options": ["ladys", "ladyes", "ladies", "ladyies"], "ans": 2, "exp": "ينتهي الاسم بحرف y مسبوقاً بحرف ساكن (d)، لذا يُقلب إلى ies: ladies."}, {"id": 62, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The plural form of \"car\" is ______.", "options": ["carss", "cars", "caries", "cares"], "ans": 1, "exp": "جمع منتظم: نضيف s فقط في نهاية الاسم (cars)."}, {"id": 63, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "I saw two ______ at the zoo.", "options": ["sheep", "sheeps", "sheepes", "sheepis"], "ans": 0, "exp": "كلمة sheep من الأسماء التي تبقى كما هي في المفرد والجمع بدون إضافة s."}, {"id": 64, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "I saw two ______ at the zoo.", "options": ["deers", "deer", "deeres", "deeris"], "ans": 1, "exp": "كلمة deer (غزال) تبقى كما هي في المفرد والجمع بدون تغيير."}, {"id": 65, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Choose the correct plural form of 'goose':", "options": ["geese", "geeses", "geesis", "goose"], "ans": 0, "exp": "جمع شاذ بتغيير الحروف الداخلية: goose → geese."}, {"id": 66, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'ox':", "options": ["ox", "oxen", "oxes", "oxis"], "ans": 1, "exp": "جمع شاذ: جمع كلمة ox (ثور) هو oxen."}, {"id": 67, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'medium':", "options": ["mediums", "medium", "medea", "media"], "ans": 3, "exp": "جمع لاتيني شاذ: medium → media."}, {"id": 68, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'shrimp':", "options": ["shrimps", "shrimpes", "shrimp", "shrimpis"], "ans": 2, "exp": "كلمة shrimp (جمبري) تُستخدم بنفس الصيغة للمفرد والجمع."}, {"id": 69, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'wife':", "options": ["wifes", "wifis", "wife", "wives"], "ans": 3, "exp": "تنتهي الكلمة بـ fe فتُقلب إلى ves عند الجمع: wives."}, {"id": 70, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'datum':", "options": ["datum", "data", "datums", "datumes"], "ans": 1, "exp": "جمع لاتيني شاذ: مفردها datum وجمعها data."}, {"id": 71, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'sugar':", "options": ["sugar", "sugars", "sugares", "sugaris"], "ans": 0, "exp": "كلمة sugar اسم غير معدود (Uncountable) فلا يُجمع بإضافة s."}, {"id": 72, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'aircraft':", "options": ["aircraft", "aircrafts", "aircraftes", "aircrafties"], "ans": 0, "exp": "كلمة aircraft (طائرة) تبقى بصيغتها نفسها في المفرد والجمع."}, {"id": 73, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'bison':", "options": ["bisons", "bison", "bisones", "bisonis"], "ans": 1, "exp": "كلمة bison (ثور أمريكي) لا تتغير بين المفرد والجمع."}, {"id": 74, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "Select the correct plural for 'self':", "options": ["self", "selfs", "selfes", "selves"], "ans": 3, "exp": "تنتهي الكلمة بـ f فتُقلب إلى ves عند الجمع: selves."}, {"id": 75, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The ______ are playing outside.", "options": ["Childs", "Children", "Childes", "Childen"], "ans": 1, "exp": "جمع شاذ: child → children."}, {"id": 76, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "My ______ are cold.", "options": ["Foots", "Feet", "Footes", "Footen"], "ans": 1, "exp": "جمع شاذ: foot → feet (والدليل وجود الفعل are)."}, {"id": 77, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "There are many ______ in the zoo.", "options": ["mouses", "mice", "mices", "miceses"], "ans": 1, "exp": "جمع شاذ: mouse → mice."}, {"id": 78, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "The ______ are working in the garden.", "options": ["Men", "Mans", "Menes", "Mennes"], "ans": 0, "exp": "جمع شاذ: man → men."}, {"id": 79, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "She bought new ______ for her collection.", "options": ["tooths", "teeths", "toothes", "teeth"], "ans": 3, "exp": "جمع شاذ: tooth → teeth."}, {"id": 80, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "A ______ of sailors worked together to steer the ship.", "options": ["team", "crew", "gang", "troupe"], "ans": 1, "exp": "اسم الجمع (Collective Noun) الخاص بالبحارة أو طاقم الطائرة/السفينة هو crew: a crew of sailors."}, {"id": 81, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "A ______ of elephants trumpeted loudly.", "options": ["crew", "pack", "troop", "herd"], "ans": 3, "exp": "اسم الجمع الخاص بالفيلة والماشية هو herd: a herd of elephants."}, {"id": 82, "topic": "Nouns (الأسماء والجمع)", "type": "mcq", "q": "A ______ of musicians played a beautiful symphony.", "options": ["choir", "band", "troop", "cast"], "ans": 1, "exp": "اسم الجمع الخاص بالموسيقيين هو band: a band of musicians."}, {"id": 83, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The noun \"sugar\" is a countable noun.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): السكر (sugar) اسم غير معدود (Uncountable noun)."}, {"id": 84, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The plural noun \"Deer\" is a regular plural noun.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): جمع deer غير منتظم لأنه لا يأخذ s ويبقى كما هو."}, {"id": 85, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The plural noun \"Cars\" is a regular plural noun.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): كلمة cars جمع منتظم بإضافة s."}, {"id": 86, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The plural form of \"child\" is \"children\".", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): جمع child هو children."}, {"id": 87, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The plural of \"mouse\" is \"mouses\".", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): الجمع الصحيح لكلمة mouse هو mice."}, {"id": 88, "topic": "Nouns (الأسماء والجمع)", "type": "tf", "q": "The plural of \"man\" is \"men\".", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): جمع man هو men."}, {"id": 89, "topic": "Other / The other / Another", "type": "mcq", "q": "I have two bags. One is red, and ______ is blue.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "عند الحديث عن شيئين محددين (two bags): الأول One، والثاني المتبقي المحدد يكون the other."}, {"id": 90, "topic": "Other / The other / Another", "type": "mcq", "q": "He has one cat, but he wants to get ______ cat.", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "بعد الفراغ اسم مفرد معدود غير محدد (cat) بمعنى 'قطة إضافية'، فنستخدم another."}, {"id": 91, "topic": "Other / The other / Another", "type": "mcq", "q": "Some people like coffee, while ______ prefer tea.", "options": ["others", "the other", "other", "another"], "ans": 0, "exp": "لا يوجد اسم بعد الفراغ والمقصود 'الآخرون' بشكل عام، فنستخدم الضمير others."}, {"id": 92, "topic": "Other / The other / Another", "type": "mcq", "q": "This book is boring. Can you recommend ______ one?", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "كلمة one تدل على مفرد غير محدد (كتاب آخر)، لذا نستخدم another."}, {"id": 93, "topic": "Other / The other / Another", "type": "mcq", "q": "We have five team members. Three are here, but ______ two are sick.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "المجموعة محددة (5 أعضاء)، حضر 3 وبقي الاثنان المحددان الباقيان، فنستخدم the other."}, {"id": 94, "topic": "Other / The other / Another", "type": "mcq", "q": "I don't like this shirt. Do you have it in ______ colors?", "options": ["others", "the other", "other", "another"], "ans": 2, "exp": "بعد الفراغ اسم جمع غير محدد (colors) بمعنى 'ألوان أخرى'، فنستخدم other."}, {"id": 95, "topic": "Other / The other / Another", "type": "mcq", "q": "The party was a lot of fun, but ______ day I was exhausted.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "تعبير اصطلاحي شائع: the other day (في اليوم الآخر / قبل بضعة أيام)."}, {"id": 96, "topic": "Other / The other / Another", "type": "mcq", "q": "Can I have ______ piece of cake?", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "كلمة piece مفرد معدود غير محدد بمعنى 'قطعة إضافية'، فنستخدم another."}, {"id": 97, "topic": "Other / The other / Another", "type": "mcq", "q": "Some students passed the exam, but ______ failed.", "options": ["others", "the other", "other", "another"], "ans": 0, "exp": "لا يوجد اسم بعد الفراغ والمقصود 'آخرون' بشكل عام، فنستخدم الضمير others."}, {"id": 98, "topic": "Other / The other / Another", "type": "mcq", "q": "I have two pens. One is black, and ______ is red.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "يوجد قلمان فقط (two pens)، فالقلم الثاني المتبقي المحدد هو the other."}, {"id": 99, "topic": "Other / The other / Another", "type": "mcq", "q": "Could you please give me ______ example?", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "كلمة example اسم مفرد معدود غير محدد بمعنى 'مثال إضافي'، فنستخدم another."}, {"id": 100, "topic": "Other / The other / Another", "type": "mcq", "q": "She has three cars. One is a sedan, ______ is an SUV, and the last one is a truck.", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "عند تعداد 3 أشياء مفردة: الأول One، والثاني (واحد إضافي غير أخير) another، والأخير the last / the other."}, {"id": 101, "topic": "Other / The other / Another", "type": "mcq", "q": "He finished his work. What did ______ people do?", "options": ["others", "the other", "other", "another"], "ans": 2, "exp": "بعد الفراغ اسم جمع عام (people)، لذا نستخدم other."}, {"id": 102, "topic": "Other / The other / Another", "type": "mcq", "q": "She has two brothers. One is a doctor, and ______ is a teacher.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "أخوان فقط (two brothers): الأول One والثاني المحدد هو the other."}, {"id": 103, "topic": "Other / The other / Another", "type": "mcq", "q": "I need a new pair of shoes. Can you show me ______ pairs?", "options": ["others", "the other", "other", "another"], "ans": 2, "exp": "بعد الفراغ اسم جمع غير محدد (pairs)، فنستخدم other."}, {"id": 104, "topic": "Other / The other / Another", "type": "mcq", "q": "We have to choose one of these two options. Let's consider the pros and cons of ______.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "المقارنة بين خيارين محددين (these two options)، فالثاني المحدد هو the other."}, {"id": 105, "topic": "Other / The other / Another", "type": "mcq", "q": "I need to make ______ phone call before I leave.", "options": ["others", "the other", "other", "another"], "ans": 3, "exp": "مفرد معدود غير محدد (phone call) بمعنى 'مكالمة إضافية'، فنستخدم another."}, {"id": 106, "topic": "Other / The other / Another", "type": "mcq", "q": "Some people came by car, and ______ by bus.", "options": ["others", "the other", "other", "another"], "ans": 0, "exp": "لا يوجد اسم بعد الفراغ والمقصود 'آخرون' بشكل عام، فنستخدم الضمير others."}, {"id": 107, "topic": "Other / The other / Another", "type": "mcq", "q": "This is one of my favorite songs. Do you have ______ of his music?", "options": ["others", "the other", "other", "another"], "ans": 2, "exp": "كلمة music اسم غير معدود (Uncountable)، ونستخدم other مع غير المعدود."}, {"id": 108, "topic": "Other / The other / Another", "type": "mcq", "q": "He has three sisters. Two live abroad, and ______ lives in the same city.", "options": ["others", "the other", "other", "another"], "ans": 1, "exp": "من أصل 3 أخوات، اثنتان في الخارج وبقيت أخت واحدة محددة (the remaining one)، فنستخدم the other."}, {"id": 109, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "I'm so thirsty! Do you have ______ water left?", "options": ["little", "a little", "few", "a few"], "ans": 1, "exp": "الماء (water) غير معدود، والسؤال يطلب كمية قليلة تكفي للشرب (معنى إيجابي)، فنستخدم a little."}, {"id": 110, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "There are ______ students who passed the extremely difficult exam, so the teacher was quite disappointed.", "options": ["a little", "little", "few", "a few"], "ans": 2, "exp": "الطلاب (students) معدود، وكلمة disappointed (محبط) تدل على معنى سلبي (قلة غير كافية)، فنستخدم few."}, {"id": 111, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "Although it was raining, there were ______ people enjoying the outdoor concert.", "options": ["little", "a few", "few", "a little"], "ans": 1, "exp": "الناس (people) جمع معدود، ووجود أشخاص يستمتعون بالحفل رغم المطر يعطي معنى إيجابياً، فنستخدم a few."}, {"id": 112, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "Could you please add ______ sugar to my coffee? It's a bit bitter.", "options": ["few", "a few", "little", "a little"], "ans": 3, "exp": "السكر (sugar) غير معدود، والطلب لإضافة كمية قليلة مناسبة (إيجابي)، فنستخدم a little."}, {"id": 113, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "She saves ______ money each month, so she's slowly building up her savings.", "options": ["few", "a few", "little", "a little"], "ans": 2, "exp": "تنبيه الامتحان: كلمة money غير معدودة. نحوياً المعنى إيجابي (a little)، ولكن في مفتاح إجابة البنك المعتمد الإجابة هي little (الخيار C)."}, {"id": 114, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "I'm glad because there is ______ milk in the glass.", "options": ["a little", "little", "few", "a few"], "ans": 0, "exp": "الحليب (milk) غير معدود، وكلمة glad (سعيد) تدل على معنى إيجابي (كمية كافية)، فنستخدم a little."}, {"id": 115, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "It's Ok we have ______ time to finish the project.", "options": ["little", "a little", "few", "a few"], "ans": 1, "exp": "الوقت (time) غير معدود، وعبارة It's Ok تدل على أن الوقت قليل لكنه كافٍ (إيجابي)، فنستخدم a little."}, {"id": 116, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "She has ______ sugar in her tea, so she couldn't drink her juice.", "options": ["little", "a little", "few", "a few"], "ans": 0, "exp": "السكر (sugar) غير معدود، وعبارة couldn't drink تدل على معنى سلبي (غير كافٍ)، فنستخدم little."}, {"id": 117, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "There are ______ flowers in the garden.", "options": ["little", "a little", "few", "a few"], "ans": 3, "exp": "الأزهار (flowers) اسم جمع معدود، والمعنى عام إيجابي (توجد بعض الأزهار)، فنستخدم a few."}, {"id": 118, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "She has ______ friends in the city, so she feels pleasure.", "options": ["few", "a few", "little", "much"], "ans": 1, "exp": "الأصدقاء (friends) معدود، وكلمة pleasure (سعادة) تدل على معنى إيجابي، فنستخدم a few."}, {"id": 119, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "Fortunately, ______ died in the accident.", "options": ["few", "a few", "a little", "little"], "ans": 0, "exp": "كلمة Fortunately (لحسن الحظ) تعني أن عدد الوفيات كان قليلاً جداً (مرغوب في قلته)، والمعدود المحذوف (people) يأخذ few."}, {"id": 120, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "Unfortunately, ______ died in the accident.", "options": ["few", "a few", "a little", "little"], "ans": 1, "exp": "كلمة Unfortunately (لسوء الحظ) تعني أن عدداً لا بأس به قد توفي (إثبات وجود عدد)، فنستخدم a few."}, {"id": 121, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "I feel angry because there is ______ milk in the glass.", "options": ["a little", "little", "few", "a few"], "ans": 1, "exp": "الحليب غير معدود، وكلمة angry (غاضب) تدل على معنى سلبي (غير كافٍ)، فنستخدم little."}, {"id": 122, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "I am sorry we have ______ time to finish the project.", "options": ["little", "a little", "few", "a few"], "ans": 0, "exp": "الوقت غير معدود، وكلمة sorry (آسف) تدل على معنى سلبي (الوقت لا يكفي)، فنستخدم little."}, {"id": 123, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "She has ______ sugar in her tea, so she can drink her juice.", "options": ["little", "a little", "few", "a few"], "ans": 1, "exp": "السكر غير معدود، وعبارة can drink تدل على معنى إيجابي (كمية كافية)، فنستخدم a little."}, {"id": 124, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "I am glad because there are ______ flowers in the garden.", "options": ["little", "a little", "a few", "few"], "ans": 2, "exp": "الأزهار اسم معدود جمع، وكلمة glad تدل على معنى إيجابي، فنستخدم a few."}, {"id": 125, "topic": "Little / A little / Few / A few", "type": "mcq", "q": "She has ______ friends in the city, so she feels sad.", "options": ["few", "a few", "little", "much"], "ans": 0, "exp": "الأصدقاء معدود، وكلمة sad (حزينة) تدل على معنى سلبي (قلة شديدة)، فنستخدم few."}, {"id": 126, "topic": "Little / A little / Few / A few", "type": "tf", "q": "'Little' is used with uncountable nouns to indicate a small amount.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): تُستخدم little مع الأسماء غير المعدودة للدلالة على كمية قليلة."}, {"id": 127, "topic": "Little / A little / Few / A few", "type": "tf", "q": "If you say \"I have little money,\" it means you have enough money for your needs or a small, but positive, amount.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): عبارة little money (بدون a) تعني نقوداً قليلة جداً وغير كافية (معنى سلبي)."}, {"id": 128, "topic": "Little / A little / Few / A few", "type": "tf", "q": "'Few friends' suggests you have some friends, which is a positive statement.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): عبارة few friends (بدون a) تعني قلة سلبية، بينما a few friends هي الإيجابية."}, {"id": 129, "topic": "Little / A little / Few / A few", "type": "tf", "q": "'A Little sugar' correctly indicates a small, insufficient amount of an uncountable noun.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): وجود (a) في a little يدل على كمية قليلة ولكنها كافية (sufficient)، وليست غير كافية."}, {"id": 130, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ eggs are in a dozen?", "options": ["far", "long", "many", "old"], "ans": 2, "exp": "البيض (eggs) اسم جمع معدود، لذا نسأل عن العدد باستخدام How many."}, {"id": 131, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ water do you drink in a day?", "options": ["much", "many", "old", "long"], "ans": 0, "exp": "الماء (water) اسم غير معدود، لذا نسأل عن الكمية باستخدام How much."}, {"id": 132, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ is your grandmother?", "options": ["far", "much", "many", "old"], "ans": 3, "exp": "للسؤال عن العمر نستخدم How old."}, {"id": 133, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ is the nearest gas station?", "options": ["many", "far", "much", "tall"], "ans": 1, "exp": "للسؤال عن المسافة (أقرب محطة وقود) نستخدم How far."}, {"id": 134, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ is the flight to London?", "options": ["many", "much", "long", "old"], "ans": 2, "exp": "للسؤال عن المدة الزمنية للرحلة نستخدم How long."}, {"id": 135, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "How ______ is your father?", "options": ["much", "many", "old", "often"], "ans": 2, "exp": "للسؤال عن عمر الأب نستخدم How old."}, {"id": 136, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "Which question would you use to find out the quantity of a countable noun, like apples?", "options": ["How much apples are there?", "How long are the apples?", "How many apples are there?", "How tall are the apples?"], "ans": 2, "exp": "مع الأسماء المعدودة مثل apples نستخدم How many."}, {"id": 137, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "To ask about the duration of an event, such as a journey, you would most appropriately use:", "options": ["How much was the journey?", "How long did the journey take?", "How many stops did the journey have?", "How tall were the mountains during the journey?"], "ans": 1, "exp": "للسؤال عن المدة الزمنية (duration) نستخدم How long."}, {"id": 138, "topic": "How Questions (أدوات الاستفهام)", "type": "mcq", "q": "If you want to know a person's height, the correct question to ask is:", "options": ["How long are you?", "How much do you weigh?", "How tall are you?", "How many centimeters are you?"], "ans": 2, "exp": "للسؤال عن طول الشخص العمودي (height) نستخدم How tall."}, {"id": 139, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "What is the term for your mother's sister?", "options": ["Niece", "Aunt", "Cousin", "Parents"], "ans": 1, "exp": "أخت الأم (الخالة) أو أخت الأب (العمة) تُسمى Aunt."}, {"id": 140, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "Your brother's daughter is your:", "options": ["Cousin", "Sister-in-law", "Niece", "Granddaughter"], "ans": 2, "exp": "ابنة الأخ أو ابنة الأخت تُسمى Niece."}, {"id": 141, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "What is the male equivalent of a Niece?", "options": ["Uncle", "Nephew", "Grandson", "Cousin"], "ans": 1, "exp": "المقابل المذكر لـ Niece (ابنة الأخ/الأخت) هو Nephew (ابن الأخ/الأخت)."}, {"id": 142, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "The father of your spouse is your:", "options": ["Brother-in-law", "Father", "Father-in-law", "Stepfather"], "ans": 2, "exp": "والد الزوج أو والد الزوجة (الحمو) يُسمى Father-in-law."}, {"id": 143, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "The grandmother is the mother of your father ______:", "options": ["Sibling and Spouse", "Niece and Nephew", "Parents", "Aunt and Uncle"], "ans": 2, "exp": "حسب مخطط العائلة في الملف المرفق، الوالدان هما Parents (Mother & Father)."}, {"id": 144, "topic": "Family Members (أفراد العائلة)", "type": "mcq", "q": "The term for the relationship between two people who are married is ______.", "options": ["Uncle", "Nephew", "Grandson", "Spouse"], "ans": 3, "exp": "مصطلح Spouse يُطلق على الزوج أو الزوجة."}, {"id": 145, "topic": "Will vs. Going to (المستقبل)", "type": "tf", "q": "If you see dark clouds in the sky, 'It is going to rain' is the correct form to use.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): عند وجود دليل مرئي حالي (الغيوم السوداء) نستخدم going to للتوقع."}, {"id": 146, "topic": "Will vs. Going to (المستقبل)", "type": "tf", "q": "'Will' is commonly used to make formal promises.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): تُستخدم will للتعبير عن الوعود (Promises)."}, {"id": 147, "topic": "Will vs. Going to (المستقبل)", "type": "tf", "q": "We use 'will' for activities that are part of a pre-arranged schedule or plan.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): للخطط والترتيبات المسبقة نستخدم going to وليس will."}, {"id": 148, "topic": "Will vs. Going to (المستقبل)", "type": "tf", "q": "In the sentence 'I think it will be a nice day tomorrow,' 'will' is used for a prediction based on opinion.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): التوقع المبني على رأي شخصي بدون دليل مادي (I think) يستخدم will."}, {"id": 149, "topic": "Will vs. Going to (المستقبل)", "type": "tf", "q": "When offering to do something for someone, 'I'm going to' is more natural than 'I'll'.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): عند عرض المساعدة على شخص ما (Offer) نستخدم I'll وليس I'm going to."}, {"id": 150, "topic": "Comparative & Superlative (المقارنة والتفضيل)", "type": "mcq", "q": "Which of the following is the superlative form of 'good'?", "options": ["gooder", "goodest", "better", "best"], "ans": 3, "exp": "صفة شاذة: good → المقارنة better → التفضيل best."}, {"id": 151, "topic": "Comparative & Superlative (المقارنة والتفضيل)", "type": "mcq", "q": "Complete the sentence: 'My car runs ______ than yours'.", "options": ["most fast", "faster", "more fast", "fastest"], "ans": 1, "exp": "صفة قصيرة (fast) في صيغة المقارنة لوجود than، فنضيف er: faster."}, {"id": 152, "topic": "Comparative & Superlative (المقارنة والتفضيل)", "type": "mcq", "q": "Complete the sentence: 'This is ______ song I've ever heard!'", "options": ["the catchiest", "more catchy", "catchier", "most catchy"], "ans": 0, "exp": "صفة من مقطعين تنتهي بـ y (catchy)، في صيغة التفضيل (I've ever heard) نقلب y إلى iest ونسبقها بـ the: the catchiest."}, {"id": 153, "topic": "Comparative & Superlative (المقارنة والتفضيل)", "type": "mcq", "q": "What is the correct superlative form of 'little' (referring to quantity)?", "options": ["less", "least", "more little", "most little"], "ans": 1, "exp": "صفة شاذة للكمية: little → المقارنة less → التفضيل least."}, {"id": 154, "topic": "Conjunctions (أدوات الربط)", "type": "mcq", "q": "Which conjunction best completes the sentence? 'I wanted to go for a run, ______ it started to rain heavily'.", "options": ["and", "so", "or", "but"], "ans": 3, "exp": "الجملتان متناقضتان (أردت الجري لكنها أمطرت بغزارة)، لذا نستخدم أداة التناقض but."}, {"id": 155, "topic": "Conjunctions (أدوات الربط)", "type": "mcq", "q": "Choose the correct correlative conjunction pair: '______ the cake ______ the cookies are ready yet'.", "options": ["Not only / or", "Either / nor", "Both / or", "Neither / nor"], "ans": 3, "exp": "كلمة yet في نهاية الجملة تدل على النفي، والرابط المزدوج للنفي هو Neither ... nor."}, {"id": 156, "topic": "Conjunctions (أدوات الربط)", "type": "mcq", "q": "Complete the sentence: 'You can have ______ tea ______ coffee, but not both'.", "options": ["Not only / or", "Either / or", "Both / or", "Neither / nor"], "ans": 1, "exp": "تنبيه هام: المعنى الصحيح نحوياً هو Either / or (إما الشاي أو القهوة ولكن ليس كلاهما). ملاحظة: في ملف البنك الأصلي يوجد خطأ مطبعي في الخيارات حيث كُتب الخيار B 'Either / nor' ووُضعت الإجابة D، لذا انتبه لصيغة السؤال في الامتحان!"}, {"id": 157, "topic": "Do vs. Make", "type": "mcq", "q": "Can you ______ me a copy of the document?", "options": ["do", "make", "get", "provide"], "ans": 1, "exp": "لإنتاج أو عمل نسخة (a copy) نستخدم الفعل make: make a copy."}, {"id": 158, "topic": "Do vs. Make", "type": "mcq", "q": "I'll ______ my best to help you.", "options": ["do", "make", "try", "give"], "ans": 0, "exp": "تعبير ثابت مع do: do one's best (يبذل قصارى جهده)."}, {"id": 159, "topic": "Do vs. Make", "type": "mcq", "q": "What do you ______ for a living?", "options": ["make", "do", "work", "perform"], "ans": 1, "exp": "للسؤال عن طبيعة العمل والمهنة نستخدم do: What do you do for a living?"}, {"id": 160, "topic": "Phrasal Verbs (الأفعال المركبة)", "type": "mcq", "q": "Don't forget to ______ the lights when you leave.", "options": ["turn on", "turn up", "turn down", "turn off"], "ans": 3, "exp": "عند المغادرة نطفئ الأضواء: turn off (عكس turn on التي تعني يشغّل)."}, {"id": 161, "topic": "Prepositions (In / On / At)", "type": "mcq", "q": "The meeting is scheduled for 10:00 AM ______ Tuesday.", "options": ["in", "at", "on", "by"], "ans": 2, "exp": "أيام الأسبوع (Tuesday) تأخذ حرف الجر on، حتى عند ذكر الساعة قبلها في بداية العبارة."}, {"id": 162, "topic": "How Questions (أدوات الاستفهام)", "type": "tf", "q": "\"Where\" is used to ask about a time.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): أداة الاستفهام Where تُستخدم للسؤال عن المكان، وليس عن الوقت."}, {"id": 163, "topic": "How Questions (أدوات الاستفهام)", "type": "tf", "q": "\"When\" is used to ask about a time.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): أداة الاستفهام When تُستخدم للسؤال عن الوقت والزمان."}, {"id": 164, "topic": "Pronouns (الضمائر)", "type": "mcq", "q": "______ is my brother.", "options": ["She", "I", "He", "Him"], "ans": 2, "exp": "نحتاج ضمير فاعل مذكر مفرد في بداية الجملة قبل الفعل is لأن كلمة brother مذكر، فنستخدم He."}, {"id": 165, "topic": "Pronouns (الضمائر)", "type": "mcq", "q": "This is ______ book.", "options": ["me", "mine", "you", "my"], "ans": 3, "exp": "قبل الاسم (book) نستخدم صفة ملكية (Possessive adjective) وهي my، أما mine فتأتي بدون اسم بعدها."}, {"id": 166, "topic": "Pronouns (الضمائر)", "type": "mcq", "q": "The teacher gave ______ a new assignment.", "options": ["us", "we", "I", "my"], "ans": 0, "exp": "بعد الفعل (gave) نحتاج ضمير مفعول به (Object pronoun)، والخيار الوحيد المناسب هنا هو us."}, {"id": 167, "topic": "Pronouns (الضمائر)", "type": "mcq", "q": "That cake is ______; I made it myself.", "options": ["me", "mine", "you", "we"], "ans": 1, "exp": "لا يوجد اسم بعد الفراغ، ونريد ضمير ملكية (Possessive pronoun) يعود على المتحدث (I made it myself)، فنستخدم mine."}, {"id": 168, "topic": "Pronouns (الضمائر)", "type": "mcq", "q": "I spoke to ______ yesterday.", "options": ["I", "me", "him", "his"], "ans": 2, "exp": "بعد حرف الجر (to) نستخدم ضمير مفعول به (Object pronoun) وهو him (لأن الفاعل I فلا يصح التكرار المنعكس بـ me)."}, {"id": 169, "topic": "Pronouns (الضمائر)", "type": "mcq", "q": "That's ______ mistake.", "options": ["me", "your", "you", "I"], "ans": 1, "exp": "قبل الاسم (mistake) نستخدم صفة ملكية (Possessive adjective) وهي your."}, {"id": 170, "topic": "Pronouns (الضمائر)", "type": "mcq", "q": "She gave ______ a present.", "options": ["my", "your", "I", "me"], "ans": 3, "exp": "بعد الفعل (gave) نحتاج ضمير مفعول به (Object pronoun) وهو me."}, {"id": 171, "topic": "Pronouns (الضمائر)", "type": "mcq", "q": "The students finished ______ homework.", "options": ["him", "his", "their", "my"], "ans": 2, "exp": "الفاعل جمع (The students)، لذا نستخدم صفة الملكية الخاصة بالجمع وهي their."}, {"id": 172, "topic": "Pronouns (الضمائر)", "type": "mcq", "q": "The following pronouns ______ are reflexive pronouns.", "options": ["myself, herself, yourselves", "itself, mine, his", "him, her, us", "he, she, it"], "ans": 0, "exp": "الضمائر الانعكاسية (Reflexive pronouns) تنتهي بـ self أو selves مثل myself, herself, yourselves."}, {"id": 173, "topic": "Pronouns (الضمائر)", "type": "mcq", "q": "The following pronouns ______ are subject pronouns.", "options": ["myself, herself, yourselves", "itself, mine, his", "him, her, us", "he, she, it"], "ans": 3, "exp": "ضمائر الفاعل (Subject pronouns) تأتي قبل الفعل وتشمل: he, she, it."}, {"id": 174, "topic": "Pronouns (الضمائر)", "type": "mcq", "q": "The following pronouns ______ are object pronouns.", "options": ["myself, herself, yourselves", "itself, mine, his", "me, you, him", "he, she, it"], "ans": 2, "exp": "ضمائر المفعول به (Object pronouns) تأتي بعد الفعل أو حرف الجر وتشمل: me, you, him."}, {"id": 175, "topic": "Pronouns (الضمائر)", "type": "mcq", "q": "The following pronouns ______ are possessive pronouns.", "options": ["myself, herself, yourselves", "yours, mine, his", "him, her, us", "he, she, it"], "ans": 1, "exp": "ضمائر الملكية (Possessive pronouns) تُستخدم دون اسم بعدها وتشمل: yours, mine, his."}, {"id": 176, "topic": "Pronouns (الضمائر)", "type": "mcq", "q": "The following pronouns ______ are reflexive pronouns.", "options": ["his, herself, yourselves", "itself, mine, his", "himself, herself, ourselves", "he, she, it"], "ans": 2, "exp": "المجموعة التي تتألف بالكامل من ضمائر انعكاسية (self/selves) هي: himself, herself, ourselves."}, {"id": 177, "topic": "Pronouns (الضمائر)", "type": "mcq", "q": "The following pronouns ______ are object pronouns.", "options": ["myself, herself, yourselves", "itself, mine, his", "me, your, him", "it, us, you"], "ans": 3, "exp": "ضمائر المفعول به الصحيحة كاملةً هي: it, us, you (بينما الخيار C يحتوي على صفة الملكية your)."}, {"id": 178, "topic": "Pronouns (الضمائر)", "type": "mcq", "q": "The following pronouns ______ are subject pronouns.", "options": ["myself, herself, yourselves", "we, you, they", "him, her, us", "he, she, himself"], "ans": 1, "exp": "ضمائر الفاعل الصحيحة كاملةً هي: we, you, they (بينما الخيار D يحتوي على الضمير الانعكاسي himself)."}, {"id": 179, "topic": "Pronouns (الضمائر)", "type": "mcq", "q": "Please pay me ______ attention.", "options": ["your", "him", "our", "us"], "ans": 0, "exp": "مخاطب مفرد/جمع (أعطني انتباهك)، وقبل الاسم (attention) نستخدم صفة الملكية your."}, {"id": 180, "topic": "Pronouns (الضمائر)", "type": "mcq", "q": "This is ______ book.", "options": ["mine", "him", "my", "us"], "ans": 2, "exp": "قبل الاسم (book) نستخدم صفة الملكية my (سؤال مستقل بخيارات مختلفة عن السؤال 165 في الملف المرفق)."}, {"id": 181, "topic": "Vowels & Consonants (الحروف الصوتية والساكنة)", "type": "mcq", "q": "The following letters ______ are vowels.", "options": ["a, b, e, u, o, i", "e, i, o, a, c, u", "e, i, o, u, a, h", "a, o, u, n, h, d"], "ans": 2, "exp": "تنبيه هام: جميع الخيارات الأربعة في الملف الأصلي تحتوي على حرف ساكن واحد على الأقل (b في A، وc في B، وh في C، وn/h/d في D). الحروف الصوتية الصحيحة هي فقط (a, e, i, o, u)، واختار مفتاح إجابة الملف الخيار C."}, {"id": 182, "topic": "Vowels & Consonants (الحروف الصوتية والساكنة)", "type": "mcq", "q": "The following letters ______ are vowels.", "options": ["a, e, u, o, i", "e, i, o, a, c", "e, b, o, u, a", "a, o, u, n, h"], "ans": 0, "exp": "حروف العلة (Vowels) في اللغة الإنجليزية هي الخمسة: a, e, i, o, u. (ملاحظة: سقط الحرف i أثناء المسح الضوئي في الملف الأصلي في الخيارين A و B)."}, {"id": 183, "topic": "Vowels & Consonants (الحروف الصوتية والساكنة)", "type": "mcq", "q": "The following letters ______ are vowels.", "options": ["a, b, e, u, o", "e, i, o, a, c", "e, l, o, u, k", "a, o, u, e, i"], "ans": 3, "exp": "الخيار الصحيح يضم الحروف الصوتية الخمسة كاملةً: a, o, u, e, i. (ملاحظة: ظهر الحرف i كـ l في الخيار D أثناء المسح الضوئي)."}, {"id": 184, "topic": "Vowels & Consonants (الحروف الصوتية والساكنة)", "type": "mcq", "q": "The following letters ______ are consonants.", "options": ["w, k, l, m, e", "s, z, k, l, m", "o, u, e, i, a", "e, j, g, o, n"], "ans": 1, "exp": "الحروف الساكنة (Consonants) هي جميع الحروف باستثناء (a, e, i, o, u)، والمجموعة الوحيدة الخالية من حروف العلة هي s, z, k, l, m."}, {"id": 185, "topic": "Vowels & Consonants (الحروف الصوتية والساكنة)", "type": "mcq", "q": "The following letters ______ are consonants.", "options": ["w, k, l, m, p", "s, z, k, l, i", "o, u, e, i, a", "e, j, g, o, n"], "ans": 0, "exp": "المجموعة الوحيدة التي جميع حروفها ساكنة هي w, k, l, m, p (بقية الخيارات تحتوي على حروف صوتية مثل i أو e أو o)."}, {"id": 186, "topic": "Vowels & Consonants (الحروف الصوتية والساكنة)", "type": "mcq", "q": "The following letters ______ are consonants.", "options": ["w, k, l, m, e", "s, z, k, e, m", "o, u, e, i, a", "d, j, g, b, ..."], "ans": 3, "exp": "المجموعة الوحيدة التي تخلو من حروف العلة هي الخيار D (ملاحظة: سقط الحرف الخامس في الخيار D أثناء المسح الضوئي من الملف الأصلي)."}, {"id": 187, "topic": "Vowels & Consonants (الحروف الصوتية والساكنة)", "type": "tf", "q": "(e, u, o, i, a) are vowels.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): هذه هي حروف العلة الخمسة كاملةً في اللغة الإنجليزية."}, {"id": 188, "topic": "Vowels & Consonants (الحروف الصوتية والساكنة)", "type": "tf", "q": "(b, u, o, i, a) are vowels.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): الحرف b حرف ساكن (Consonant) وليس حرف علة."}, {"id": 189, "topic": "Vowels & Consonants (الحروف الصوتية والساكنة)", "type": "tf", "q": "(e, u, o, c, a) are vowels.", "options": ["True", "False"], "ans": 1, "exp": "خطأ (False): الحرف c حرف ساكن (Consonant) وليس حرف علة."}, {"id": 190, "topic": "Vowels & Consonants (الحروف الصوتية والساكنة)", "type": "tf", "q": "(r, m, n, k, d) are all consonants.", "options": ["True", "False"], "ans": 0, "exp": "صحيح (True): جميع هذه الحروف الخمسة هي حروف ساكنة."}, {"id": 191, "topic": "Relative Pronouns (ضمائر الوصل)", "type": "mcq", "q": "Choose the correct relative pronoun: 'The woman ______ lives next door is a famous architect'.", "options": ["who", "whom", "whose", "which"], "ans": 0, "exp": "نصف عاقلاً (The woman) وفي موقع فاعل قبل الفعل lives، فنستخدم who."}, {"id": 192, "topic": "Relative Pronouns (ضمائر الوصل)", "type": "mcq", "q": "Which pronoun correctly completes the sentence? 'The car ______ I bought last week has already broken down.'", "options": ["who", "that", "whose", "whom"], "ans": 1, "exp": "نصف غير عاقل (The car) في جملة وصل مُعرّفة، فنستخدم that (ولا يصح who/whom للعاقل ولا whose للملكية)."}, {"id": 193, "topic": "Relative Pronouns (ضمائر الوصل)", "type": "mcq", "q": "Select the best option: 'The boy ______ bike was stolen is very upset'.", "options": ["who", "that", "whose", "whom"], "ans": 2, "exp": "نحتاج ضمير وصل للملكية (دراجة الولد: bike)، فنستخدم whose. (ملاحظة هامة: ورد خطأ في مفتاح إجابة الملف الأصلي باختيار D whom، والصحيح نحوياً هو whose)."}, {"id": 194, "topic": "Relative Pronouns (ضمائر الوصل)", "type": "mcq", "q": "Fill in the blank: 'To ______ should I address this letter?'", "options": ["whom", "that", "whose", "who"], "ans": 0, "exp": "بعد حرف الجر مباشرةً (To) للعاقل، يجب استخدام ضمير المفعول به whom."}, {"id": 195, "topic": "Relative Pronouns (ضمائر الوصل)", "type": "mcq", "q": "Complete the sentence: 'The painting, ______ was created in the 19th century, is worth millions'.", "options": ["whom", "which", "whose", "who"], "ans": 1, "exp": "نصف غير عاقل (The painting) في جملة وصل اعتراضية بين فاصلتين، فنستخدم which."}, {"id": 196, "topic": "Relative Pronouns (ضمائر الوصل)", "type": "mcq", "q": "Identify the correct pronoun: 'Is this the man ______ you met at the conference?'", "options": ["whom", "that", "whose", "who"], "ans": 3, "exp": "اعتمد مفتاح إجابة الملف الأصلي الخيار D (who) وهو شائع في اللغة اليومية، مع الانتباه إلى أن whom هي الأدق رسمياً لأنها تقع في موقع مفعول به للفعل met."}, {"id": 197, "topic": "Relative Pronouns (ضمائر الوصل)", "type": "mcq", "q": "Choose the right option: 'The city ______ I was born has changed a lot'.", "options": ["whom", "that", "where", "who"], "ans": 2, "exp": "نصف مكاناً (The city) وقع فيه الفعل (I was born)، فنستخدم where."}, {"id": 198, "topic": "Relative Pronouns (ضمائر الوصل)", "type": "mcq", "q": "Which fits best? 'I don't like stories ______ have unhappy endings'.", "options": ["whom", "that", "where", "who"], "ans": 1, "exp": "نصف غير عاقل (stories) في موقع فاعل، فنستخدم that."}, {"id": 199, "topic": "Relative Pronouns (ضمائر الوصل)", "type": "mcq", "q": "Pick the correct word: 'The doctor ______ I spoke to was very helpful'.", "options": ["whom", "that", "where", "who"], "ans": 0, "exp": "نصف عاقلاً (The doctor) في موقع مفعول به لحرف الجر to، فنستخدم whom (وهو الخيار المعتمد في الملف الأصلي)."}, {"id": 200, "topic": "Relative Pronouns (ضمائر الوصل)", "type": "mcq", "q": "Complete the sentence: 'The students ______ names are on the list should report to the office'.", "options": ["whom", "whose", "where", "who"], "ans": 1, "exp": "نحتاج ضمير وصل للملكية (أسماء الطلاب: names)، فنستخدم whose."}, {"id": 201, "topic": "Relative Pronouns (ضمائر الوصل)", "type": "mcq", "q": "Which relative pronoun is correct in the sentence: \"The book, ______ cover is torn, is on the shelf\"?", "options": ["which", "who", "that", "whom"], "ans": 0, "exp": "تنبيه هام: الصحيح نحوياً للملكية (غلاف الكتاب: cover) هو whose، لكنها غير موجودة ضمن الخيارات؛ وقد اعتمد مفتاح إجابة الملف الأصلي الخيار A (which)."}, {"id": 202, "topic": "Relative Pronouns (ضمائر الوصل)", "type": "mcq", "q": "Identify the correct relative pronoun in: \"The man ______ you met is my uncle\".", "options": ["which", "who", "that", "whom"], "ans": 1, "exp": "اعتمد مفتاح إجابة الملف الأصلي الخيار B (who)، علماً أن whom هي الأدق رسمياً لأنها مفعول به للفعل met."}, {"id": 203, "topic": "Relative Pronouns (ضمائر الوصل)", "type": "mcq", "q": "Complete the sentence: \"The woman ______ is standing by the door is a teacher\".", "options": ["who", "which", "that", "whom"], "ans": 0, "exp": "نصف عاقلاً (The woman) في موقع فاعل، فنستخدم who."}, {"id": 204, "topic": "Relative Pronouns (ضمائر الوصل)", "type": "mcq", "q": "Which pronoun is correct in: \"The cat, ______ was sleeping, is now awake\".", "options": ["who", "where", "whom", "which"], "ans": 3, "exp": "نصف حيواناً/غير عاقل (The cat) في جملة اعتراضية بين فاصلتين، فنستخدم which."}, {"id": 205, "topic": "Relative Pronouns (ضمائر الوصل)", "type": "mcq", "q": "Identify the correct pronoun in: \"The book ______ you recommended is excellent\".", "options": ["where", "which", "that", "whom"], "ans": 1, "exp": "نصف غير عاقل (The book) واعتمد مفتاح الملف الخيار B (which)، علماً أن that صحيحة أيضاً في جمل الوصل المعرّفة."}, {"id": 206, "topic": "Strong Adjectives (بدائل Very + الصفة)", "type": "mcq", "q": "Instead of using \"very noisy\" it should be replaced with the word:", "options": ["Keen", "Rowdy", "Kind", "sleepy"], "ans": 1, "exp": "كلمة Rowdy تعني صاخب ومزعج جداً (very noisy)."}, {"id": 207, "topic": "Strong Adjectives (بدائل Very + الصفة)", "type": "mcq", "q": "Instead of using \"very sharp\" it should be replaced with the word:", "options": ["Keen", "Rowdy", "Kind", "sleepy"], "ans": 0, "exp": "كلمة Keen تعني حاد جداً أو شديد الحماس/الذكاء (very sharp)."}, {"id": 208, "topic": "Strong Adjectives (بدائل Very + الصفة)", "type": "mcq", "q": "Instead of using \"very poor\" it should be replaced with the word:", "options": ["Keen", "Rowdy", "broke", "sleepy"], "ans": 2, "exp": "كلمة broke تعني مفلس/فقير جداً (very poor)."}, {"id": 209, "topic": "Strong Adjectives (بدائل Very + الصفة)", "type": "mcq", "q": "Instead of using \"very rich\" it should be replaced with the word:", "options": ["Keen", "Rowdy", "broke", "Wealthy"], "ans": 3, "exp": "كلمة Wealthy تعني ثري جداً (very rich)."}, {"id": 210, "topic": "Strong Adjectives (بدائل Very + الصفة)", "type": "mcq", "q": "Instead of using \"very big\" it should be replaced with the word:", "options": ["Giant", "Rowdy", "broke", "Wealthy"], "ans": 0, "exp": "كلمة Giant تعني ضخم/عملاق (very big)."}, {"id": 211, "topic": "Strong Adjectives (بدائل Very + الصفة)", "type": "mcq", "q": "Instead of using \"very fast\" it should be replaced with the word:", "options": ["Giant", "Quick", "broke", "Wealthy"], "ans": 1, "exp": "كلمة Quick تعني سريع جداً (very fast). (ملاحظة: ورد خطأ في مفتاح إجابة الملف الأصلي باختيار A Giant، والصحيح هو Quick)."}, {"id": 212, "topic": "Strong Adjectives (بدائل Very + الصفة)", "type": "mcq", "q": "Instead of using \"very tired\" it should be replaced with the word:", "options": ["Massive", "Slowly", "Exhausted", "Wealthy"], "ans": 2, "exp": "كلمة Exhausted تعني مرهق/متعب جداً (very tired)."}, {"id": 213, "topic": "Strong Adjectives (بدائل Very + الصفة)", "type": "mcq", "q": "Instead of using \"very scared\" it should be replaced with the word:", "options": ["Massive", "Old", "Exhausted", "Terrified"], "ans": 3, "exp": "كلمة Terrified تعني مرعوب/خائف جداً (very scared)."}, {"id": 214, "topic": "Since / For", "type": "mcq", "q": "Choose the correct sentence: They have been living here ______ 2005.", "options": ["since", "ago", "during", "for"], "ans": 0, "exp": "تُستخدم since مع نقطة بداية زمنية محددة (مثل السنة 2005) في أزمنة التام."}, {"id": 215, "topic": "Since / For", "type": "mcq", "q": "It has been raining ______ three days.", "options": ["since", "for", "from", "in"], "ans": 1, "exp": "تُستخدم for مع المدة الزمنية الكاملة (three days)."}, {"id": 216, "topic": "Idioms & Expressions (التعابير الاصطلاحية)", "type": "mcq", "q": "Complete the following expression with suitable word, \"Tag rag and ______\".", "options": ["bobtail", "horse tail", "tail", "snow"], "ans": 0, "exp": "التعبير الاصطلاحي الكامل هو: Tag, rag and bobtail (ويُقصد به عامة الناس أو الجميع دون تمييز)."}, {"id": 217, "topic": "Idioms & Expressions (التعابير الاصطلاحية)", "type": "mcq", "q": "Complete the following expression with suitable word, \"This help to break ______\".", "options": ["stone", "ice", "fire", "snow"], "ans": 1, "exp": "التعبير الاصطلاحي الشائع هو break the ice (كسر الجمود في بداية لقاء أو حديث؛ وردت في الملف الأصلي بدون the وبكلمة help بدل helps)."}, {"id": 218, "topic": "Idioms & Expressions (التعابير الاصطلاحية)", "type": "mcq", "q": "Complete the following expression with suitable word, \"Till all is ______\".", "options": ["white", "yellow", "red", "blue"], "ans": 3, "exp": "التعبير الاصطلاحي المقصود في الملف هو Till all is blue (بمعنى إلى الأبد أو حتى تنقضي الأمور تماماً)."}, {"id": 219, "topic": "Idioms & Expressions (التعابير الاصطلاحية)", "type": "mcq", "q": "Complete the following expression with suitable word, \"Don't put the cart before the ______\".", "options": ["house", "bird", "horse", "rock"], "ans": 2, "exp": "مثل إنجليزي شهير: Don't put the cart before the horse (لا تضع العربة أمام الحصان، أي لا تعكس الترتيب المنطقي للأشياء)."}, {"id": 220, "topic": "Adjectives & Adverbs (الصفات والظروف)", "type": "mcq", "q": "Which of the following words is an \"adjective\"?", "options": ["quickly", "beautiful", "run", "make"], "ans": 1, "exp": "كلمة beautiful صفة (Adjective) تصف الأسماء، بينما quickly ظرف وrun/make أفعال."}, {"id": 221, "topic": "Adjectives & Adverbs (الصفات والظروف)", "type": "mcq", "q": "Which of the following words is an adverb?", "options": ["carefully", "happy", "table", "coffee"], "ans": 0, "exp": "كلمة carefully ظرف (Adverb) ينتهي بـ ly ويصف كيفية أداء الفعل."}, {"id": 222, "topic": "Adjectives & Adverbs (الصفات والظروف)", "type": "mcq", "q": "What does an adjective primarily describe or modify?", "options": ["verbs", "adverbs", "prepositions", "pronouns and nouns"], "ans": 3, "exp": "الصفة (Adjective) تُستخدم أساساً لوصف الأسماء والضمائر (nouns and pronouns)."}, {"id": 223, "topic": "Adjectives & Adverbs (الصفات والظروف)", "type": "mcq", "q": "What does an adverb primarily describe or modify?", "options": ["verbs", "adverbs", "prepositions", "pronouns and nouns"], "ans": 0, "exp": "الظرف (Adverb) يصف أساساً الأفعال (verbs)، كما يمكن أن يصف صفات أو ظروفاً أخرى."}, {"id": 224, "topic": "Adjectives & Adverbs (الصفات والظروف)", "type": "mcq", "q": "Choose the correct word to complete the sentence: 'He plays the piano very ______'.", "options": ["good", "best", "well", "better"], "ans": 2, "exp": "لوصف الفعل (plays) نحتاج ظرفاً (Adverb)، والظرف من good هو well."}, {"id": 225, "topic": "Adjectives & Adverbs (الصفات والظروف)", "type": "mcq", "q": "In the sentence 'The little bird flew high above the trees,' what kind of word is 'high'?", "options": ["verbs", "adverbs", "prepositions", "adjective"], "ans": 1, "exp": "كلمة high تصف هنا الفعل flew (كيف طار؟ عالياً)، فهي ظرف (adverb). (ملاحظة: ورد خطأ في مفتاح إجابة الملف الأصلي باختيار D adjective، والصحيح هو B adverbs)."}, {"id": 226, "topic": "Adjectives & Adverbs (الصفات والظروف)", "type": "mcq", "q": "The team played ______ well in the second half.", "options": ["extreme", "extremely", "extremity", "more extreme"], "ans": 1, "exp": "لوصف الظرف well نحتاج ظرف درجة (Adverb) وهو extremely."}, {"id": 227, "topic": "Adjectives & Adverbs (الصفات والظروف)", "type": "mcq", "q": "The old house was ______.", "options": ["silent", "silently", "silence"], "ans": 0, "exp": "بعد فعل الربط (was) نحتاج صفة (Adjective) لوصف الفاعل (The old house)، فنستخدم silent. (ملاحظة: سقط الخيار D أثناء المسح الضوئي للملف الأصلي)."}, {"id": 228, "topic": "Adjectives & Adverbs (الصفات والظروف)", "type": "mcq", "q": "She spoke ______ to avoid waking the baby.", "options": ["quiet", "quietly", "quieter", "quietness"], "ans": 1, "exp": "لوصف طريقة الكلام (الفعل spoke) نستخدم الظرف quietly."}, {"id": 229, "topic": "Adjectives & Adverbs (الصفات والظروف)", "type": "mcq", "q": "The music played ______ in the background.", "options": ["soft", "softly", "softer", "softest"], "ans": 1, "exp": "لوصف الفعل played نحتاج ظرفاً (Adverb) وهو softly."}, {"id": 230, "topic": "Adjectives & Adverbs (الصفات والظروف)", "type": "mcq", "q": "He drives too ______.", "options": ["fast", "fastly", "faster", "fastest"], "ans": 0, "exp": "كلمة fast تُستخدم كصفة وكظرف بنفس الشكل، ولا وجود لكلمة fastly في اللغة الإنجليزية."}, {"id": 231, "topic": "Adjectives & Adverbs (الصفات والظروف)", "type": "mcq", "q": "The dog barked ______ at the mailman.", "options": ["loud", "louder", "loudly", "loudest"], "ans": 2, "exp": "لوصف الفعل barked نستخدم الظرف loudly."}, {"id": 232, "topic": "Adjectives & Adverbs (الصفات والظروف)", "type": "mcq", "q": "Choose the correct word to complete the sentence: 'The team performed ______ in the championship game'.", "options": ["well", "better", "best", "good"], "ans": 0, "exp": "لوصف الفعل performed نحتاج ظرفاً (Adverb) وهو well (لا نحتاج مقارنة هنا)."}, {"id": 233, "topic": "Adjectives & Adverbs (الصفات والظروف)", "type": "mcq", "q": "Choose the correct sentence:", "options": ["He speaks French fluent", "She answered the question honest", "The train arrived late", "They finished the project successful"], "ans": 2, "exp": "كلمة late تأتي كظرف صحيح بعد arrived، بينما باقي الخيارات تحتاج إلى ظروف تنتهي بـ ly (fluently / honestly / successfully)."}, {"id": 234, "topic": "Verb Tenses (الأزمنة)", "type": "mcq", "q": "Water ______ at 100 degrees Celsius.", "options": ["boiled", "is boiling", "boils", "has boiled"], "ans": 2, "exp": "حقيقة علمية ثابتة، لذا نستخدم المضارع البسيط (Present Simple): boils."}, {"id": 235, "topic": "Verb Tenses (الأزمنة)", "type": "mcq", "q": "She often ______ her grandmother on weekends.", "options": ["is visiting", "visited", "visits", "has visited"], "ans": 2, "exp": "كلمة often تدل على عادة متكررة، لذا نستخدم المضارع البسيط مع الفاعل المفرد She: visits."}, {"id": 236, "topic": "Verb Tenses (الأزمنة)", "type": "mcq", "q": "Listen! Someone ______ on the door.", "options": ["is knocking", "knocks", "has knocked", "was knocking"], "ans": 0, "exp": "كلمة Listen! تدل على حدث يقع الآن لحظة الكلام، لذا نستخدم المضارع المستمر: is knocking."}, {"id": 237, "topic": "Verb Tenses (الأزمنة)", "type": "mcq", "q": "I can't go to the movie, I ______ for an important exam this week.", "options": ["am studying", "study", "studied", "have studied"], "ans": 0, "exp": "عبارة this week تدل على نشاط مؤقت مستمر في الفترة الحالية، لذا نستخدم المضارع المستمر: am studying."}, {"id": 238, "topic": "Verb Tenses (الأزمنة)", "type": "mcq", "q": "They ______ to Jordan three years ago.", "options": ["have moved", "moved", "had moved", "were moving"], "ans": 1, "exp": "كلمة ago تدل على ماضٍ منتهٍ بوقت محدد، لذا نستخدم الماضي البسيط: moved."}, {"id": 239, "topic": "Verb Tenses (الأزمنة)", "type": "mcq", "q": "First, he opened the book, and then he ______ to read.", "options": ["started", "had started", "starts", "was starting"], "ans": 0, "exp": "حدثان متتاليان في الماضي (First... and then...)، كلاهما في الماضي البسيط: opened ثم started."}, {"id": 240, "topic": "Verb Tenses (الأزمنة)", "type": "mcq", "q": "I ______ my keys, so I can't open the door now.", "options": ["was losing", "lost", "am losing", "have lost"], "ans": 3, "exp": "حدث في الماضي له أثر واضح الآن (can't open the door now)، فنستخدم المضارع التام: have lost. (سقط الضمير I في بداية الجملة أثناء المسح الضوئي)."}, {"id": 241, "topic": "Verb Tenses (الأزمنة)", "type": "mcq", "q": "She ______ never ______ a celebrity before this concert.", "options": ["is... meeting", "did meet", "has met", "had ... met"], "ans": 3, "exp": "الحدث سبق نقطة زمنية في الماضي (before this concert) ومع وجود فراغين منفصلين، الصحيح نحوياً هو الماضي التام had ... met. (ملاحظة: ورد خطأ في مفتاح إجابة الملف الأصلي باختيار C has met)."}, {"id": 242, "topic": "Verb Tenses (الأزمنة)", "type": "mcq", "q": "I ______ dinner when the phone suddenly rang.", "options": ["was cooking", "have cooked", "had cooked", "cooked"], "ans": 0, "exp": "حدث مستمر في الماضي (الطبخ) قطعه حدث مفاجئ (رنين الهاتف: when the phone rang)، فنستخدم الماضي المستمر: was cooking. (سقط الضمير I أثناء المسح الضوئي)."}, {"id": 243, "topic": "Verb Tenses (الأزمنة)", "type": "mcq", "q": "While my father ______ the newspaper, my mother ______ a letter.", "options": ["read ... wrote", "read ... was writing", "read ... had writing", "was reading ... was writing"], "ans": 3, "exp": "بعد While لحدثين متوازيين ومستمرين في الوقت نفسه بالماضي، نستخدم الماضي المستمر في الجزأين: was reading ... was writing."}, {"id": 244, "topic": "Verb Tenses (الأزمنة)", "type": "mcq", "q": "When we arrived at the cinema, the film ______ already ______.", "options": ["started", "had started", "was starting", "is starting"], "ans": 1, "exp": "بدأ الفيلم قبل وصولنا إلى السينما (أقدم الحدثين في الماضي)، فنستخدم الماضي التام: had started."}, {"id": 245, "topic": "Verb Tenses (الأزمنة)", "type": "mcq", "q": "The ground was wet because it ______ all morning.", "options": ["was raining", "rained", "has rained", "had been raining"], "ans": 3, "exp": "النتيجة في الماضي (was wet) بسبب استمرار حدث قبله طوال الصباح (all morning)، فنستخدم الماضي التام المستمر: had been raining."}, {"id": 246, "topic": "Verb Tenses (الأزمنة)", "type": "mcq", "q": "Last night, I ______ a strange dream.", "options": ["have", "am", "had", "will have"], "ans": 2, "exp": "عبارة Last night تدل على الماضي البسيط، والفعل الماضي من have هو had: had a strange dream."}, {"id": 247, "topic": "Verb Tenses (الأزمنة)", "type": "mcq", "q": "When I called, he ______ to music.", "options": ["listens", "listened", "was listening", "has listened"], "ans": 2, "exp": "حدث مستمر في الماضي قطعه الاتصال (When I called)، فنستخدم الماضي المستمر: was listening. (ملاحظة: ورد خطأ في مفتاح إجابة الملف الأصلي باختيار B listened، والصحيح هو C was listening)."}, {"id": 248, "topic": "Too / Very / So", "type": "mcq", "q": "The concert was ______ amazing! Everyone loved it.", "options": ["too", "very", "so", "B and C"], "ans": 3, "exp": "كل من very و so تُستخدمان هنا للتقوية بمعنى إيجابي (أما too فتفيد الزيادة السلبية المفرطة)، لذا فالإجابة الصحيحة B and C."}, {"id": 249, "topic": "Too / Very / So", "type": "mcq", "q": "Don't eat ______ quickly; you'll get a stomachache.", "options": ["very", "so", "too", "much"], "ans": 2, "exp": "نستخدم too بمعنى 'أكثر من اللازم' مع نتيجة سلبية (get a stomachache)."}, {"id": 250, "topic": "Too / Very / So", "type": "mcq", "q": "This coffee is ______ hot; I can't drink it yet.", "options": ["too", "so", "very", "much"], "ans": 0, "exp": "عبارة I can't drink it yet تدل على أن الحرارة زائدة عن الحد بشكل يمنع الشرب (نتيجة سلبية)، فنستخدم too."}];
 
 let currentList = [...ALL_QUESTIONS];
 let userAnswers = {};
 let examSubmitted = false;
 let mode = 'instant';
+let wrongReviewActive = false;
+let toastTimer = null;
 
 const letters = ['A', 'B', 'C', 'D'];
+const CHECK_SVG = '<svg class="opt-status" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+const CROSS_SVG = '<svg class="opt-status" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+const BULB_SVG = '<svg class="exp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path></svg>';
+const MOON_SVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+const SUN_SVG = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatQuestionHtml(qText) {
+  return escapeHtml(qText).replace(/_{3,}/g, '<span class="blank-slot" aria-label="فراغ"></span>');
+}
+
+function formatExplanationHtml(exp) {
+  let safe = escapeHtml(exp);
+  safe = safe.replace(/(تنبيه الامتحان:|تنبيه هام:|ملاحظة هامة:|ملاحظة:)/g, '<span class="note-badge">$1</span>');
+  return safe;
+}
+
+function showToast(message) {
+  const el = document.getElementById('toast');
+  el.textContent = message;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const icon = document.getElementById('themeIcon');
+  const label = document.getElementById('themeLabel');
+  if (theme === 'dark') {
+    icon.innerHTML = SUN_SVG;
+    label.textContent = 'فاتح';
+  } else {
+    icon.innerHTML = MOON_SVG;
+    label.textContent = 'داكن';
+  }
+  try { localStorage.setItem('eng_exam_theme', theme); } catch (e) {}
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme') || 'light';
+  applyTheme(current === 'dark' ? 'light' : 'dark');
+}
+
+function initTheme() {
+  let saved = 'light';
+  try { saved = localStorage.getItem('eng_exam_theme') || 'light'; } catch (e) {}
+  applyTheme(saved);
+}
+
+function initHeroMetrics() {
+  const total = ALL_QUESTIONS.length;
+  const mcq = ALL_QUESTIONS.filter(q => q.type === 'mcq').length;
+  const tf = ALL_QUESTIONS.filter(q => q.type === 'tf').length;
+  const topics = new Set(ALL_QUESTIONS.map(q => q.topic)).size;
+  document.getElementById('heroMetrics').innerHTML = `
+    <span class="hero-chip"><strong>${total}</strong> سؤالاً إجمالاً</span>
+    <span class="hero-chip"><strong>${mcq}</strong> اختيار من متعدد</span>
+    <span class="hero-chip"><strong>${tf}</strong> صح أو خطأ</span>
+    <span class="hero-chip"><strong>${topics}</strong> محوراً دراسياً</span>
+  `;
+}
 
 function initTopics() {
   const select = document.getElementById('topicFilter');
@@ -289,20 +1493,50 @@ function initTopics() {
   });
 }
 
+function onSearchInput() {
+  const val = document.getElementById('searchInput').value;
+  document.getElementById('searchClear').classList.toggle('show', val.length > 0);
+  wrongReviewActive = false;
+  applyFilters();
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchClear').classList.remove('show');
+  applyFilters();
+}
+
+function clearAllFilters() {
+  wrongReviewActive = false;
+  document.getElementById('topicFilter').value = 'ALL';
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchClear').classList.remove('show');
+  applyFilters();
+}
+
 function changeMode() {
   mode = document.getElementById('modeSelect').value;
   examSubmitted = false;
   document.getElementById('summary-box').classList.remove('show');
   renderQuiz();
+  showToast(mode === 'exam' ? 'تم تفعيل وضع الامتحان — تظهر النتيجة بعد التسليم' : 'تم تفعيل وضع التدريب الفوري');
 }
 
 function applyFilters() {
+  wrongReviewActive = false;
   const topic = document.getElementById('topicFilter').value;
-  if (topic === 'ALL') {
-    currentList = [...ALL_QUESTIONS];
-  } else {
-    currentList = ALL_QUESTIONS.filter(q => q.topic === topic);
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+  let list = topic === 'ALL' ? [...ALL_QUESTIONS] : ALL_QUESTIONS.filter(q => q.topic === topic);
+  if (query) {
+    list = list.filter(q =>
+      q.q.toLowerCase().includes(query) ||
+      q.topic.toLowerCase().includes(query) ||
+      q.exp.toLowerCase().includes(query) ||
+      q.options.some(o => o.toLowerCase().includes(query))
+    );
   }
+  currentList = list;
   document.getElementById('summary-box').classList.remove('show');
   renderQuiz();
 }
@@ -313,30 +1547,41 @@ function shuffleQuestions() {
     [currentList[i], currentList[j]] = [currentList[j], currentList[i]];
   }
   renderQuiz();
+  showToast(`تم خلط ${currentList.length} سؤالاً`);
 }
 
 function filterWrongOnly() {
+  if (mode === 'exam' && !examSubmitted) {
+    showToast('سلّم الامتحان أولاً لعرض الأخطاء في وضع الامتحان');
+    return;
+  }
   const wrongList = ALL_QUESTIONS.filter(q => userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.ans);
   if (wrongList.length === 0) {
-    alert('لا توجد أخطاء مسجلة حالياً! ممتاز.');
+    showToast('لا توجد أخطاء مسجلة حالياً! ممتاز.');
     return;
   }
   wrongList.forEach(q => delete userAnswers[q.id]);
   currentList = wrongList;
+  wrongReviewActive = true;
   examSubmitted = false;
   document.getElementById('summary-box').classList.remove('show');
   renderQuiz();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast(`بدأت مراجعة ${wrongList.length} سؤال أخطأت فيه`);
 }
 
 function resetAll() {
   userAnswers = {};
   examSubmitted = false;
+  wrongReviewActive = false;
   document.getElementById('topicFilter').value = 'ALL';
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchClear').classList.remove('show');
   currentList = [...ALL_QUESTIONS];
   document.getElementById('summary-box').classList.remove('show');
   renderQuiz();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast('تمت إعادة الامتحان من البداية');
 }
 
 function selectOption(qId, optIdx) {
@@ -353,21 +1598,39 @@ function submitExam() {
 
   const total = currentList.length;
   let correct = 0;
+  let wrong = 0;
   currentList.forEach(q => {
-    if (userAnswers[q.id] === q.ans) correct++;
+    if (userAnswers[q.id] !== undefined) {
+      if (userAnswers[q.id] === q.ans) correct++;
+      else wrong++;
+    }
   });
+  const unanswered = total - correct - wrong;
   const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+  const deg = Math.round((pct / 100) * 360);
 
-  const box = document.getElementById('summary-box');
-  document.getElementById('final-score').textContent = `${correct} / ${total} (${pct}%)`;
+  let ringColor = '#F4D03F';
+  if (pct >= 75) ringColor = '#22C55E';
+  else if (pct < 50) ringColor = '#EF4444';
+
+  document.getElementById('scoreRing').style.background = `conic-gradient(${ringColor} ${deg}deg, var(--ring-track) ${deg}deg)`;
+  document.getElementById('final-pct').textContent = `${pct}%`;
+  document.getElementById('final-pct').style.color = ringColor;
+  document.getElementById('final-score').textContent = `${correct} / ${total}`;
+  document.getElementById('sum-correct').textContent = correct;
+  document.getElementById('sum-wrong').textContent = wrong;
+  document.getElementById('sum-unanswered').textContent = unanswered;
+
   let msg = '';
   if (pct >= 90) msg = 'أداء ممتاز جداً! أنت جاهز تماماً للامتحان غداً.';
   else if (pct >= 75) msg = 'أداء جيد جداً! راجع الأخطاء القليلة المتبقية لتضمن العلامة الكاملة.';
   else if (pct >= 50) msg = 'جيد، لكن يُنصح بمراجعة القواعد التي أخطأت فيها وإعادة المحاولة.';
   else msg = 'تحتاج إلى مراجعة القواعد والتركيز على الكلمات المفتاحية لكل قاعدة.';
   document.getElementById('final-msg').textContent = msg;
+
+  const box = document.getElementById('summary-box');
   box.classList.add('show');
-  box.scrollIntoView({ behavior: 'smooth' });
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 function updateStats() {
@@ -375,11 +1638,12 @@ function updateStats() {
   let answered = 0;
   let correct = 0;
   let wrong = 0;
+  const revealStats = (mode === 'instant' || examSubmitted);
 
   currentList.forEach(q => {
     if (userAnswers[q.id] !== undefined) {
       answered++;
-      if (mode === 'instant' || examSubmitted) {
+      if (revealStats) {
         if (userAnswers[q.id] === q.ans) correct++;
         else wrong++;
       }
@@ -388,57 +1652,125 @@ function updateStats() {
 
   document.getElementById('stat-total').textContent = `المعروض: ${total}`;
   document.getElementById('stat-answered').textContent = `تمت الإجابة: ${answered}`;
-  document.getElementById('stat-correct').textContent = `صحيح: ${correct}`;
-  document.getElementById('stat-wrong').textContent = `خطأ: ${wrong}`;
+  document.getElementById('stat-correct-text').textContent = `صحيح: ${correct}`;
+  document.getElementById('stat-wrong-text').textContent = `خطأ: ${wrong}`;
 
   const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
-  document.getElementById('stat-percent').textContent = `النتيجة: ${pct}%`;
+  document.getElementById('stat-percent').textContent = (mode === 'exam' && !examSubmitted)
+    ? `مكتمل: ${total > 0 ? Math.round((answered / total) * 100) : 0}%`
+    : `النتيجة: ${pct}%`;
 
-  const progressPct = total > 0 ? Math.round((answered / total) * 100) : 0;
-  document.getElementById('progress-fill').style.width = `${progressPct}%`;
+  const denom = total || 1;
+  document.getElementById('prog-correct').style.width = revealStats ? `${(correct / denom) * 100}%` : '0%';
+  document.getElementById('prog-wrong').style.width = revealStats ? `${(wrong / denom) * 100}%` : '0%';
+  document.getElementById('prog-pending').style.width = revealStats ? '0%' : `${(answered / denom) * 100}%`;
+
+  const globalWrong = revealStats
+    ? ALL_QUESTIONS.filter(q => userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.ans).length
+    : 0;
+  const wBadge = document.getElementById('wrongCountBadge');
+  if (globalWrong > 0) {
+    wBadge.textContent = globalWrong;
+    wBadge.style.display = 'inline-flex';
+  } else {
+    wBadge.style.display = 'none';
+  }
+
+  const banner = document.getElementById('filterBanner');
+  const bannerText = document.getElementById('filterBannerText');
+  const topicVal = document.getElementById('topicFilter').value;
+  const queryVal = document.getElementById('searchInput').value.trim();
+
+  if (wrongReviewActive) {
+    bannerText.textContent = `وضع مراجعة الأخطاء فقط — تعرض الآن ${currentList.length} سؤالاً لإعادة التدرب عليها.`;
+    banner.classList.add('show');
+  } else if (topicVal !== 'ALL' || queryVal !== '') {
+    const parts = [];
+    if (topicVal !== 'ALL') parts.push(`المحور: ${topicVal}`);
+    if (queryVal !== '') parts.push(`البحث: "${queryVal}"`);
+    bannerText.textContent = `عرض مفلتر (${parts.join(' • ')}) — النتائج: ${currentList.length} من أصل ${ALL_QUESTIONS.length}`;
+    banner.classList.add('show');
+  } else {
+    banner.classList.remove('show');
+  }
 }
 
 function renderQuiz() {
   const container = document.getElementById('quiz-container');
   container.innerHTML = '';
 
+  if (currentList.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <h3>لا توجد أسئلة مطابقة لخيارات البحث أو التصفية</h3>
+        <p>جرّب مسح كلمة البحث أو اختيار جميع المواضيع لعرض بنك الأسئلة بالكامل.</p>
+        <button type="button" class="btn btn-gold" onclick="clearAllFilters()">عرض جميع الأسئلة</button>
+      </div>
+    `;
+    updateStats();
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+
   currentList.forEach((q, index) => {
     const selected = userAnswers[q.id];
     const isAnswered = selected !== undefined;
     const reveal = (mode === 'instant' && isAnswered) || (mode === 'exam' && examSubmitted);
 
-    const card = document.createElement('div');
+    const card = document.createElement('article');
     card.className = 'q-card';
     if (reveal && isAnswered) {
       card.classList.add(selected === q.ans ? 'answered-correct' : 'answered-wrong');
+    } else if (isAnswered && mode === 'exam') {
+      card.classList.add('is-selected');
     }
 
+    const typeLabel = q.type === 'tf' ? 'صح / خطأ' : 'اختيار من متعدد';
     const meta = document.createElement('div');
     meta.className = 'q-meta';
-    meta.innerHTML = `<span>سؤال ${index + 1} من ${currentList.length}</span><span class="topic-tag">${q.topic}</span>`;
+    meta.innerHTML = `
+      <div class="q-meta-start">
+        <span class="q-num-pill">سؤال ${index + 1}</span>
+        <span class="q-of">من ${currentList.length}</span>
+        <span class="type-pill ${q.type === 'tf' ? 'tf' : ''}">${typeLabel}</span>
+      </div>
+      <span class="topic-tag">${escapeHtml(q.topic)}</span>
+    `;
     card.appendChild(meta);
 
     const qText = document.createElement('div');
     qText.className = 'q-text';
-    qText.textContent = `${index + 1}. ${q.q}`;
+    qText.innerHTML = `<span class="q-text-num">${index + 1}.</span><span class="q-text-body">${formatQuestionHtml(q.q)}</span>`;
     card.appendChild(qText);
 
+    const isTwoCol = q.type === 'tf' || q.options.every(o => o.length <= 24);
     const optsDiv = document.createElement('div');
-    optsDiv.className = 'options-list' + (q.options.every(o => o.length <= 22) ? ' grid-2' : '');
+    optsDiv.className = 'options-list' + (isTwoCol ? ' grid-2' : '');
 
     q.options.forEach((optText, i) => {
       const btn = document.createElement('button');
+      btn.type = 'button';
       btn.className = 'opt-btn';
 
+      let statusSvg = '';
       if (reveal) {
         btn.disabled = true;
-        if (i === q.ans) btn.classList.add('correct');
-        else if (i === selected && selected !== q.ans) btn.classList.add('wrong');
+        if (i === q.ans) {
+          btn.classList.add('correct');
+          statusSvg = CHECK_SVG;
+        } else if (i === selected && selected !== q.ans) {
+          btn.classList.add('wrong');
+          statusSvg = CROSS_SVG;
+        } else {
+          btn.classList.add('dimmed');
+        }
       } else if (selected === i) {
         btn.classList.add('selected');
       }
 
-      btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${optText}</span>`;
+      btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span class="opt-label">${escapeHtml(optText)}</span>${statusSvg}`;
       btn.onclick = () => selectOption(q.id, i);
       optsDiv.appendChild(btn);
     });
@@ -447,15 +1779,22 @@ function renderQuiz() {
 
     const expDiv = document.createElement('div');
     expDiv.className = 'explanation' + (reveal ? ' show' : '');
-    expDiv.innerHTML = `<strong>الشرح:</strong> ${q.exp}`;
+    expDiv.innerHTML = `${BULB_SVG}<div class="exp-body"><strong class="exp-title">الشرح:</strong> ${formatExplanationHtml(q.exp)}</div>`;
     card.appendChild(expDiv);
 
-    container.appendChild(card);
+    frag.appendChild(card);
   });
 
+  container.appendChild(frag);
   updateStats();
 }
 
+window.addEventListener('scroll', () => {
+  document.getElementById('topBtn').classList.toggle('show', window.scrollY > 420);
+}, { passive: true });
+
+initTheme();
+initHeroMetrics();
 initTopics();
 renderQuiz();
 </script>
